@@ -1,0 +1,17 @@
+{
+  "architecture": "local-first",
+  "backupKey": "mole_local_first_v1",
+  "backupScript": "MoleLocalFirstBackup",
+  "effectiveDefines": [
+    "MOLE_DEVELOPMENT_REVIEW",
+    "MOLE_FIRST_RELEASE_QA",
+    "MOLE_LOCAL_FIRST"
+  ],
+  "environment": "development",
+  "indexed": false,
+  "releaseId": "local-first-development-20261127-101641Z",
+  "sourceCommit": "5b94629a4e19199935198319d349e6569056e58a",
+  "ugsEnvironmentId": "cab92d79-301e-498b-94b7-4fbf82889e63",
+  "unity": "6000.6.0f1",
+  "version": "local-first-development-20261127-101641Z"
+}
