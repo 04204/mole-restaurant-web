@@ -1,0 +1,84 @@
+{
+  "architecture": "local-first",
+  "artifacts": [
+    {
+      "bytes": 9306136,
+      "path": "Build/40f415547ba089545de745c24ea99b38.wasm.unityweb",
+      "sha256": "95ef26b3441d04cf1897debd4f4749f400f08151c7518df4973051e12f9594e4"
+    },
+    {
+      "bytes": 33554432,
+      "path": "Build/6b3b4b6ca1c09c5d2a50dab5d6613eaf.data.part00",
+      "sha256": "2dd64517de6760e994978946268534b412f28f383cbed645370ba9b962287e4f"
+    },
+    {
+      "bytes": 28631300,
+      "path": "Build/6b3b4b6ca1c09c5d2a50dab5d6613eaf.data.part01",
+      "sha256": "f4f28e5a355bb75bd6be84419be6853cf7127e4912834fa881776e410f5f307d"
+    },
+    {
+      "bytes": 118567,
+      "path": "Build/bc2734de12d6ef3f8e678146db9b2194.loader.js",
+      "sha256": "c9c30f4a0f2eb81ca7ed99b7946ae69ac5f98a9949cf0f671431d5f72d43913f"
+    },
+    {
+      "bytes": 77804,
+      "path": "Build/fa5010b47f426fad9f432a44c9cf2e27.framework.js.unityweb",
+      "sha256": "ad2fb7663ab6238c39f435365674a4024349a7610f8479fd298fad0bf04dfd82"
+    },
+    {
+      "bytes": 9221,
+      "path": "canonical/inpage-canonical.js",
+      "sha256": "d67e2b14e473bd4d8fe3451463b8a8fbe5f332d99c54b3ef31f58d6dbab18679"
+    },
+    {
+      "bytes": 129270,
+      "path": "canonical/MoleSession.js",
+      "sha256": "96bb29d12b7398e5153e8ee71f0d58ac193b78eda1f39774a5fd983fe3986c17"
+    },
+    {
+      "bytes": 7507,
+      "path": "index.html",
+      "sha256": "eee8862618ca2faf7e260223db33cf349b570444e6cf6f92be8a14ca6745bdbb"
+    },
+    {
+      "bytes": 2354,
+      "path": "StreamingAssets/UnityServicesProjectConfiguration.json",
+      "sha256": "4662169ebbe68798f08690724ea65341852a554fdc993ef4cac266be697dfaba"
+    },
+    {
+      "bytes": 545,
+      "path": "version.json",
+      "sha256": "247dfd3c51737d467480da63898a51b3d2eb4f4ec34bd4d3cf35adc427f2a45e"
+    }
+  ],
+  "buildReportBytes": 71696000,
+  "compression": "brotli",
+  "dataTransport": {
+    "bytes": 62185732,
+    "parts": [
+      {
+        "bytes": 33554432,
+        "path": "Build/6b3b4b6ca1c09c5d2a50dab5d6613eaf.data.part00",
+        "sha256": "2dd64517de6760e994978946268534b412f28f383cbed645370ba9b962287e4f"
+      },
+      {
+        "bytes": 28631300,
+        "path": "Build/6b3b4b6ca1c09c5d2a50dab5d6613eaf.data.part01",
+        "sha256": "f4f28e5a355bb75bd6be84419be6853cf7127e4912834fa881776e410f5f307d"
+      }
+    ],
+    "path": "Build/6b3b4b6ca1c09c5d2a50dab5d6613eaf.data.unityweb",
+    "sha256": "5de0b71f20a26e48162fb47d908514fe11411217ea158ed6c02d64adccb763c8"
+  },
+  "decompressionFallback": true,
+  "environment": "development",
+  "hashedFilenames": true,
+  "hostPerFileLimitBytes": 104857600,
+  "hostTotalLimitBytes": 1073741824,
+  "hostingTarget": "github-pages",
+  "schemaVersion": 1,
+  "sourceCommit": "c626b266a2e291e155ed1c70d18b1d0ae03ff17e",
+  "unityVersion": "6000.6.0f1",
+  "version": "local-first-development-20261127-211621Z"
+}
