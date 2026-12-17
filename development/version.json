@@ -1,24 +1,17 @@
 {
-  "backendSha256": "96bb29d12b7398e5153e8ee71f0d58ac193b78eda1f39774a5fd983fe3986c17",
-  "backendVersion": 4,
-  "dataKey": "mole_first_release_qa_v1",
-  "economicRulesVersion": "restaurant-lahm-care-2026-v1",
+  "architecture": "local-first",
+  "backupKey": "mole_local_first_v1",
+  "backupScript": "MoleLocalFirstBackup",
   "effectiveDefines": [
     "MOLE_DEVELOPMENT_REVIEW",
-    "MOLE_FIRST_RELEASE_QA"
+    "MOLE_FIRST_RELEASE_QA",
+    "MOLE_LOCAL_FIRST"
   ],
-  "endpoint": "MoleSessionFirstReleaseQA",
   "environment": "development",
-  "gameplayBase": "956d2e23d2ed674fa1015d0622186c2465a6f2c3",
   "indexed": false,
-  "path": "development/releases/first-release-qa-development-20261112-133941Z/",
-  "qaActivityEnd": "2026-11-05T16:00:00Z",
-  "qaActivityStart": "2026-10-28T16:00:00Z",
-  "releaseId": "first-release-qa-development-20261112-133941Z",
-  "schema": 8,
-  "sourceCommit": "11eb18219871ecc10c0f67cc916ab2efa4a50db4",
+  "releaseId": "local-first-development-20261217-202156Z",
+  "sourceCommit": "25b5a8604b651be6af298e2d62e68f94eb5103c9",
   "ugsEnvironmentId": "cab92d79-301e-498b-94b7-4fbf82889e63",
-  "ugsProjectId": "b05b695d-9793-47a6-9cbc-e8714e63db7e",
   "unity": "6000.6.0f1",
-  "version": "first-release-qa-development-20261112-133941Z"
+  "version": "local-first-development-20261217-202156Z"
 }
