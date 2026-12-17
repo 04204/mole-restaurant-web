@@ -1,0 +1,174 @@
+{
+  "architecture": "local-first",
+  "artifacts": [
+    {
+      "bytes": 118567,
+      "path": "Build/116663b8a116aac1f91b823ce0dd614a.loader.js",
+      "sha256": "3caa6faa07b034064ee9810ac811db7704dae6bafc1c60797ac2ffa709938a73"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part00",
+      "sha256": "1e3785be09a94fcf9d3bc2171aa0a57a3751dfb922babb0422b21038ebc7352e"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part01",
+      "sha256": "f32abcde3e61972e2e9832225beeb400f474ad0ede07fa16edcc34e7c85dc8cd"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part02",
+      "sha256": "194c7d84afa83f8b39a6d5f2c6acc8e6db821e5852e32fa02c554b4b61f4c397"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part03",
+      "sha256": "f711fdaba85e9fce18f345b6903626e9241294e9163fec881a718a0c0b146ce5"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part04",
+      "sha256": "0c020884fe07aa2594358a28886aa14d695120006926b63c8ba5db42c35f4c89"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part05",
+      "sha256": "5ecf91add43c93456117789231b02d74c9570c7398ecf1e532e90f9de1746038"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part06",
+      "sha256": "87edd7ce0a2ee569c4e9605c0003aafd12963f75f9715eeb59fed9e2a09820bc"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part07",
+      "sha256": "31536be602d3926797766f24b88d8867d72dedbfd47b3e4be855f396d25e57e5"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part08",
+      "sha256": "88c94bae4ce29e7774cfc2db02dd17ee18c933ffcdfdd577d554148d9c484fb8"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part09",
+      "sha256": "7bad63901f26942da79695cb0c7dec769ad1305ba4af56c4246b0db1a086d6a5"
+    },
+    {
+      "bytes": 6995901,
+      "path": "Build/91b83249e20a32261f87aa585f69d379.data.part10",
+      "sha256": "3592d009c953c32172d71d8fd0312a0868ef1859b35994709dd15005a42c375a"
+    },
+    {
+      "bytes": 78771,
+      "path": "Build/dc4323369cb8ff8ea8ee08447138a1d6.framework.js.unityweb",
+      "sha256": "ad7e11e3f78f0492af825c2e7a87e4ff9a17f723da7e766ccc81a744b3c4665f"
+    },
+    {
+      "bytes": 9395991,
+      "path": "Build/fdc5a5815cb1234b3dbac87b74a5dde4.wasm.unityweb",
+      "sha256": "9de9d70bfdfd14334eccecf28c77ca3f4f9374bac470cef36aa7ff01182c0522"
+    },
+    {
+      "bytes": 9779,
+      "path": "canonical/inpage-canonical.js",
+      "sha256": "af925a5953bbb54d9a6f9b54315b74b310c9e46bca45a93db622fab160a911e3"
+    },
+    {
+      "bytes": 155294,
+      "path": "canonical/MoleSession.js",
+      "sha256": "f9f0094a5f7f3127cd04348a339fe45d217125f96aa8770e4ca6dc337a7c2f7e"
+    },
+    {
+      "bytes": 9747,
+      "path": "index.html",
+      "sha256": "32c619ed9aa76953df55da9ed2fd7613d0884a3f066b2512e10541dcda232a6d"
+    },
+    {
+      "bytes": 2354,
+      "path": "StreamingAssets/UnityServicesProjectConfiguration.json",
+      "sha256": "4662169ebbe68798f08690724ea65341852a554fdc993ef4cac266be697dfaba"
+    },
+    {
+      "bytes": 469,
+      "path": "version.json",
+      "sha256": "112f59d73205e7d7f8a36eb5b498b87ed7cb69d5fa3376f4ad10d5d17c9501ba"
+    }
+  ],
+  "buildReportBytes": 100483737,
+  "compression": "brotli",
+  "dataTransport": {
+    "bytes": 90881981,
+    "parts": [
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part00",
+        "sha256": "1e3785be09a94fcf9d3bc2171aa0a57a3751dfb922babb0422b21038ebc7352e"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part01",
+        "sha256": "f32abcde3e61972e2e9832225beeb400f474ad0ede07fa16edcc34e7c85dc8cd"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part02",
+        "sha256": "194c7d84afa83f8b39a6d5f2c6acc8e6db821e5852e32fa02c554b4b61f4c397"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part03",
+        "sha256": "f711fdaba85e9fce18f345b6903626e9241294e9163fec881a718a0c0b146ce5"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part04",
+        "sha256": "0c020884fe07aa2594358a28886aa14d695120006926b63c8ba5db42c35f4c89"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part05",
+        "sha256": "5ecf91add43c93456117789231b02d74c9570c7398ecf1e532e90f9de1746038"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part06",
+        "sha256": "87edd7ce0a2ee569c4e9605c0003aafd12963f75f9715eeb59fed9e2a09820bc"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part07",
+        "sha256": "31536be602d3926797766f24b88d8867d72dedbfd47b3e4be855f396d25e57e5"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part08",
+        "sha256": "88c94bae4ce29e7774cfc2db02dd17ee18c933ffcdfdd577d554148d9c484fb8"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part09",
+        "sha256": "7bad63901f26942da79695cb0c7dec769ad1305ba4af56c4246b0db1a086d6a5"
+      },
+      {
+        "bytes": 6995901,
+        "path": "Build/91b83249e20a32261f87aa585f69d379.data.part10",
+        "sha256": "3592d009c953c32172d71d8fd0312a0868ef1859b35994709dd15005a42c375a"
+      }
+    ],
+    "path": "Build/91b83249e20a32261f87aa585f69d379.data.unityweb",
+    "sha256": "6ec4400442a8220e823f40a383ec1377788ea03ceba00bfc724e0dc1e3581002"
+  },
+  "decompressionFallback": true,
+  "environment": "development",
+  "hashedFilenames": true,
+  "hostPerFileLimitBytes": 104857600,
+  "hostTotalLimitBytes": 1073741824,
+  "hostingTarget": "github-pages",
+  "schemaVersion": 1,
+  "sourceCommit": "25b5a8604b651be6af298e2d62e68f94eb5103c9",
+  "unityVersion": "6000.6.0f1",
+  "version": "mole-restaurant-20261217-200933Z"
+}
