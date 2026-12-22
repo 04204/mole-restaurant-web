@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="robots" content="noindex,nofollow,noarchive"><script>(()=>{const d={"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.unityweb","bytes":101921196,"sha256":"4adcc54da8543284cdbcf678ca1c702661bb6d00a192e095fb20ea8c7d49459e","parts":[{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part00","bytes":8388608,"sha256":"8b0fedcfa6ed87be0817ba0c8c369f0c03574d7e4eeb1fd9e04808870d846aac"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part01","bytes":8388608,"sha256":"b787a4f6b0e5415dbc279e7d014f9c0639c1dcd1b0316edf46eafb69a55ed0bf"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part02","bytes":8388608,"sha256":"8e7dd38a9059e938cf11b095d922a387f737d379d83cf4dc670b620de31e35b1"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part03","bytes":8388608,"sha256":"146b4f3d92f98d9d7b5580cf5e0ae099a3d6539e207bc1d379963d1d783fd3ac"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part04","bytes":8388608,"sha256":"87969bda92afb82a3cb64023c64e02d017a1ff732c836aa59eb6337bc8c2a4f2"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part05","bytes":8388608,"sha256":"cb193aa54b4192caa65b44ea307d643bee3183258812d573e8774939f2d9c223"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part06","bytes":8388608,"sha256":"d9d086c20d56489497428a0246ed9b7ca407dab8ad3e5b4172bebe7397f53dc5"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part07","bytes":8388608,"sha256":"e860b630731784c1d5892819b7c7d2cb1461ab4a4a41caba39c9bfd9412a7e79"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part08","bytes":8388608,"sha256":"2880530febc3dcb0109fd95f3cbcf83bf6a35d1114b31e64a8b8770e62a35c09"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part09","bytes":8388608,"sha256":"bf51f9ec11ce4c884ac645f21022e5b78da462cfd92d937d628e9c7d3c98e6a3"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part10","bytes":8388608,"sha256":"236ebd74d853d079f31b20304710ae59f329db29bfdb6ce62574dc9e01688f3c"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part11","bytes":8388608,"sha256":"c1471e1df471a63dbc4eba41f98f0a9dc26302b250ecd66c37e45023dd4bd63f"},{"path":"Build/fa783ddbac6b5c0a62c4aa35fceb02a6.data.part12","bytes":1257900,"sha256":"8298fbf487bee67feb446d5c9ada2523af785a9aee52b22ed23fd49c9e0686bd"}]};const original=window.fetch.bind(window);const target=new URL(d.path,document.baseURI);
+ const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ let received=0;const read=async(r,tally)=>{if(!r.body)return r.arrayBuffer();const reader=r.body.getReader(),pieces=[];let size=0;
+  for(;;){const {done,value}=await reader.read();if(done)break;pieces.push(value);size+=value.length;received+=value.length;tally.n+=value.length;if(window.__moleDataProgress)window.__moleDataProgress(received/d.bytes);}
+  const all=new Uint8Array(size);let at=0;for(const p of pieces){all.set(p,at);at+=p.length;}return all.buffer;};
+ window.fetch=async(input,init)=>{const u=new URL(typeof input==='string'?input:input.url,document.baseURI);if(u.origin!==target.origin||u.pathname!==target.pathname)return original(input,init);
+ // Four parts at a time, each tried up to four times: on a slow line the host drops streams when every part is asked for at once.
+ const part=async p=>{const url=new URL(p.path,document.baseURI);url.search=u.search;let last;
+  for(let attempt=0;attempt<4;attempt++){const tally={n:0};try{const r=await original(url.href,init);if(!r.ok)throw Error('Unity data part HTTP '+r.status);const b=await read(r,tally);if(b.byteLength!==p.bytes||await digest(b)!==p.sha256)throw Error('Unity data part integrity');return new Uint8Array(b);}
+   catch(e){last=e;received-=tally.n;await new Promise(done=>setTimeout(done,1000*(attempt+1)));}}
+  throw last;};
+ const chunks=new Array(d.parts.length);let next=0;
+ await Promise.all([0,1,2,3].map(async()=>{while(next<d.parts.length){const i=next++;chunks[i]=await part(d.parts[i]);}}));
+ const bytes=new Uint8Array(d.bytes);let at=0;for(const b of chunks){bytes.set(b,at);at+=b.length;}if(at!==d.bytes||await digest(bytes)!==d.sha256)throw Error('Unity data reconstruction integrity');
+ const response=new Response(bytes,{status:200,headers:{'Content-Type':'application/octet-stream','Content-Length':String(at)}});Object.defineProperty(response,'url',{value:u.href});return response;};})();</script><meta name="color-scheme" content="dark">
+  <title>摩摩餐廳 · 開發審查版</title>
+  <style>
+    :root{color-scheme:dark;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;background:#8cbde8;color:#ffe9b8}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#8cbde8}
+    body{display:grid;grid-template-rows:minmax(0,1fr);user-select:none}
+    #release-bar{position:fixed;left:6px;bottom:6px;z-index:5;max-width:45vw;font-size:11px;letter-spacing:.02em}
+    #release-bar summary{cursor:pointer;width:max-content;list-style:none;opacity:.8}
+    #release-bar[open] summary{opacity:1}#release-bar .release-details{margin-top:5px;padding:8px;background:#263b4deb;border-radius:5px;overflow-wrap:anywhere}
+    #release-badge{padding:2px 9px;border-radius:999px;background:#8e4b20;color:#fff4d4;font-weight:700}.production #release-badge{background:#2e7047}.formal #release-badge{background:none;font-weight:400;opacity:.45}
+    #unity-area{min-height:0;display:grid;place-items:center;padding:0}
+    #unity-shell{position:relative;width:min(100%,calc(100vh*16/9));max-height:100%;aspect-ratio:16/9;background:#8cbde8}
+    #unity-canvas{display:block;width:100%;height:100%;background:#8cbde8;outline:none}
+    #loading{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#20130ef2;z-index:2}
+    #loading[hidden]{display:none}#progress-track{width:min(360px,70vw);height:12px;border:1px solid #a96b35;border-radius:10px;overflow:hidden;background:#0e0906}
+    #progress{height:100%;width:0;background:linear-gradient(90deg,#d4772d,#ffd36a);transition:width .15s}
+    #unity-warning{position:absolute;z-index:4;left:50%;top:10px;transform:translateX(-50%);width:min(760px,92%)}
+    #unity-warning div{padding:10px 14px;margin:4px;border-radius:6px;background:#8d2f25;color:white;box-shadow:0 2px 12px #0008}
+    #fullscreen{position:absolute;right:10px;bottom:10px;z-index:3;width:38px;height:38px;border:3px solid #b5530f;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fffdf2,#ffd58a);box-shadow:inset 0 0 0 2px #fff;color:#c0560f;font-size:19px;line-height:1;padding:0;cursor:pointer}#fullscreen:hover{filter:brightness(1.08)}
+    @media (max-width:800px){#release-bar{font-size:12px}#unity-area{padding:0}#unity-shell{width:100%;max-height:100%}}
+    @media (max-width:620px){
+      .development #release-bar{font-size:10px;max-width:55vw}
+      .development #unity-area{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+      .development #unity-shell{width:100%;height:100%;aspect-ratio:auto;min-height:0;max-height:100%}
+    }
+  </style>
+</head>
+<body class="development">
+  <details id="release-bar"><summary><span id="release-badge">開發審查版 · 版本</span></summary><div class="release-details"><div>UGS development</div><div>local-first-development-20261222-132936Z</div><div>local-first · 82b5f689</div></div></details>
+  <main id="unity-area">
+    <section id="unity-shell">
+      <canvas id="unity-canvas" width="960" height="600" tabindex="0" aria-label="摩摩餐廳遊戲"></canvas>
+      <div id="loading"><strong>摩摩餐廳載入中…</strong><div id="progress-track"><div id="progress"></div></div></div>
+      <div id="unity-warning" aria-live="polite"></div>
+      <button id="fullscreen" type="button" title="全螢幕" aria-label="全螢幕">⛶</button>
+    </section>
+  </main>
+  <script>
+    const canvas=document.querySelector("#unity-canvas"),loading=document.querySelector("#loading"),progress=document.querySelector("#progress");
+    window.__moleBuild={environment:"development",version:"local-first-development-20261222-132936Z"};window.__moleErrors=[];
+    function unityShowBanner(message,type){const host=document.querySelector("#unity-warning"),item=document.createElement("div");item.textContent=message;host.appendChild(item);if(type!=="error")setTimeout(()=>item.remove(),5000);if(type==="error")window.__moleErrors.push(String(message));}
+    const buildUrl="Build",config={
+      dataUrl:buildUrl+"/fa783ddbac6b5c0a62c4aa35fceb02a6.data.unityweb?review=local-first-development-20261222-132936Z",frameworkUrl:buildUrl+"/67141d9eb0c8987911140c6a977feb33.framework.js.unityweb?review=local-first-development-20261222-132936Z",codeUrl:buildUrl+"/715a68bd7bf940c8dbc3c583011e3ccd.wasm.unityweb?review=local-first-development-20261222-132936Z",
+      streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"MoleRestaurant",
+      productVersion:"1.0",showBanner:unityShowBanner,matchWebGLToCanvasSize:true
+    };
+    // Unity cannot see the download of the split data file, so the page reports that part itself.
+    const loadingText=document.querySelector("#loading strong");let shown=0;
+    const showProgress=value=>{shown=Math.max(shown,Math.min(1,value));progress.style.width=`${Math.round(shown*100)}%`;loadingText.textContent=`摩摩餐廳載入中… ${Math.round(shown*100)}%`;};
+    window.__moleDataProgress=fraction=>showProgress(fraction*.9);
+    const loader=document.createElement("script");loader.src=buildUrl+"/ccdb23b2f9dceaec7664a66edd8837d4.loader.js?review=local-first-development-20261222-132936Z";
+    loader.onload=()=>createUnityInstance(canvas,config,showProgress).then(instance=>{
+      window.__moleUnity=instance;window.__moleUnityReady=true;loading.hidden=true;canvas.focus();
+      document.querySelector("#fullscreen").onclick=()=>instance.SetFullscreen(1);
+      instance.SendMessage("GameSession","BrowserVisibilityChanged",document.visibilityState);
+    }).catch(error=>{window.__moleErrors.push(String(error));unityShowBanner(error,"error");});
+    loader.onerror=()=>unityShowBanner("無法載入遊戲啟動程式。請重新整理或稍後再試。","error");document.body.appendChild(loader);
+    document.addEventListener("visibilitychange",()=>window.__moleUnity?.SendMessage("GameSession","BrowserVisibilityChanged",document.visibilityState));
+  </script>
+</body>
+</html>
