@@ -1,0 +1,1831 @@
+// One protected item is the atomic session/revision/economy boundary in each environment.
+const { DataApi } = require('@unity-services/cloud-save-1.4');
+const PROJECT = 'b05b695d-9793-47a6-9cbc-e8714e63db7e';
+const KEY = 'mole_first_release_qa_v1';
+const ENVIRONMENTS = {
+  'cab92d79-301e-498b-94b7-4fbf82889e63': { name: 'development', grants: {
+    development_test_001: [{ kind: 'coins', amount: 100 }],
+    development_item_test_001: [{ kind: 'item', itemId: 'potato', amount: 2 }]
+  } },
+
+};
+// Owner-approved private QA interior catalog, 2026-10-28. No recipe/payment balance changes.
+const ORIGINAL_INTERIORS=Object.freeze({
+  "1330004": {
+    "level": 1,
+    "price": 500,
+    "seatCapacity": 3,
+    "plateCount": 2,
+    "stoveIds": [
+      "1330004:stove:1",
+      "1330004:stove:2",
+      "1330004:stove:3"
+    ]
+  },
+  "1330006": {
+    "level": 5,
+    "price": 700,
+    "seatCapacity": 4,
+    "plateCount": 2,
+    "stoveIds": [
+      "1330006:stove:1",
+      "1330006:stove:2",
+      "1330006:stove:3"
+    ]
+  },
+  "1330010": {
+    "level": 8,
+    "price": 1200,
+    "seatCapacity": 4,
+    "plateCount": 3,
+    "stoveIds": [
+      "1330010:stove:1",
+      "1330010:stove:2",
+      "1330010:stove:3"
+    ]
+  },
+  "1330012": {
+    "level": 16,
+    "price": 2400,
+    "seatCapacity": 5,
+    "plateCount": 3,
+    "stoveIds": [
+      "1330012:stove:1",
+      "1330012:stove:2",
+      "1330012:stove:3",
+      "1330012:stove:4"
+    ]
+  },
+  "1330017": {
+    "level": 20,
+    "price": 3000,
+    "seatCapacity": 5,
+    "plateCount": 4,
+    "stoveIds": [
+      "1330017:stove:1",
+      "1330017:stove:2",
+      "1330017:stove:3",
+      "1330017:stove:4"
+    ]
+  },
+  "1330009": {
+    "level": 5,
+    "price": 700,
+    "seatCapacity": 4,
+    "plateCount": 2,
+    "stoveIds": [
+      "1330009:stove:1",
+      "1330009:stove:2",
+      "1330009:stove:3"
+    ]
+  },
+  "1330011": {
+    "level": 8,
+    "price": 1200,
+    "seatCapacity": 4,
+    "plateCount": 3,
+    "stoveIds": [
+      "1330011:stove:1",
+      "1330011:stove:2",
+      "1330011:stove:3"
+    ]
+  },
+  "1330013": {
+    "level": 16,
+    "price": 2400,
+    "seatCapacity": 5,
+    "plateCount": 3,
+    "stoveIds": [
+      "1330013:stove:1",
+      "1330013:stove:2",
+      "1330013:stove:3",
+      "1330013:stove:4"
+    ]
+  },
+  "1330018": {
+    "level": 20,
+    "price": 3000,
+    "seatCapacity": 5,
+    "plateCount": 4,
+    "stoveIds": [
+      "1330018:stove:1",
+      "1330018:stove:2",
+      "1330018:stove:3",
+      "1330018:stove:4"
+    ]
+  },
+  "1330014": {
+    "level": 1,
+    "price": 1000,
+    "seatCapacity": 4,
+    "plateCount": 3,
+    "stoveIds": [
+      "1330014:stove:1",
+      "1330014:stove:2",
+      "1330014:stove:3",
+      "1330014:stove:4"
+    ]
+  },
+  "1330015": {
+    "level": 1,
+    "price": 5000,
+    "seatCapacity": 6,
+    "plateCount": 4,
+    "stoveIds": [
+      "1330015:stove:1",
+      "1330015:stove:2",
+      "1330015:stove:3",
+      "1330015:stove:4",
+      "1330015:stove:5",
+      "1330015:stove:6"
+    ]
+  },
+  "1330019": {
+    "level": 1,
+    "price": 1500,
+    "seatCapacity": 5,
+    "plateCount": 4,
+    "stoveIds": [
+      "1330019:stove:1",
+      "1330019:stove:2",
+      "1330019:stove:3",
+      "1330019:stove:4"
+    ]
+  },
+  "1330020": {
+    "level": 1,
+    "price": 50000,
+    "seatCapacity": 7,
+    "plateCount": 4,
+    "stoveIds": [
+      "1330020:stove:1",
+      "1330020:stove:2",
+      "1330020:stove:3",
+      "1330020:stove:4",
+      "1330020:stove:5",
+      "1330020:stove:6",
+      "1330020:stove:7"
+    ]
+  },
+  "1330023": {
+    "level": 1,
+    "price": 100000,
+    "seatCapacity": 8,
+    "plateCount": 6,
+    "stoveIds": [
+      "1330023:stove:1",
+      "1330023:stove:2",
+      "1330023:stove:3",
+      "1330023:stove:4",
+      "1330023:stove:5",
+      "1330023:stove:6",
+      "1330023:stove:7"
+    ]
+  },
+  "1330024": {
+    "level": 1,
+    "price": 20000,
+    "seatCapacity": 6,
+    "plateCount": 6,
+    "stoveIds": [
+      "1330024:stove:1",
+      "1330024:stove:2",
+      "1330024:stove:3",
+      "1330024:stove:4",
+      "1330024:stove:5"
+    ]
+  }
+});
+const LEGACY_INTERIORS=['starting-restaurant','classic-garden'];
+const INTERIOR_LAYOUTS=Object.freeze({
+ 'starting-restaurant':{seatCapacity:3,plateCount:2,stoveIds:['Stove 01','Stove 02','Stove 03']},
+ 'classic-garden':{seatCapacity:4,plateCount:3,stoveIds:['Stove 01','Stove 02','Stove 03']},
+ ...ORIGINAL_INTERIORS
+});
+const INTERIOR_RULES_VERSION='restaurant-interiors-v1-2026-10-28';
+function interiorStateValid(s) {return Array.isArray(s.ownedInteriorIds)&&
+ s.ownedInteriorIds.every(id=>!!INTERIOR_LAYOUTS[id])&&new Set(s.ownedInteriorIds).size===s.ownedInteriorIds.length&&
+ s.ownedInteriorIds.includes(s.layoutId)&&
+ Array.isArray(s.interiorPurchaseReceipts)&&s.interiorPurchaseReceipts.length<=128&&
+ s.interiorPurchaseReceipts.every(id=>typeof id==='string'&&id.length>=16&&id.length<=80);}
+const clone = value => JSON.parse(JSON.stringify(value));
+const ITEM_IDS = new Set(['momo-bean','potato','cucumber','qq-sesame','flour','duck-egg','cherry-tomato','apple','strawberry','pumpkin',
+  'seven-color-flower','fresh-egg','cabbage','corn','carrot','crayfish','wave-vegetable','grape','pomegranate',
+  'eggplant','watermelon','peach','coconut','banana','morning-glory','pulan-flower','kalan-flower','cotton-candy','magic-candy-bean',
+  'firefly-grass','chicken-feed','raw-milk']);
+// Immutable v1 cultivation rules. Accepted jobs snapshot their result and deadline.
+const FARM_RULES_VERSION='farming-v1-2026-09-23';
+const FARM_CROPS=Object.freeze(Object.fromEntries([
+  ['seven-color-flower',1,2,10],['pumpkin',1,1,15],['cucumber',1,2,20],['carrot',1,3,25],
+  ['potato',1,5,25],['apple',2,2,30],['cabbage',2,3,40],
+  ['pomegranate',2,2,40],['qq-sesame',2,5,50],['cherry-tomato',4,4,60],
+  ['momo-bean',4,4,80],['grape',8,3,105],['corn',8,2,115],['strawberry',8,4,140],
+  // Added 2026-12-23: grown only, not sold as ingredients. Times and prices are ours; the original sold only some of these seeds.
+  ['eggplant',1,2,15],['watermelon',2,2,45],['peach',2,2,40],['coconut',4,3,70],['banana',4,3,90],['morning-glory',4,2,75],['pulan-flower',4,2,75],['kalan-flower',4,2,75],['cotton-candy',4,2,80],['magic-candy-bean',8,3,120],
+  ['firefly-grass',2,3,40] // the cow's feed
+].map(([itemId,hours,quantity,seedlingPrice])=>['seedling-'+itemId,
+  Object.freeze({itemId,seedlingItemId:'seedling-'+itemId,growthSeconds:hours*3600,quantity,seedlingPrice})])));
+const FARM_UNLOCK_PRICES=Object.freeze([500,1000,2000,4000,8000,16000]);
+// The ranch (2026-12-23), kept in farm.animals. The animals, what they eat and what they give are the original's
+// (goods table 1270002, 1270012, 1270044); how it is played is ours, since the original kept that on its server:
+// an animal is fed one of its feed and is busy for a cycle; a young one is a stage older after it (1 chick, 2 young,
+// 3 grown), a grown one has its produce to be collected. Raw milk from the cow is ours too: the original's cow gave calves.
+// Feed is given to one animal, or poured into the trough for every hungry animal that eats it (the original's way in).
+// The pond holds the water kinds (water:true): they eat nothing in the original's table, grow by themselves over one
+// cycle from the moment they are put in, and are then netted out as what they are, which takes them from the pond.
+const RANCH_RULES_VERSION='ranch-v1-2026-12-23',RANCH_CAPACITY=6,RANCH_POND=4;
+const RANCH_ANIMALS=Object.freeze({
+  duck:Object.freeze({price:300,feed:'carrot',product:'duck-egg',quantity:2,cycleSeconds:7200}),
+  hen:Object.freeze({price:500,feed:'chicken-feed',product:'fresh-egg',quantity:2,cycleSeconds:7200}),
+  cow:Object.freeze({price:2000,feed:'firefly-grass',product:'raw-milk',quantity:1,cycleSeconds:14400}),
+  crayfish:Object.freeze({price:150,feed:null,product:'crayfish',quantity:1,cycleSeconds:28800,water:true})});
+const ranchCount=(animals,water)=>animals.filter(a=>!!RANCH_ANIMALS[a.kind]?.water===water).length;
+function ranchValid(animals){return animals===undefined||(Array.isArray(animals)&&animals.length<=RANCH_CAPACITY+RANCH_POND&&animals.every(a=>
+  a&&Object.keys(a).sort().join('|')==='fedAt|kind|readyAt|rulesVersion|stage'&&!!RANCH_ANIMALS[a.kind]&&integer(a.stage,1)&&a.stage<=3&&
+  Number.isFinite(a.fedAt)&&a.fedAt>=0&&Number.isFinite(a.readyAt)&&(a.readyAt===0||a.readyAt>a.fedAt)&&
+  typeof a.rulesVersion==='string'&&a.rulesVersion.length<=80)&&ranchCount(animals,false)<=RANCH_CAPACITY&&ranchCount(animals,true)<=RANCH_POND);}
+for(const crop of Object.values(FARM_CROPS))ITEM_IDS.add(crop.seedlingItemId);
+// Never grown in the original, so only sold as an ingredient (Owner, 2026-12-16). Seedlings bought before stay a known item, or their saves would be refused.
+ITEM_IDS.add('seedling-wave-vegetable');
+const initialFarm=()=>({unlockedPlots:4,plots:Array.from({length:10},()=>null),transactionIds:[]});
+const FARM_RECEIPT_LIMIT=128;
+function farmReceipt(farm,id){farm.transactionIds.push(id);if(farm.transactionIds.length>FARM_RECEIPT_LIMIT)farm.transactionIds.shift();}
+function sameKeys(a,b){return !!a&&!!b&&Object.keys(a).sort().join('|')===Object.keys(b).sort().join('|');}
+// A save from before the ranch has no animals, which is the same as none.
+const farmKeys=f=>Object.keys(f).filter(k=>k!=='animals').sort().join('|');
+// Field by field: a client writes an animal's fields in its own order, so the two texts differ while the animals are the same.
+function ranchEqual(a,b){a=a??[];b=b??[];return Array.isArray(a)&&Array.isArray(b)&&a.length===b.length&&a.every((x,i)=>{const y=b[i];
+  return !!x&&!!y&&sameKeys(x,y)&&['kind','stage','fedAt','readyAt','rulesVersion'].every(key=>x[key]===y[key]);});}
+function farmEqual(a,b){return !!a&&!!b&&farmKeys(a)===farmKeys(b)&&ranchEqual(a.animals,b.animals)&&Array.isArray(a.transactionIds)&&Array.isArray(b.transactionIds)&&
+  Array.isArray(a.plots)&&Array.isArray(b.plots)&&a.unlockedPlots===b.unlockedPlots&&a.transactionIds.length===b.transactionIds.length&&
+  a.transactionIds.every((id,i)=>id===b.transactionIds[i])&&a.plots.length===b.plots.length&&a.plots.every((job,i)=>{
+    const prior=b.plots[i];return job===null?prior===null:prior!==null&&sameKeys(job,prior)&&
+      ['seedlingItemId','itemId','quantity','plantedAt','readyAt','rulesVersion'].every(key=>job[key]===prior[key]);
+  });}
+function farmValid(farm){
+  return farm&&ranchValid(farm.animals)&&integer(farm.unlockedPlots,4)&&farm.unlockedPlots<=10&&Array.isArray(farm.plots)&&farm.plots.length===10&&
+    Array.isArray(farm.transactionIds)&&farm.transactionIds.length<=FARM_RECEIPT_LIMIT&&
+    farm.transactionIds.every(id=>typeof id==='string'&&id.length>=16&&id.length<=80)&&
+    new Set(farm.transactionIds).size===farm.transactionIds.length&&
+    farm.plots.every((job,index)=>index>=farm.unlockedPlots?job===null:job===null||
+      (job&&typeof job.seedlingItemId==='string'&&ITEM_IDS.has(job.seedlingItemId)&&
+      ITEM_IDS.has(job.itemId)&&integer(job.quantity,1)&&job.quantity<=1000&&
+      typeof job.rulesVersion==='string'&&job.rulesVersion.length<=80&&
+      Number.isFinite(job.plantedAt)&&job.plantedAt>0&&Number.isFinite(job.readyAt)&&job.readyAt>job.plantedAt));
+}
+// Cloud Code, not the player snapshot, resolves every purchasable item, quantity and price.
+const SHOP_OFFERS = Object.fromEntries([
+  ['momo-bean',40],['potato',10],['cucumber',20],['qq-sesame',20],['flour',10],['duck-egg',15],
+  ['cherry-tomato',30],['apple',30],['strawberry',70],['pumpkin',30],['seven-color-flower',10],
+  ['fresh-egg',10],['cabbage',25],['corn',115],['carrot',15],['crayfish',400],
+  ['wave-vegetable',50],['grape',70],['pomegranate',40]
+].map(([itemId,coinPrice])=>['shop-'+itemId+'-1',{itemId,quantity:1,coinPrice,available:true}]));
+for(const crop of Object.values(FARM_CROPS))SHOP_OFFERS['shop-'+crop.seedlingItemId+'-1']={
+  itemId:crop.seedlingItemId,quantity:1,coinPrice:crop.seedlingPrice,available:true,requiresFarm:true};
+// Sold with the seedlings at the home; the original's price was zero, a thing given out.
+SHOP_OFFERS['shop-chicken-feed-1']={itemId:'chicken-feed',quantity:1,coinPrice:10,available:true,requiresFarm:true};
+const INVENTORY_RECEIPT_LIMIT = 128;
+const RECONCILIATION_RECEIPT_LIMIT = 16;
+const MASTERY_ALLOCATION_RECEIPT_LIMIT = 128;
+const MASTERY_RULES_VERSION = 'mastery-v1-2026-09-25';
+const MASTERY_LEGACY_ORDER_VERSION = 'mastery-legacy-order-v1';
+// BEGIN GENERATED MASTERY THRESHOLDS
+const MASTERY_THRESHOLDS = Object.freeze({
+  "placeholder-01": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "placeholder-02": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "placeholder-03": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "placeholder-04": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "placeholder-05": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "placeholder-06": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "placeholder-07": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "placeholder-08": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "placeholder-09": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "placeholder-10": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "placeholder-11": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "placeholder-12": Object.freeze([1,3,6,10,15,21,28,35,42,50]),
+  "cadence-bridge-a": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "cadence-bridge-b": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l06-lemon-cake": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l13-four-seasons-flower-soup": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l15-rainbow-berry-fish": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l17-mystic-lake-crab-puff": Object.freeze([1,3,6,10,15,21,28,35,42,50]),
+  "classic-l18-tuna-mushroom-pizza": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l21-rose-steamed-tart": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l22-snow-dingding": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l23-lotus-drink": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l25-grape-slush": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l27-zodiac-cookies": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l28-sweet-sour-ice": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l29-cloud-sponge-cake": Object.freeze([1,3,6,10,15,21,28,35,42,50]),
+  "classic-l32-honey-fruit-drink": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l36-rainbow-salad": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l38-black-pepper-sirloin": Object.freeze([1,3,6,10,15,21,28,35,42,50]),
+  "classic-l42-seven-treasure-rice": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l46-little-devil-pizza": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l47-orange-pudding-drink": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l50-ram-cookie": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l52-musical-chocolate": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l56-double-chocolate-cake": Object.freeze([1,3,6,10,15,21,28,35,42,50]),
+  "classic-l58-moon-boat-yogurt-ice": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l06-happy-vegetable-cake": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l09-black-sesame-porridge": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l16-ram-buns": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l20-mason-fruit-soup": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l21-strawberry-crushed-ice": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l24-pumpkin-bean-rice": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l26-seven-color-strawberry-ice": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l30-heart-egg-burger": Object.freeze([1,3,6,10,15,21,28,35,42,50]),
+  "classic-l33-rainbow-cooler": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l34-carrot-rice": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l40-spicy-crayfish": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l43-mashed-potatoes": Object.freeze([4,10,20,36,58,88,125,170,220,280]),
+  "classic-l44-ram-duck-egg-noodles": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l48-caramel-ram-pudding": Object.freeze([4,10,20,36,58,88,125,170,220,280]),
+  "classic-l54-vegetable-egg-roll": Object.freeze([1,3,6,10,15,21,28,35,42,50]),
+  "classic-l60-grape-pomegranate-pie": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l01-summer-cold-noodles": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l01-fruit-ice-zongzi": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l01-fruit-rice-balls": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l01-colorful-tata-crisp": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l01-mooncake": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l01-colorful-zongzi": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l01-pumpkin-bowl": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l07-jack-pumpkin-crisp": Object.freeze([1,3,6,10,15,21,28,35,42,50]),
+  "classic-l10-omelette-rice": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l19-hawaii-ice-drink": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l22-fruit-harvest-cake": Object.freeze([2,5,10,17,26,38,52,67,83,100]),
+  "classic-l25-water-egg-burger": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l28-secret-pancake": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l31-pumpkin-pudding": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l35-grilled-lahm-mushroom": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l37-five-color-salad": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l04-candied-fruit": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l40-potato-chips": Object.freeze([8,20,42,72,115,170,240,325,430,560]),
+  "classic-l45-sakura-ice-cake": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+  "classic-l55-berry-mochi": Object.freeze([4,10,20,36,58,88,125,170,220,280]),
+  "classic-l57-shrimp-platter": Object.freeze([6,15,32,58,92,138,195,265,350,450]),
+});
+const MASTERY_BASE_REWARDS = Object.freeze({
+  "placeholder-01": Object.freeze({servings:15,experience:5,coinCost:0}),
+  "placeholder-02": Object.freeze({servings:10,experience:2,coinCost:20}),
+  "placeholder-03": Object.freeze({servings:35,experience:10,coinCost:100}),
+  "placeholder-04": Object.freeze({servings:680,experience:90,coinCost:1200}),
+  "placeholder-05": Object.freeze({servings:1000,experience:10,coinCost:1400}),
+  "placeholder-06": Object.freeze({servings:80,experience:3,coinCost:140}),
+  "placeholder-07": Object.freeze({servings:300,experience:5,coinCost:260}),
+  "placeholder-08": Object.freeze({servings:1400,experience:50,coinCost:1800}),
+  "placeholder-09": Object.freeze({servings:300,experience:5,coinCost:230}),
+  "placeholder-10": Object.freeze({servings:150,experience:3,coinCost:260}),
+  "placeholder-11": Object.freeze({servings:90,experience:8,coinCost:150}),
+  "placeholder-12": Object.freeze({servings:700,experience:40,coinCost:1400}),
+  "cadence-bridge-a": Object.freeze({servings:160,experience:15,coinCost:1400}),
+  "cadence-bridge-b": Object.freeze({servings:1000,experience:180,coinCost:0}),
+  "classic-l06-lemon-cake": Object.freeze({servings:300,experience:20,coinCost:300}),
+  "classic-l13-four-seasons-flower-soup": Object.freeze({servings:320,experience:5,coinCost:260}),
+  "classic-l15-rainbow-berry-fish": Object.freeze({servings:300,experience:5,coinCost:500}),
+  "classic-l17-mystic-lake-crab-puff": Object.freeze({servings:1000,experience:100,coinCost:3400}),
+  "classic-l18-tuna-mushroom-pizza": Object.freeze({servings:720,experience:50,coinCost:2800}),
+  "classic-l21-rose-steamed-tart": Object.freeze({servings:30,experience:15,coinCost:140}),
+  "classic-l22-snow-dingding": Object.freeze({servings:600,experience:60,coinCost:3000}),
+  "classic-l23-lotus-drink": Object.freeze({servings:10,experience:6,coinCost:100}),
+  "classic-l25-grape-slush": Object.freeze({servings:20,experience:6,coinCost:100}),
+  "classic-l27-zodiac-cookies": Object.freeze({servings:120,experience:15,coinCost:600}),
+  "classic-l28-sweet-sour-ice": Object.freeze({servings:200,experience:7,coinCost:400}),
+  "classic-l29-cloud-sponge-cake": Object.freeze({servings:1000,experience:200,coinCost:4000}),
+  "classic-l32-honey-fruit-drink": Object.freeze({servings:45,experience:30,coinCost:500}),
+  "classic-l36-rainbow-salad": Object.freeze({servings:500,experience:20,coinCost:1200}),
+  "classic-l38-black-pepper-sirloin": Object.freeze({servings:800,experience:350,coinCost:4200}),
+  "classic-l42-seven-treasure-rice": Object.freeze({servings:400,experience:200,coinCost:3500}),
+  "classic-l46-little-devil-pizza": Object.freeze({servings:600,experience:300,coinCost:4000}),
+  "classic-l47-orange-pudding-drink": Object.freeze({servings:300,experience:60,coinCost:3000}),
+  "classic-l50-ram-cookie": Object.freeze({servings:100,experience:15,coinCost:1000}),
+  "classic-l52-musical-chocolate": Object.freeze({servings:100,experience:12,coinCost:1000}),
+  "classic-l56-double-chocolate-cake": Object.freeze({servings:600,experience:500,coinCost:5500}),
+  "classic-l58-moon-boat-yogurt-ice": Object.freeze({servings:100,experience:20,coinCost:1000}),
+  "classic-l06-happy-vegetable-cake": Object.freeze({servings:90,experience:35,coinCost:0}),
+  "classic-l09-black-sesame-porridge": Object.freeze({servings:100,experience:75,coinCost:0}),
+  "classic-l16-ram-buns": Object.freeze({servings:40,experience:10,coinCost:0}),
+  "classic-l20-mason-fruit-soup": Object.freeze({servings:900,experience:30,coinCost:0}),
+  "classic-l21-strawberry-crushed-ice": Object.freeze({servings:300,experience:90,coinCost:0}),
+  "classic-l24-pumpkin-bean-rice": Object.freeze({servings:700,experience:150,coinCost:0}),
+  "classic-l26-seven-color-strawberry-ice": Object.freeze({servings:30,experience:90,coinCost:0}),
+  "classic-l30-heart-egg-burger": Object.freeze({servings:1200,experience:340,coinCost:0}),
+  "classic-l33-rainbow-cooler": Object.freeze({servings:300,experience:110,coinCost:0}),
+  "classic-l34-carrot-rice": Object.freeze({servings:500,experience:180,coinCost:0}),
+  "classic-l40-spicy-crayfish": Object.freeze({servings:500,experience:150,coinCost:0}),
+  "classic-l43-mashed-potatoes": Object.freeze({servings:1200,experience:300,coinCost:0}),
+  "classic-l44-ram-duck-egg-noodles": Object.freeze({servings:100,experience:20,coinCost:0}),
+  "classic-l48-caramel-ram-pudding": Object.freeze({servings:500,experience:500,coinCost:0}),
+  "classic-l54-vegetable-egg-roll": Object.freeze({servings:1000,experience:700,coinCost:0}),
+  "classic-l60-grape-pomegranate-pie": Object.freeze({servings:60,experience:20,coinCost:0}),
+  "classic-l01-summer-cold-noodles": Object.freeze({servings:20,experience:5,coinCost:0}),
+  "classic-l01-fruit-ice-zongzi": Object.freeze({servings:30,experience:5,coinCost:0}),
+  "classic-l01-fruit-rice-balls": Object.freeze({servings:40,experience:5,coinCost:100}),
+  "classic-l01-colorful-tata-crisp": Object.freeze({servings:25,experience:10,coinCost:200}),
+  "classic-l01-mooncake": Object.freeze({servings:30,experience:8,coinCost:200}),
+  "classic-l01-colorful-zongzi": Object.freeze({servings:30,experience:10,coinCost:300}),
+  "classic-l01-pumpkin-bowl": Object.freeze({servings:300,experience:15,coinCost:500}),
+  "classic-l07-jack-pumpkin-crisp": Object.freeze({servings:1440,experience:240,coinCost:0}),
+  "classic-l10-omelette-rice": Object.freeze({servings:350,experience:90,coinCost:1500}),
+  "classic-l19-hawaii-ice-drink": Object.freeze({servings:500,experience:10,coinCost:500}),
+  "classic-l22-fruit-harvest-cake": Object.freeze({servings:300,experience:80,coinCost:3000}),
+  "classic-l25-water-egg-burger": Object.freeze({servings:30,experience:40,coinCost:0}),
+  "classic-l28-secret-pancake": Object.freeze({servings:100,experience:110,coinCost:0}),
+  "classic-l31-pumpkin-pudding": Object.freeze({servings:200,experience:110,coinCost:0}),
+  "classic-l35-grilled-lahm-mushroom": Object.freeze({servings:20,experience:60,coinCost:0}),
+  "classic-l37-five-color-salad": Object.freeze({servings:300,experience:60,coinCost:1200}),
+  "classic-l04-candied-fruit": Object.freeze({servings:50,experience:20,coinCost:100}),
+  "classic-l40-potato-chips": Object.freeze({servings:60,experience:60,coinCost:0}),
+  "classic-l45-sakura-ice-cake": Object.freeze({servings:150,experience:40,coinCost:1000}),
+  "classic-l55-berry-mochi": Object.freeze({servings:500,experience:250,coinCost:0}),
+  "classic-l57-shrimp-platter": Object.freeze({servings:300,experience:120,coinCost:0}),
+});
+// What a dish takes besides coins; the wandering magician gives it back.
+const RECIPE_INGREDIENTS = Object.freeze({
+  "placeholder-01": Object.freeze({"momo-bean":1}),
+  "cadence-bridge-b": Object.freeze({"potato":2}),
+  "classic-l06-happy-vegetable-cake": Object.freeze({"potato":2,"cucumber":2}),
+  "classic-l09-black-sesame-porridge": Object.freeze({"qq-sesame":5}),
+  "classic-l16-ram-buns": Object.freeze({"flour":2,"duck-egg":1}),
+  "classic-l20-mason-fruit-soup": Object.freeze({"cherry-tomato":3,"apple":2}),
+  "classic-l21-strawberry-crushed-ice": Object.freeze({"strawberry":4}),
+  "classic-l24-pumpkin-bean-rice": Object.freeze({"pumpkin":1,"momo-bean":4}),
+  "classic-l26-seven-color-strawberry-ice": Object.freeze({"strawberry":2,"seven-color-flower":2}),
+  "classic-l30-heart-egg-burger": Object.freeze({"fresh-egg":2,"cabbage":3}),
+  "classic-l33-rainbow-cooler": Object.freeze({"corn":2,"strawberry":2}),
+  "classic-l34-carrot-rice": Object.freeze({"carrot":3,"cabbage":2}),
+  "classic-l40-spicy-crayfish": Object.freeze({"crayfish":2}),
+  "classic-l43-mashed-potatoes": Object.freeze({"potato":5}),
+  "classic-l44-ram-duck-egg-noodles": Object.freeze({"duck-egg":2,"flour":2}),
+  "classic-l48-caramel-ram-pudding": Object.freeze({"fresh-egg":2,"wave-vegetable":1}),
+  "classic-l54-vegetable-egg-roll": Object.freeze({"cherry-tomato":4,"cabbage":1}),
+  "classic-l60-grape-pomegranate-pie": Object.freeze({"grape":3,"pomegranate":2}),
+  "classic-l01-summer-cold-noodles": Object.freeze({"cucumber":2,"flour":1,"cherry-tomato":1}),
+  "classic-l01-fruit-ice-zongzi": Object.freeze({"apple":2,"strawberry":1}),
+  "classic-l07-jack-pumpkin-crisp": Object.freeze({"flour":2,"pumpkin":1}),
+  "classic-l25-water-egg-burger": Object.freeze({"fresh-egg":2}),
+  "classic-l28-secret-pancake": Object.freeze({"flour":2,"potato":3}),
+  "classic-l31-pumpkin-pudding": Object.freeze({"pumpkin":2,"fresh-egg":1}),
+  "classic-l35-grilled-lahm-mushroom": Object.freeze({"cabbage":2}),
+  "classic-l40-potato-chips": Object.freeze({"potato":5}),
+  "classic-l55-berry-mochi": Object.freeze({"strawberry":2,"grape":2,"flour":1}),
+  "classic-l57-shrimp-platter": Object.freeze({"crayfish":2,"corn":1}),
+});
+// END GENERATED MASTERY THRESHOLDS
+const ECONOMIC_RULES_VERSION = 'restaurant-economy-v1-2026-09-22';
+const RECIPE_ECONOMICS = Object.fromEntries([
+  ['placeholder-01',10],['placeholder-02',3],['placeholder-03',5],['placeholder-04',2],['placeholder-05',2],['placeholder-06',3],
+  ['placeholder-07',3],['placeholder-08',2],['placeholder-09',1],['placeholder-10',2],['placeholder-11',2],['placeholder-12',7],
+  ['cadence-bridge-a',10],['cadence-bridge-b',2],['classic-l06-lemon-cake',2],['classic-l13-four-seasons-flower-soup',1],
+  ['classic-l15-rainbow-berry-fish',2],['classic-l17-mystic-lake-crab-puff',5],['classic-l18-tuna-mushroom-pizza',9],
+  ['classic-l21-rose-steamed-tart',6],['classic-l22-snow-dingding',10],['classic-l23-lotus-drink',17],
+  ['classic-l25-grape-slush',7],['classic-l27-zodiac-cookies',7],['classic-l28-sweet-sour-ice',3],
+  ['classic-l29-cloud-sponge-cake',10],['classic-l32-honey-fruit-drink',20],['classic-l36-rainbow-salad',4],
+  ['classic-l38-black-pepper-sirloin',22],['classic-l42-seven-treasure-rice',35],['classic-l46-little-devil-pizza',30],
+  ['classic-l47-orange-pudding-drink',12],['classic-l50-ram-cookie',12],['classic-l52-musical-chocolate',13],
+  ['classic-l56-double-chocolate-cake',48],['classic-l58-moon-boat-yogurt-ice',11],['classic-l06-happy-vegetable-cake',2],
+  ['classic-l09-black-sesame-porridge',15],['classic-l16-ram-buns',13],['classic-l20-mason-fruit-soup',2],
+  ['classic-l21-strawberry-crushed-ice',5],['classic-l24-pumpkin-bean-rice',10],['classic-l26-seven-color-strawberry-ice',10],
+  ['classic-l30-heart-egg-burger',10],['classic-l33-rainbow-cooler',6],['classic-l34-carrot-rice',15],
+  ['classic-l40-spicy-crayfish',5],['classic-l43-mashed-potatoes',5],['classic-l44-ram-duck-egg-noodles',15],
+  ['classic-l48-caramel-ram-pudding',50],['classic-l54-vegetable-egg-roll',12],['classic-l60-grape-pomegranate-pie',30],
+  // The 21 originals added on 2026-12-17 (Tools/Author-MissingDishes.py).
+  ['classic-l01-summer-cold-noodles',5],['classic-l01-fruit-ice-zongzi',15],['classic-l01-fruit-rice-balls',15],
+  ['classic-l01-colorful-tata-crisp',30],['classic-l01-mooncake',15],['classic-l01-colorful-zongzi',25],
+  ['classic-l01-pumpkin-bowl',4],['classic-l07-jack-pumpkin-crisp',3],['classic-l10-omelette-rice',10],
+  ['classic-l19-hawaii-ice-drink',2],['classic-l22-fruit-harvest-cake',25],['classic-l25-water-egg-burger',25],
+  ['classic-l28-secret-pancake',7],['classic-l31-pumpkin-pudding',5],['classic-l35-grilled-lahm-mushroom',20],
+  ['classic-l37-five-color-salad',8],['classic-l04-candied-fruit',20],['classic-l40-potato-chips',12],
+  ['classic-l45-sakura-ice-cake',10],['classic-l55-berry-mochi',6],['classic-l57-shrimp-platter',7]
+].map(([id,sellPricePerServing])=>[id,{sellPricePerServing,eatingDurationSeconds:10}]));
+const ECONOMIC_RULES = Object.freeze({
+  version: ECONOMIC_RULES_VERSION,
+  baselinePerHour: 450,
+  mealWindows: Object.freeze([
+    Object.freeze({startMinute:360,endMinute:540,bonusPerHour:250}),
+    Object.freeze({startMinute:660,endMinute:840,bonusPerHour:425}),
+    Object.freeze({startMinute:1020,endMinute:1200,bonusPerHour:550})
+  ]),
+  layouts: Object.freeze({
+    'starting-restaurant': Object.freeze({seatCapacity:3}),
+    'classic-garden': Object.freeze({seatCapacity:4})
+  }),
+  staffCount: 2,
+  seatTransitionSeconds: 3,
+  deliverySeconds: 5,
+  exitTransitionSeconds: 2,
+  recipes: Object.freeze(RECIPE_ECONOMICS)
+});
+// Rules are immutable once published. A future economic revision must add a new entry and
+// retain old entries until their watermarks have been reconciled and explicitly migrated.
+const INTERIOR_RULES=Object.freeze({...ECONOMIC_RULES,version:INTERIOR_RULES_VERSION,
+ layouts:Object.freeze(Object.fromEntries(Object.entries(INTERIOR_LAYOUTS).map(([id,row])=>[id,Object.freeze({seatCapacity:row.seatCapacity})])))});
+const EMPLOYEE_RULES_VERSION='restaurant-employees-b-2026-10-28';
+const EMPLOYEE_RULES=Object.freeze({...INTERIOR_RULES,version:EMPLOYEE_RULES_VERSION,staffCount:0});
+const CHRISTMAS_EVENT=Object.freeze({id:'christmas-desserts-2026',preview:Date.parse('2026-12-16T16:00:00Z')/1000,
+  start:Date.parse('2026-12-23T16:00:00Z')/1000,end:Date.parse('2026-12-26T16:00:00Z')/1000,
+  recipes:Object.freeze(['placeholder-03','classic-l06-lemon-cake','classic-l50-ram-cookie'])});
+// The same days as SeasonalEvents.cs: the week around each festival, Taiwan time. Dishes are sold all year; on these days
+// half the price comes on top and more guests come (Owner, 2026-12-17).
+const festivalWeek=(id,recipes)=>day=>{const at=Date.parse(day+'T00:00:00+08:00')/1000;
+  return Object.freeze({id:id+'-'+day.slice(0,4),preview:at-10*86400,start:at-3*86400,end:at+4*86400,recipes:Object.freeze(recipes)});};
+const SEASONAL_EVENTS=Object.freeze([CHRISTMAS_EVENT,
+  ...['2027-02-06','2028-01-26','2029-02-13','2030-02-03','2031-01-23'].map(festivalWeek('lunar-new-year',['classic-l04-candied-fruit','classic-l42-seven-treasure-rice','classic-l55-berry-mochi'])),
+  ...['2027-06-09','2028-05-28','2029-06-16','2030-06-05','2031-06-24'].map(festivalWeek('dragon-boat',['classic-l01-colorful-zongzi','classic-l01-fruit-ice-zongzi'])),
+  ...['2027-09-15','2028-10-03','2029-09-22','2030-09-12','2031-10-01'].map(festivalWeek('mid-autumn',['classic-l01-mooncake']))]);
+const CHRISTMAS_INTERIOR_VERSION='restaurant-interiors-christmas-2026-v1';
+const CHRISTMAS_EMPLOYEE_VERSION='restaurant-employees-christmas-2026-v1';
+const CHRISTMAS_INTERIOR_RULES=Object.freeze({...INTERIOR_RULES,version:CHRISTMAS_INTERIOR_VERSION,christmas:true});
+const CHRISTMAS_EMPLOYEE_RULES=Object.freeze({...EMPLOYEE_RULES,version:CHRISTMAS_EMPLOYEE_VERSION,christmas:true});
+const CARE_VERSION='restaurant-lahm-care-2026-v1';
+// Owner, 2026-12-16: guests follow the original formula (addLamuByRestaurant.guestTimerFun), then the
+// meal period and the holiday scale it. At most one guest every two seconds, as in the original.
+// The version string stays: a page and its rules ship together, and an earlier release must still be
+// able to open the save. The client half is ServiceSettings.Rate.
+// Owner, 2026-12-22: the hours that are no meal count 0.8 and the small hours 0.5, so that a full house at dinner is not a
+// full house all day; supper (21-23) is ours. The three meals are the original's. ServiceSettings.cs carries the same numbers.
+const GUEST_FLOW=Object.freeze({perReputation:17/95,basePerMinute:40/19,maximumPerMinute:30,holidayMultiplier:1.2,
+  mealMultipliers:Object.freeze([1.2,1.4,1.5]),offPeakMultiplier:.8,
+  slots:Object.freeze([[0,360,.5],[360,540,1.2],[660,840,1.4],[1020,1200,1.5],[1260,1380,1.2]].map(([startMinute,endMinute,multiplier])=>Object.freeze({startMinute,endMinute,multiplier})))});
+const CARE_RULES=Object.freeze({...CHRISTMAS_EMPLOYEE_RULES,version:CARE_VERSION,guestFlow:GUEST_FLOW});
+const ECONOMIC_RULES_BY_VERSION = Object.freeze({[ECONOMIC_RULES_VERSION]:ECONOMIC_RULES,[INTERIOR_RULES_VERSION]:INTERIOR_RULES,[EMPLOYEE_RULES_VERSION]:EMPLOYEE_RULES,
+  [CHRISTMAS_INTERIOR_VERSION]:CHRISTMAS_INTERIOR_RULES,[CHRISTMAS_EMPLOYEE_VERSION]:CHRISTMAS_EMPLOYEE_RULES,[CARE_VERSION]:CARE_RULES});
+// Count actual completion instants in [start,end), without per-meal replay or changing supply order.
+function christmasCount(recipeId,count,firstCompletion,interval,rules) {
+  if(!rules.christmas||count===0)return 0;
+  return SEASONAL_EVENTS.filter(event=>event.recipes.includes(recipeId)).reduce((sum,event)=>sum+countWithin(event,count,firstCompletion,interval),0);
+}
+function countWithin(event,count,firstCompletion,interval) {
+  if(!Number.isFinite(firstCompletion)||!Number.isFinite(interval)||interval<0)throw new Error('Invalid completion time');
+  if(interval===0)return firstCompletion>=event.start&&firstCompletion<event.end?count:0;
+  const firstAtOrAfter=boundary=>{
+    let index=Math.max(0,Math.min(count,Math.ceil((boundary-firstCompletion)/interval)));
+    // Fractional cadence at epoch-sized timestamps can round the inverse quotient across an
+    // integer. Check adjacent actual completion instants; do not widen the approved time window.
+    if(index>0&&firstCompletion+(index-1)*interval>=boundary)index--;
+    if(index<count&&firstCompletion+index*interval<boundary)index++;
+    return index;
+  };
+  const from=firstAtOrAfter(event.start),until=firstAtOrAfter(event.end);
+  return Math.max(0,until-from);
+}
+function recordInventoryReceipt(profile,operationId) {
+  profile.inventoryTransactionIds.push(operationId);
+  if(profile.inventoryTransactionIds.length>INVENTORY_RECEIPT_LIMIT)
+    profile.inventoryTransactionIds.splice(0,profile.inventoryTransactionIds.length-INVENTORY_RECEIPT_LIMIT);
+}
+function compactLegacyReceipts(profile) {
+  if(Array.isArray(profile.inventoryTransactionIds)&&profile.inventoryTransactionIds.length>INVENTORY_RECEIPT_LIMIT)
+    profile.inventoryTransactionIds=profile.inventoryTransactionIds.slice(-INVENTORY_RECEIPT_LIMIT);
+}
+function inventoryCannotIncrease(before,after) {
+  const owned=new Map(before.map(row=>[row.itemId,row.quantity]));
+  return after.every(row=>row.quantity<=(owned.get(row.itemId)??0));
+}
+const ZONE_FORMATTERS = new Map();
+function zoneFormatter(timeZone) {
+  if(!ZONE_FORMATTERS.has(timeZone))ZONE_FORMATTERS.set(timeZone,new Intl.DateTimeFormat('en-CA',{
+    timeZone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'
+  }));
+  return ZONE_FORMATTERS.get(timeZone);
+}
+function validTimeZone(timeZone) {
+  if(typeof timeZone!=='string'||timeZone.length<3||timeZone.length>100)return false;
+  try { zoneFormatter(timeZone).format(new Date(0)); return true; } catch { return false; }
+}
+function zonedParts(epochSeconds,timeZone) {
+  const values={};
+  for(const part of zoneFormatter(timeZone).formatToParts(new Date(epochSeconds*1000)))
+    if(part.type!=='literal')values[part.type]=Number(part.value);
+  return {year:values.year,month:values.month,day:values.day,hour:values.hour,minute:values.minute,second:values.second};
+}
+function addLocalDays(date,days) {
+  const value=new Date(Date.UTC(date.year,date.month-1,date.day+days,12));
+  return {year:value.getUTCFullYear(),month:value.getUTCMonth()+1,day:value.getUTCDate()};
+}
+function localEpoch(date,minute,timeZone) {
+  const target=Date.UTC(date.year,date.month-1,date.day,Math.floor(minute/60),minute%60,0);
+  let guess=target;
+  for(let attempt=0;attempt<4;attempt++) {
+    const p=zonedParts(guess/1000,timeZone);
+    const represented=Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second);
+    const correction=target-represented;
+    guess+=correction;
+    if(correction===0)break;
+  }
+  return guess/1000;
+}
+function trafficRateAt(epochSeconds,timeZone,rules=ECONOMIC_RULES,reputationTenths=50) {
+  const local=zonedParts(epochSeconds,timeZone),minute=local.hour*60+local.minute;
+  const open=rules.mealWindows.map(window=>window.startMinute<=window.endMinute
+    ? minute>=window.startMinute&&minute<window.endMinute
+    : minute>=window.startMinute||minute<window.endMinute);
+  const flow=rules.guestFlow;
+  if(!flow)return rules.mealWindows.reduce((rate,window,i)=>rate+(open[i]?window.bonusPerHour:0),rules.baselinePerHour);
+  let perMinute=flow.perReputation*reputationTenths/10+flow.basePerMinute;
+  const slot=flow.slots.find(s=>minute>=s.startMinute&&minute<s.endMinute);perMinute*=slot?slot.multiplier:flow.offPeakMultiplier;
+  if(SEASONAL_EVENTS.some(event=>epochSeconds>=event.start&&epochSeconds<event.end))perMinute*=flow.holidayMultiplier;
+  return 60*Math.min(flow.maximumPerMinute,perMinute);
+}
+function nextTrafficBoundary(after,timeZone,rules=ECONOMIC_RULES) {
+  const daily=nextDailyTrafficBoundary(after,timeZone,rules);
+  if(!rules.guestFlow)return daily;
+  // The holiday runs on Taiwan time, whatever the restaurant's own time zone is.
+  return Math.min(daily,...SEASONAL_EVENTS.flatMap(event=>[event.start,event.end]).filter(at=>at>after+1e-6));
+}
+function nextDailyTrafficBoundary(after,timeZone,rules) {
+  const p=zonedParts(after,timeZone),base={year:p.year,month:p.month,day:p.day};
+  const minutes=[...new Set([0,...(rules.guestFlow?.slots??rules.mealWindows).flatMap(w=>[w.startMinute,w.endMinute])])].sort((a,b)=>a-b);
+  for(let day=0;day<3;day++) {
+    const date=addLocalDays(base,day);
+    for(const minute of minutes) {
+      const candidate=localEpoch(date,minute,timeZone);
+      if(candidate>after+1e-6)return candidate;
+    }
+  }
+  throw new Error('Unable to resolve canonical traffic boundary');
+}
+function assignedRecipeIds(snapshot) {
+  const stock=snapshot.stock;
+  return stock.assignmentVersion===1&&Array.isArray(stock.servingSlots)
+    ? stock.servingSlots.filter(Boolean) : stock.servingRecipeIds;
+}
+function stockEntry(snapshot,recipeId) { return snapshot.stock.food.find(row=>row.recipeId===recipeId); }
+function consumeServingBatch(snapshot,recipeId,count) {
+  const entry=stockEntry(snapshot,recipeId);
+  if(!entry||!integer(count,1)||entry.servings<count)throw new Error('Invalid serving reservation');
+  entry.servings-=count;
+  if(entry.servings===0) {
+    snapshot.stock.food=snapshot.stock.food.filter(row=>row!==entry);
+    snapshot.stock.servingRecipeIds=snapshot.stock.servingRecipeIds.filter(id=>id!==recipeId);
+    if(snapshot.stock.assignmentVersion===1)snapshot.stock.servingSlots=snapshot.stock.servingSlots.map(id=>id===recipeId?'':id);
+  }
+}
+function eligibleRecipe(snapshot,rules=ECONOMIC_RULES) {
+  for(const recipeId of assignedRecipeIds(snapshot))
+    if((stockEntry(snapshot,recipeId)?.servings??0)>0&&rules.recipes[recipeId])return recipeId;
+  return null;
+}
+function masteryProgress(snapshot,recipeId) {
+  return snapshot.profile.recipeProgress?.find(row=>row.recipeId===recipeId);
+}
+function masteryStar(recipeId,completed) {
+  return (MASTERY_THRESHOLDS[recipeId]??[]).filter(threshold=>completed>=threshold).length;
+}
+function coinPercent(progress) { return progress ? 3*progress.coinFocus+progress.balanced : 0; }
+function addCompletedMeals(snapshot,recipeId,count,summary,rules=ECONOMIC_RULES,firstCompletion=NaN,interval=0) {
+  if(count===0)return;
+  const recipe=rules.recipes[recipeId];
+  if(!recipe||!integer(count,1))throw new Error('Unknown canonical meal');
+  // The immutable versioned catalog is the payment authority, including for migrated meals.
+  const base=recipe.sellPricePerServing;
+  const progress=masteryProgress(snapshot,recipeId);
+  const hundredths=count*base*coinPercent(progress)+(progress?.coinCarry??0);
+  if(!Number.isSafeInteger(hundredths))throw new Error('Economic overflow');
+  const eventCoins=christmasCount(recipeId,count,firstCompletion,interval,rules)*Math.floor(base/2);
+  const coins=count*base+Math.floor(hundredths/100)+eventCoins;
+  if(!Number.isSafeInteger(coins)||!Number.isSafeInteger(snapshot.profile.coins+coins)||
+      !Number.isSafeInteger(snapshot.revenue+coins)||!Number.isSafeInteger(snapshot.mealsCompleted+count))throw new Error('Economic overflow');
+  snapshot.profile.coins+=coins;snapshot.revenue+=coins;snapshot.mealsCompleted+=count;
+  if(progress)progress.coinCarry=hundredths%100;
+  summary.completedMeals+=count;summary.coinsEarned+=coins;summary.eventCoinsEarned=(summary.eventCoinsEarned??0)+eventCoins;
+  if(!Number.isSafeInteger(summary.completedMeals)||!Number.isSafeInteger(summary.coinsEarned))throw new Error('Summary overflow');
+}
+function appendReconciliationReceipt(snapshot,operationId,summary) {
+  snapshot.reconciliationReceipts.push({operationId,summary:clone(summary)});
+  if(snapshot.reconciliationReceipts.length>RECONCILIATION_RECEIPT_LIMIT)
+    snapshot.reconciliationReceipts.splice(0,snapshot.reconciliationReceipts.length-RECONCILIATION_RECEIPT_LIMIT);
+}
+function reconciliationReceipt(snapshot,operationId) {
+  return snapshot.reconciliationReceipts?.find(receipt=>receipt.operationId===operationId)?.summary??null;
+}
+
+// Employee B policy is source-bound; unresolved original server tables never default to free.
+const EMPLOYEE_POLICY = {"version":"employee-b-2026-10-28","approved":true,"clock":"calendar","capacity":[2,2,2,2,2,2,2,2,3,3,3,3,3,3,3,3,3,3,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],"workSeconds":{"2":86400,"3":172800,"4":259200,"5":345600,"101":432000,"101skill":604800},"adoptionPrice":1000,"seedSeconds":86400,"initialStage":1,"firstWorkingStage":2,"npcOffers":[{"id":"remake-npc-01","name":"圓圓","level":1,"price":1000,"seconds":86400,"stage":3,"color":4,"note":"看起來很可愛，不過體力不太好。"},{"id":"remake-npc-02","name":"跑跑","level":1,"price":1000,"seconds":86400,"stage":3,"color":5,"note":"調皮的小傢伙，總是喜歡亂跑。"},{"id":"remake-npc-03","name":"乖乖","level":9,"price":2000,"seconds":172800,"stage":3,"color":3,"note":"很乖巧，客人一定很喜歡牠。"},{"id":"remake-npc-04","name":"壯壯","level":19,"price":4000,"seconds":259200,"stage":3,"color":10,"note":"體格健壯，走路也很快。"},{"id":"remake-npc-05","name":"阿勤","level":40,"price":7000,"seconds":345600,"stage":3,"color":8,"note":"受過專業訓練，做事井井有條。"}],"authority":"Owner explicit reply 2026-10-28: accepted proposed remake rules; five named helpers and renewal 2026-12-16; wages and days from the Owner's memory of the original 2026-12-19","maximumSeconds":604800};
+
+const CARE_ITEMS=[{"sourceId":"180001","id":"lahm-care-180001","name":"巧克力豆","price":10,"maximum":99999,"reusable":false,"available":true,"hungry":20,"thirsty":0,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180001\",\"Name\":\"巧克力豆\",\"Grade\":\"0\",\"Price\":\"10\",\"Hungry\":\"20\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180002","id":"lahm-care-180002","name":"麥香牛奶","price":10,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":20,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180002\",\"Name\":\"麦香牛奶\",\"Grade\":\"0\",\"Price\":\"10\",\"Hungry\":\"0\",\"Thirsty\":\"20\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180003","id":"lahm-care-180003","name":"泡泡浴","price":10,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":20,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180003\",\"Name\":\"泡泡浴\",\"Grade\":\"0\",\"Price\":\"10\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"20\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180004","id":"lahm-care-180004","name":"運動足球","price":800,"maximum":1,"reusable":true,"available":true,"hungry":0,"thirsty":0,"sanitary":0,"spirit":15,"stages":[2,3,4,101],"action":"football","reason":"","original":"{\"ID\":\"180004\",\"Name\":\"运动足球\",\"Grade\":\"0\",\"Price\":\"800\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"15\",\"Type\":\"2\",\"Max\":\"1\",\"Attr\":\"3\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180005","id":"lahm-care-180005","name":"萬能藥水","price":400,"maximum":99999,"reusable":false,"available":false,"hungry":20,"thirsty":20,"sanitary":20,"spirit":20,"stages":[2,3,4,101],"action":"","reason":"特殊效果尚未實作","original":"{\"ID\":\"180005\",\"Name\":\"万能药水\",\"Grade\":\"0\",\"Price\":\"400\",\"Hungry\":\"20\",\"Thirsty\":\"20\",\"Sanitary\":\"20\",\"Spirit\":\"20\",\"Type\":\"1\",\"Curability\":\"1\",\"Attr\":\"5\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180006","id":"lahm-care-180006","name":"復活十字架","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":60,"thirsty":60,"sanitary":60,"spirit":60,"stages":[2,3,4,101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180006\",\"Name\":\"复活十字架\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"60\",\"Thirsty\":\"60\",\"Sanitary\":\"60\",\"Spirit\":\"60\",\"Type\":\"1\",\"Rebirth\":\"1\",\"Attr\":\"6\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180007","id":"lahm-care-180007","name":"青葉粽子","price":25,"maximum":99999,"reusable":false,"available":true,"hungry":20,"thirsty":0,"sanitary":0,"spirit":10,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180007\",\"Name\":\"青叶粽子\",\"Grade\":\"0\",\"Price\":\"25\",\"Hungry\":\"20\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"10\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180008","id":"lahm-care-180008","name":"漿果果汁","price":20,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":50,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180008\",\"Name\":\"浆果果汁\",\"Grade\":\"0\",\"Price\":\"20\",\"Hungry\":\"0\",\"Thirsty\":\"50\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180009","id":"lahm-care-180009","name":"青蘋果洗面奶","price":20,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":50,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180009\",\"Name\":\"青苹果洗面奶\",\"Grade\":\"0\",\"Price\":\"20\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"50\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180010","id":"lahm-care-180010","name":"冰鎮西瓜","price":20,"maximum":99999,"reusable":false,"available":true,"hungry":20,"thirsty":20,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180010\",\"Name\":\"冰镇西瓜\",\"Grade\":\"0\",\"Price\":\"20\",\"Hungry\":\"20\",\"Thirsty\":\"20\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180011","id":"lahm-care-180011","name":"逗寵物1","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":10,"stages":[],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180011\",\"Name\":\"逗宠物1\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"10\",\"Type\":\"1\",\"Tradability\":\"2\"}"},{"sourceId":"180012","id":"lahm-care-180012","name":"逗寵物2","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":10,"stages":[],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180012\",\"Name\":\"逗宠物2\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"10\",\"Type\":\"1\",\"Tradability\":\"2\"}"},{"sourceId":"180013","id":"lahm-care-180013","name":"逗寵物3","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":10,"stages":[],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180013\",\"Name\":\"逗宠物3\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"10\",\"Type\":\"1\",\"Tradability\":\"2\"}"},{"sourceId":"180014","id":"lahm-care-180014","name":"運動可樂","price":15,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":30,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180014\",\"Name\":\"运动可乐\",\"Grade\":\"0\",\"Price\":\"15\",\"Hungry\":\"0\",\"Thirsty\":\"30\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180015","id":"lahm-care-180015","name":"蔬菜濃湯","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":50,"thirsty":50,"sanitary":0,"spirit":50,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180015\",\"Name\":\"蔬菜浓汤\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"50\",\"Thirsty\":\"50\",\"Sanitary\":\"0\",\"Spirit\":\"50\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180016","id":"lahm-care-180016","name":"中秋月餅","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":30,"thirsty":30,"sanitary":0,"spirit":30,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180016\",\"Name\":\"中秋月饼\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"30\",\"Thirsty\":\"30\",\"Sanitary\":\"0\",\"Spirit\":\"30\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180017","id":"lahm-care-180017","name":"熊熊餅乾","price":15,"maximum":99999,"reusable":false,"available":true,"hungry":30,"thirsty":0,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180017\",\"Name\":\"熊熊饼干\",\"Grade\":\"0\",\"Price\":\"15\",\"Hungry\":\"30\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180018","id":"lahm-care-180018","name":"摩香漢堡","price":20,"maximum":99999,"reusable":false,"available":true,"hungry":40,"thirsty":0,"sanitary":0,"spirit":0,"stages":[3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180018\",\"Name\":\"摩香汉堡\",\"Grade\":\"0\",\"Price\":\"20\",\"Hungry\":\"40\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180019","id":"lahm-care-180019","name":"水晶蛋糕","price":40,"maximum":99999,"reusable":false,"available":true,"hungry":80,"thirsty":0,"sanitary":0,"spirit":0,"stages":[4,101],"action":"food","reason":"","original":"{\"ID\":\"180019\",\"Name\":\"水晶蛋糕\",\"Grade\":\"0\",\"Price\":\"40\",\"Hungry\":\"80\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180020","id":"lahm-care-180020","name":"火腿三明治","price":30,"maximum":99999,"reusable":false,"available":true,"hungry":60,"thirsty":0,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180020\",\"Name\":\"火腿三明治\",\"Grade\":\"0\",\"Price\":\"30\",\"Hungry\":\"60\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180021","id":"lahm-care-180021","name":"兔兔胡蘿蔔汁","price":30,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":60,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180021\",\"Name\":\"兔兔胡萝卜汁\",\"Grade\":\"0\",\"Price\":\"30\",\"Hungry\":\"0\",\"Thirsty\":\"60\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180022","id":"lahm-care-180022","name":"清爽沐浴露","price":30,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":60,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180022\",\"Name\":\"清爽沐浴露\",\"Grade\":\"0\",\"Price\":\"30\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"60\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180023","id":"lahm-care-180023","name":"魔法彈簧","price":1200,"maximum":1,"reusable":true,"available":true,"hungry":0,"thirsty":0,"sanitary":0,"spirit":30,"stages":[2,3,4,101],"action":"spring","reason":"","original":"{\"ID\":\"180023\",\"Name\":\"魔法弹簧\",\"Grade\":\"0\",\"Price\":\"1200\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"30\",\"Type\":\"2\",\"Max\":\"1\",\"Attr\":\"3\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180024","id":"lahm-care-180024","name":"喜刷刷牙膏","price":15,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":30,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180024\",\"Name\":\"喜刷刷牙膏\",\"Grade\":\"0\",\"Price\":\"15\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"30\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180025","id":"lahm-care-180025","name":"跳跳布丁","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":20,"thirsty":20,"sanitary":0,"spirit":20,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180025\",\"Name\":\"跳跳布丁\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"20\",\"Thirsty\":\"20\",\"Sanitary\":\"0\",\"Spirit\":\"20\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180026","id":"lahm-care-180026","name":"樂刷刷","price":0,"maximum":1,"reusable":false,"available":false,"hungry":-30,"thirsty":-30,"sanitary":-40,"spirit":0,"stages":[2,3,4,101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180026\",\"Name\":\"乐刷刷\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"-30\",\"Thirsty\":\"-30\",\"Sanitary\":\"-40\",\"Spirit\":\"0\",\"Type\":\"2\",\"Max\":\"1\",\"Attr\":\"3\",\"Eat\":\"2,3,4,101\",\"Tool\":\"1\",\"Tradability\":\"2\"}"},{"sourceId":"180027","id":"lahm-care-180027","name":"可可果","price":25,"maximum":99999,"reusable":false,"available":true,"hungry":50,"thirsty":0,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180027\",\"Name\":\"可可果\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"50\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180028","id":"lahm-care-180028","name":"咕咕果","price":25,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":50,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180028\",\"Name\":\"咕咕果\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"50\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180029","id":"lahm-care-180029","name":"爽爽果","price":25,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":50,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180029\",\"Name\":\"爽爽果\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"50\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180030","id":"lahm-care-180030","name":"開心果","price":40,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":0,"spirit":50,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180030\",\"Name\":\"开心果\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"50\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180031","id":"lahm-care-180031","name":"綠色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180031\",\"Name\":\"绿色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"10\",\"Tradability\":\"2\"}"},{"sourceId":"180032","id":"lahm-care-180032","name":"橙色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180032\",\"Name\":\"橙色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"5\",\"Tradability\":\"2\"}"},{"sourceId":"180033","id":"lahm-care-180033","name":"藍色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180033\",\"Name\":\"蓝色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"3\",\"Tradability\":\"2\"}"},{"sourceId":"180034","id":"lahm-care-180034","name":"紫色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180034\",\"Name\":\"紫色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"8\",\"Tradability\":\"2\"}"},{"sourceId":"180035","id":"lahm-care-180035","name":"紅色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180035\",\"Name\":\"红色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"1\",\"Tradability\":\"2\"}"},{"sourceId":"180036","id":"lahm-care-180036","name":"土色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180036\",\"Name\":\"土色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"9\",\"Tradability\":\"2\"}"},{"sourceId":"180037","id":"lahm-care-180037","name":"粉色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180037\",\"Name\":\"粉色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"4\",\"Tradability\":\"2\"}"},{"sourceId":"180038","id":"lahm-care-180038","name":"灰色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180038\",\"Name\":\"灰色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"6\",\"Tradability\":\"2\"}"},{"sourceId":"180039","id":"lahm-care-180039","name":"黃色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180039\",\"Name\":\"黄色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"2\",\"Tradability\":\"2\"}"},{"sourceId":"180040","id":"lahm-care-180040","name":"黑色變色丸","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":0,"spirit":0,"stages":[101],"action":"","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180040\",\"Name\":\"黑色变色丸\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"3\",\"Eat\":\"101\",\"Tool\":\"2\",\"ColorType\":\"7\",\"Tradability\":\"2\"}"},{"sourceId":"180041","id":"lahm-care-180041","name":"珍味八寶飯","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":40,"thirsty":40,"sanitary":0,"spirit":40,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180041\",\"Name\":\"珍味八宝饭\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"40\",\"Thirsty\":\"40\",\"Sanitary\":\"0\",\"Spirit\":\"40\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180042","id":"lahm-care-180042","name":"餃子","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":25,"thirsty":0,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180042\",\"Name\":\"饺子\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"25\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180043","id":"lahm-care-180043","name":"蘋果派","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":35,"thirsty":35,"sanitary":0,"spirit":35,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180043\",\"Name\":\"苹果派\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"35\",\"Thirsty\":\"35\",\"Sanitary\":\"0\",\"Spirit\":\"35\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180044","id":"lahm-care-180044","name":"草莓派","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":45,"thirsty":45,"sanitary":0,"spirit":45,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180044\",\"Name\":\"草莓派\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"45\",\"Thirsty\":\"45\",\"Sanitary\":\"0\",\"Spirit\":\"45\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180045","id":"lahm-care-180045","name":"拉姆小饅頭","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":25,"thirsty":25,"sanitary":0,"spirit":25,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180045\",\"Name\":\"拉姆小馒头\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"25\",\"Thirsty\":\"25\",\"Sanitary\":\"0\",\"Spirit\":\"25\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180046","id":"lahm-care-180046","name":"黑森林怪味圈","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":30,"thirsty":30,"sanitary":0,"spirit":30,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180046\",\"Name\":\"黑森林怪味圈\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"30\",\"Thirsty\":\"30\",\"Sanitary\":\"0\",\"Spirit\":\"30\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180047","id":"lahm-care-180047","name":"熱狗","price":40,"maximum":99999,"reusable":false,"available":true,"hungry":50,"thirsty":0,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180047\",\"Name\":\"热狗\",\"Grade\":\"0\",\"Price\":\"40\",\"Hungry\":\"50\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180048","id":"lahm-care-180048","name":"西瓜解暑沖飲","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":45,"thirsty":45,"sanitary":0,"spirit":45,"stages":[2,3,4,101],"action":"drenk","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180048\",\"Name\":\"西瓜解暑冲饮\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"45\",\"Thirsty\":\"45\",\"Sanitary\":\"0\",\"Spirit\":\"45\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180049","id":"lahm-care-180049","name":"清涼草莓浴液","price":50,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":50,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180049\",\"Name\":\"清凉草莓浴液\",\"Grade\":\"0\",\"Price\":\"50\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"50\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180050","id":"lahm-care-180050","name":"水螢救治藥水","price":50,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":50,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"特殊效果尚未實作","original":"{\"ID\":\"180050\",\"Name\":\"水萤救治药水\",\"Grade\":\"0\",\"Price\":\"50\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"50\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180051","id":"lahm-care-180051","name":"炎火救治藥水","price":50,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":50,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"特殊效果尚未實作","original":"{\"ID\":\"180051\",\"Name\":\"炎火救治药水\",\"Grade\":\"0\",\"Price\":\"50\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"50\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180052","id":"lahm-care-180052","name":"金沙救治藥水","price":50,"maximum":99999,"reusable":false,"available":false,"hungry":0,"thirsty":0,"sanitary":50,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"特殊效果尚未實作","original":"{\"ID\":\"180052\",\"Name\":\"金沙救治药水\",\"Grade\":\"0\",\"Price\":\"50\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"50\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180053","id":"lahm-care-180053","name":"酸甜蘋果汁","price":20,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":20,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180053\",\"Name\":\"酸甜苹果汁\",\"Grade\":\"0\",\"Price\":\"20\",\"Hungry\":\"0\",\"Thirsty\":\"20\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180054","id":"lahm-care-180054","name":"美味花香豆","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":30,"thirsty":30,"sanitary":0,"spirit":30,"stages":[2,3,4,101],"action":"drenk","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180054\",\"Name\":\"美味花香豆\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"30\",\"Thirsty\":\"30\",\"Sanitary\":\"0\",\"Spirit\":\"30\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180055","id":"lahm-care-180055","name":"牽牛花洗面啫喱","price":30,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":30,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180055\",\"Name\":\"牵牛花洗面啫喱\",\"Grade\":\"0\",\"Price\":\"30\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"30\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180056","id":"lahm-care-180056","name":"冰酷可樂","price":90,"maximum":99999,"reusable":false,"available":true,"hungry":40,"thirsty":40,"sanitary":40,"spirit":40,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180056\",\"Name\":\"冰酷可乐\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"40\",\"Thirsty\":\"40\",\"Sanitary\":\"40\",\"Spirit\":\"40\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180057","id":"lahm-care-180057","name":"雪頂椰汁","price":20,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":20,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180057\",\"Name\":\"雪顶椰汁\",\"Grade\":\"0\",\"Price\":\"20\",\"Hungry\":\"0\",\"Thirsty\":\"20\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"3\"}"},{"sourceId":"180058","id":"lahm-care-180058","name":"愛心魔魔球","price":70,"maximum":99999,"reusable":false,"available":true,"hungry":40,"thirsty":40,"sanitary":0,"spirit":40,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180058\",\"Name\":\"爱心魔魔球\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"40\",\"Thirsty\":\"40\",\"Sanitary\":\"0\",\"Spirit\":\"40\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"2\"}"},{"sourceId":"180059","id":"lahm-care-180059","name":"椰香烤餅","price":0,"maximum":99999,"reusable":false,"available":false,"hungry":20,"thirsty":20,"sanitary":0,"spirit":20,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180059\",\"Name\":\"椰香烤饼\",\"Grade\":\"0\",\"Price\":\"0\",\"Hungry\":\"20\",\"Thirsty\":\"20\",\"Sanitary\":\"0\",\"Spirit\":\"20\",\"Type\":\"1\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"3\"}"},{"sourceId":"180060","id":"lahm-care-180060","name":"拉姆魔法洗面奶","price":40,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":40,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180060\",\"Name\":\"拉姆魔法洗面奶\",\"Grade\":\"0\",\"Price\":\"40\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"40\",\"Spirit\":\"0\",\"Type\":\"1\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\",\"Tradability\":\"3\"}"},{"sourceId":"180061","id":"lahm-care-180061","name":"石榴多多","price":20,"maximum":99,"reusable":false,"available":true,"hungry":0,"thirsty":30,"sanitary":0,"spirit":0,"stages":[2,3,4,101],"action":"drenk","reason":"","original":"{\"ID\":\"180061\",\"Name\":\"石榴多多\",\"Grade\":\"0\",\"Price\":\"20\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"0\",\"Thirsty\":\"30\",\"Sanitary\":\"0\",\"Spirit\":\"0\",\"Attr\":\"1\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180062","id":"lahm-care-180062","name":"仙桃玉米酥","price":0,"maximum":99,"reusable":false,"available":false,"hungry":30,"thirsty":30,"sanitary":0,"spirit":30,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180062\",\"Name\":\"仙桃玉米酥\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"30\",\"Thirsty\":\"30\",\"Sanitary\":\"0\",\"Spirit\":\"30\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180063","id":"lahm-care-180063","name":"石榴甜旋風","price":0,"maximum":99,"reusable":false,"available":false,"hungry":40,"thirsty":40,"sanitary":0,"spirit":40,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180063\",\"Name\":\"石榴甜旋风\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"40\",\"Thirsty\":\"40\",\"Sanitary\":\"0\",\"Spirit\":\"40\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180064","id":"lahm-care-180064","name":"泡泡桃汁浴","price":30,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":30,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180064\",\"Name\":\"泡泡桃汁浴\",\"Grade\":\"0\",\"Price\":\"30\",\"Tradability\":\"2\",\"Type\":\"1\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"30\",\"Spirit\":\"0\",\"Attr\":\"2\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180065","id":"lahm-care-180065","name":"杰克南瓜酥","price":0,"maximum":99,"reusable":false,"available":false,"hungry":40,"thirsty":40,"sanitary":0,"spirit":40,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180065\",\"Name\":\"杰克南瓜酥\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"40\",\"Thirsty\":\"40\",\"Sanitary\":\"0\",\"Spirit\":\"40\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180066","id":"lahm-care-180066","name":"南瓜巫浴液","price":20,"maximum":99,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":40,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180066\",\"Name\":\"南瓜巫浴液\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"40\",\"Spirit\":\"0\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180067","id":"lahm-care-180067","name":"奶油鬼臉匹薩","price":50,"maximum":99,"reusable":false,"available":true,"hungry":30,"thirsty":30,"sanitary":0,"spirit":30,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180067\",\"Name\":\"奶油鬼脸匹萨\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"30\",\"Thirsty\":\"30\",\"Sanitary\":\"0\",\"Spirit\":\"30\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180068","id":"lahm-care-180068","name":"怪味南瓜汁","price":35,"maximum":99,"reusable":false,"available":true,"hungry":20,"thirsty":20,"sanitary":0,"spirit":20,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180068\",\"Name\":\"怪味南瓜汁\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"20\",\"Thirsty\":\"20\",\"Sanitary\":\"0\",\"Spirit\":\"20\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180069","id":"lahm-care-180069","name":"百合花浴液","price":15,"maximum":99,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":30,"spirit":0,"stages":[2,3,4,101],"action":"wash","reason":"","original":"{\"ID\":\"180069\",\"Name\":\"百合花浴液\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"1\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"30\",\"Spirit\":\"0\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180070","id":"lahm-care-180070","name":"雲朵麵包","price":50,"maximum":99,"reusable":false,"available":true,"hungry":30,"thirsty":30,"sanitary":0,"spirit":30,"stages":[2,3,4,101],"action":"food","reason":"","original":"{\"ID\":\"180070\",\"Name\":\"云朵面包\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"1\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"30\",\"Thirsty\":\"30\",\"Sanitary\":\"0\",\"Spirit\":\"30\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180071","id":"lahm-care-180071","name":"拉姆能量星","price":70,"maximum":99,"reusable":false,"available":true,"hungry":30,"thirsty":30,"sanitary":30,"spirit":30,"stages":[2,3,4,5,101,102],"action":"food","reason":"","original":"{\"ID\":\"180071\",\"Name\":\"拉姆能量星\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"3\",\"Type\":\"1\",\"Hungry\":\"30\",\"Thirsty\":\"30\",\"Sanitary\":\"30\",\"Spirit\":\"30\",\"Attr\":\"0\",\"Eat\":\"2,3,4,5,101,102\",\"Max\":\"99\",\"EatType\":\"food\"}"},{"sourceId":"180072","id":"lahm-care-180072","name":"蟲蟲谷特色布丁","price":0,"maximum":99,"reusable":false,"available":false,"hungry":1,"thirsty":1,"sanitary":1,"spirit":1,"stages":[],"action":"drenk","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180072\",\"Name\":\"虫虫谷特色布丁\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"3\",\"Type\":\"1\",\"Hungry\":\"1\",\"Thirsty\":\"1\",\"Sanitary\":\"1\",\"Spirit\":\"1\",\"Attr\":\"1\",\"Max\":\"99\",\"EatType\":\"food\"}"},{"sourceId":"180073","id":"lahm-care-180073","name":"優質牛奶","price":0,"maximum":99,"reusable":false,"available":false,"hungry":50,"thirsty":50,"sanitary":0,"spirit":50,"stages":[2,3,4,5,101,102],"action":"drenk","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180073\",\"Name\":\"优质牛奶\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"3\",\"Type\":\"1\",\"Hungry\":\"50\",\"Thirsty\":\"50\",\"Sanitary\":\"0\",\"Spirit\":\"50\",\"Attr\":\"1\",\"Eat\":\"2,3,4,5,101,102\",\"Max\":\"99\",\"EatType\":\"drenk\"}"},{"sourceId":"180097","id":"lahm-care-180097","name":"比巴卜泡泡糖","price":50,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":0,"spirit":80,"stages":[2,3,4,5,101,102],"action":"food","reason":"","original":"{\"ID\":\"180097\",\"Name\":\"比巴卜泡泡糖\",\"Grade\":\"0\",\"Price\":\"50\",\"Tradability\":\"3\",\"Type\":\"1\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"80\",\"Attr\":\"0\",\"Eat\":\"2,3,4,5,101,102\",\"Max\":\"99999\",\"EatType\":\"gum\"}"},{"sourceId":"180098","id":"lahm-care-180098","name":"熊博士口嚼糖","price":50,"maximum":99999,"reusable":false,"available":true,"hungry":0,"thirsty":0,"sanitary":0,"spirit":80,"stages":[2,3,4,5,101,102],"action":"food","reason":"","original":"{\"ID\":\"180098\",\"Name\":\"熊博士口嚼糖\",\"Grade\":\"0\",\"Price\":\"50\",\"Tradability\":\"3\",\"Type\":\"1\",\"Hungry\":\"0\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"80\",\"Attr\":\"0\",\"Eat\":\"2,3,4,5,101,102\",\"Max\":\"99999\",\"EatType\":\"food\"}"},{"sourceId":"180115","id":"lahm-care-180115","name":"健達奇趣蛋","price":100,"maximum":99999,"reusable":false,"available":true,"hungry":40,"thirsty":0,"sanitary":0,"spirit":60,"stages":[2,3,4,5,101,102],"action":"food","reason":"","original":"{\"ID\":\"180115\",\"Name\":\"健达奇趣蛋\",\"Grade\":\"0\",\"Price\":\"100\",\"Tradability\":\"2\",\"Type\":\"1\",\"Hungry\":\"40\",\"Thirsty\":\"0\",\"Sanitary\":\"0\",\"Spirit\":\"60\",\"Attr\":\"0\",\"Eat\":\"2,3,4,5,101,102\",\"Max\":\"99999\",\"EatType\":\"food\"}"},{"sourceId":"180087","id":"lahm-care-180087","name":"奶油棉花糖","price":0,"maximum":99,"reusable":false,"available":false,"hungry":10,"thirsty":10,"sanitary":10,"spirit":10,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180087\",\"Name\":\"奶油棉花糖\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"10\",\"Thirsty\":\"10\",\"Sanitary\":\"10\",\"Spirit\":\"10\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180088","id":"lahm-care-180088","name":"香蕉棉花糖","price":0,"maximum":99,"reusable":false,"available":false,"hungry":10,"thirsty":10,"sanitary":10,"spirit":10,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180088\",\"Name\":\"香蕉棉花糖\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"10\",\"Thirsty\":\"10\",\"Sanitary\":\"10\",\"Spirit\":\"10\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180089","id":"lahm-care-180089","name":"草莓棉花糖","price":0,"maximum":99,"reusable":false,"available":false,"hungry":10,"thirsty":10,"sanitary":10,"spirit":10,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180089\",\"Name\":\"草莓棉花糖\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"10\",\"Thirsty\":\"10\",\"Sanitary\":\"10\",\"Spirit\":\"10\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"},{"sourceId":"180092","id":"lahm-care-180092","name":"美味拉姆軟糖","price":0,"maximum":99,"reusable":false,"available":false,"hungry":40,"thirsty":40,"sanitary":40,"spirit":40,"stages":[2,3,4,101],"action":"food","reason":"原版零價資料，非一般販售商品","original":"{\"ID\":\"180092\",\"Name\":\"美味拉姆软糖\",\"Grade\":\"0\",\"Price\":\"0\",\"Tradability\":\"2\",\"Max\":\"99\",\"Type\":\"1\",\"Hungry\":\"40\",\"Thirsty\":\"40\",\"Sanitary\":\"40\",\"Spirit\":\"40\",\"Attr\":\"0\",\"Eat\":\"2,3,4,101\"}"}];
+// Not for sale, and still to be used by whoever has them: the dumplings of the dumpling game.
+// Not for sale and still to be used: the dumplings of the dumpling game and what the baking oven makes.
+const EARNED_CARE=new Set(['180042','180065','180063','180016','180043','180044','180045']);
+// The baking oven (the original's module/external/Bake.swf; Docs/MiniGames/BakeOven.md). Three ingredients and a fire:
+// 1 frozen, 2 medium, 3 high (Bake_Food.as choiseHandler, and the Lahm recipe book's own words). The recipes are those of the
+// book whose ingredients this game has; the order the ingredients go in does not matter.
+const BAKE_INGREDIENTS=Object.freeze(['flour','duck-egg','fresh-egg','pumpkin','apple','strawberry','pomegranate','carrot','cabbage','corn','momo-bean','potato','cucumber','qq-sesame','cherry-tomato','seven-color-flower','crayfish','wave-vegetable','grape','eggplant','watermelon','peach','coconut','banana','morning-glory','pulan-flower','kalan-flower','cotton-candy','magic-candy-bean','raw-milk']);
+const BAKE_RECIPES=Object.freeze([
+  ['180065',2,['flour','flour','pumpkin']],['180063',2,['pomegranate','strawberry','pumpkin']],['180016',2,['duck-egg','flour','flour']],
+  ['180043',2,['flour','duck-egg','apple']],['180044',2,['flour','duck-egg','strawberry']],['180045',2,['flour','duck-egg','duck-egg']],
+  ['180061',1,['pomegranate','pomegranate','pomegranate']],['180053',1,['apple','apple','apple']],['180021',1,['carrot','carrot','carrot']],
+  ['180062',2,['peach','flour','corn']],['180057',1,['coconut','coconut','coconut']],['180048',1,['watermelon','watermelon','watermelon']],['180054',2,['pulan-flower','kalan-flower','morning-glory']],['180089',1,['strawberry','cotton-candy','cotton-candy']],['180088',1,['banana','cotton-candy','cotton-candy']],['180087',1,['cotton-candy','cotton-candy','cotton-candy']],['180092',1,['magic-candy-bean','magic-candy-bean','magic-candy-bean']],
+  ['180073',2,['raw-milk','apple','apple']]
+].map(([item,fire,parts])=>Object.freeze({item,fire,parts:Object.freeze(parts),key:[...parts].sort().join('+')})));
+for(const item of CARE_ITEMS){ITEM_IDS.add(item.id);SHOP_OFFERS['shop-'+item.id]={itemId:item.id,coinPrice:item.price,quantity:1,available:item.available,care:true,maximum:item.maximum};}
+const CARE_FIELDS=['hungry','thirsty','sanitary','spirit'],CARE_RATES=[12,16,10,12];
+function careValues(p,at){return CARE_FIELDS.map((k,i)=>Math.max(0,Math.min(100,p[k]-Math.max(0,at-p.lastCareReconciledAt)*CARE_RATES[i]/86400)));}
+function careRest(p,at){if(!p||p.stage===1)return true;if(p.careVersion!==1)return false;return p.needsRest||careValues(p,at).some(v=>v<20);}
+function careBoundary(p){if(!p||p.careVersion!==1||p.stage===1||p.needsRest)return Infinity;return Math.min(...CARE_FIELDS.map((k,i)=>p.lastCareReconciledAt+Math.max(0,p[k]-20)*86400/CARE_RATES[i]+0.000001));}
+function careInitialize(p,now){Object.assign(p,{careVersion:1,stageSince:p.stage===1?p.acquiredAt:p.caredAt||now,hungry:80,thirsty:80,sanitary:80,spirit:80,lastCareReconciledAt:now,playAvailableAt:0,needsRest:false,appearanceMode:'auto',appearanceStage:0});}
+function careReconcile(s,now){if(s.schemaVersion!==8)return;for(const p of s.employees.lahms){if(p.stage===1)continue;const v=careValues(p,now);CARE_FIELDS.forEach((k,i)=>p[k]=v[i]);p.needsRest=p.needsRest||v.some(n=>n<20);p.lastCareReconciledAt=Math.max(p.lastCareReconciledAt,now);}}
+function careValid(p){return p.careVersion===1&&CARE_FIELDS.every(k=>Number.isFinite(p[k])&&p[k]>=0&&p[k]<=100)&&
+ [p.stageSince,p.lastCareReconciledAt,p.playAvailableAt].every(t=>Number.isFinite(t)&&t>=0)&&typeof p.needsRest==='boolean'&&
+ ((p.appearanceMode==='auto'&&p.appearanceStage===0)||(p.appearanceMode==='pinned'&&integer(p.appearanceStage,2)&&p.appearanceStage<=Math.min(4,p.stage)));}
+function careAction(s,q,now,p){
+ if(s.schemaVersion!==8)return 'CLIENT_UPDATE_REQUIRED';
+ if(!p)return 'LAHM_NOT_FOUND';
+ if(p.stage<2)return 'LAHM_NOT_QUALIFIED';
+ if(q.operation==='growLahm'){
+  const seconds=p.stage===2?172800:p.stage===3?345600:Infinity;
+  if(now<p.stageSince+seconds)return 'LAHM_GROWING';
+  if(CARE_FIELDS.some(k=>p[k]<50))return 'LAHM_CARE_REQUIRED';
+  p.stage++;p.stageSince=now;
+ }else if(q.operation==='appearanceLahm'){
+  const stage=q.employeeName==='auto'?0:Number(q.employeeName);
+  if(!integer(stage)||stage!==0&&(stage<2||stage>Math.min(4,p.stage)))return 'INVALID_APPEARANCE';
+  p.appearanceMode=stage===0?'auto':'pinned';p.appearanceStage=stage;
+ }else if(q.operation==='playLahm'||q.operation==='useLahmItem'){
+  let item=q.operation==='playLahm'&&s.profile.itemInventory.some(i=>i.itemId==='lahm-care-180004'&&i.quantity>0)?CARE_ITEMS.find(i=>i.sourceId==='180004'):null,entry=null;
+  if(q.operation==='useLahmItem'){
+   item=CARE_ITEMS.find(i=>i.sourceId===q.employeeName);
+   if(!item||!item.available&&!EARNED_CARE.has(item.sourceId))return 'CARE_ITEM_UNAVAILABLE';
+   if(!item.stages.includes(p.stage))return 'CARE_STAGE_REQUIRED';
+   entry=s.profile.itemInventory.find(i=>i.itemId===item.id);
+   if(!entry||entry.quantity<1)return 'CARE_ITEM_REQUIRED';
+  }
+  if(!item||item.reusable){if(now<p.playAvailableAt)return 'CARE_PLAY_COOLDOWN';p.playAvailableAt=now+14400;}
+  const effects=item?CARE_FIELDS.map(k=>item[k]):[0,0,0,10];
+  CARE_FIELDS.forEach((k,i)=>p[k]=Math.min(100,p[k]+effects[i]));
+  if(item&&!item.reusable){entry.quantity--;s.profile.itemInventory=s.profile.itemInventory.filter(i=>i.quantity>0);}
+  if(CARE_FIELDS.every(k=>p[k]>=30))p.needsRest=false;
+ }else if(q.operation!=='careStatus')return 'INVALID_REQUEST';
+ return null;
+}
+function initialEmployees(owner) {return {ownerId:owner,policyVersion:EMPLOYEE_POLICY.version,nextWorkerId:1,lahms:[],contracts:[],receipts:[]};}
+function employeeActive(c,at){return c.startedAt<=at&&at<c.endsAt&&(c.removedAt===0||at<c.removedAt);}
+// 'away': one of my Lahm helping in a friend's restaurant (workplaceId; name is that restaurant's). 'guest': a friend's Lahm
+// helping here (subjectId is the friend). Nobody is paid for either (Owner, 2026-12-16).
+function employeeCount(s,at){return s.employees?s.employees.contracts.filter(c=>employeeActive(c,at)&&c.kind!=='away'&&(s.schemaVersion!==8||c.kind!=='own'||!careRest(s.employees.lahms.find(p=>p.id===c.subjectId),at))).length:2;}
+function employeeBoundary(s,at){return !s.employees?Infinity:s.employees.contracts.reduce((v,c)=>Math.min(v,...[c.startedAt,c.endsAt,c.removedAt,s.schemaVersion===8&&c.kind==='own'?careBoundary(s.employees.lahms.find(p=>p.id===c.subjectId)):Infinity].filter(t=>t>at)),Infinity);}
+function employeeEqual(a,b){
+ if(a===b)return true;if(a===null||b===null||typeof a!==typeof b)return false;
+ if(Array.isArray(a))return Array.isArray(b)&&a.length===b.length&&a.every((v,i)=>employeeEqual(v,b[i]));
+ return typeof a==='object'&&sameKeys(a,b)&&Object.keys(a).every(k=>employeeEqual(a[k],b[k]));
+}
+function employeeValid(e) {
+ return e&&typeof e.ownerId==='string'&&e.ownerId.length>0&&e.policyVersion===EMPLOYEE_POLICY.version&&integer(e.nextWorkerId,1)&&
+ Array.isArray(e.lahms)&&e.lahms.length<=4&&Array.isArray(e.contracts)&&e.contracts.length<=256&&Array.isArray(e.receipts)&&e.receipts.length<=256&&
+ new Set(e.lahms.map(p=>p.id)).size===e.lahms.length&&new Set(e.contracts.map(c=>c.id)).size===e.contracts.length&&
+ new Set(e.contracts.map(c=>c.workerId)).size===e.contracts.length&&
+ e.lahms.every(p=>typeof p.id==='string'&&p.ownerId===e.ownerId&&typeof p.name==='string'&&p.name.length>0&&p.name.length<=20&&p.color===1&&
+   [1,2,3,4,5,101].includes(p.stage)&&Number.isFinite(p.acquiredAt)&&Number.isFinite(p.caredAt)&&p.caredAt>=0)&&
+ e.contracts.every(c=>typeof c.id==='string'&&integer(c.workerId,1)&&c.workerId<e.nextWorkerId&&['npc','own','away','guest'].includes(c.kind)&&
+   typeof c.subjectId==='string'&&(c.kind==='away'?typeof c.workplaceId==='string'&&c.workplaceId!==e.ownerId:c.workplaceId===e.ownerId)&&integer(c.fee)&&Number.isFinite(c.startedAt)&&Number.isFinite(c.endsAt)&&c.endsAt>c.startedAt&&
+   Number.isFinite(c.removedAt)&&c.removedAt>=0&&(!['own','away'].includes(c.kind)||e.lahms.some(p=>p.id===c.subjectId)))&&e.receipts.every(id=>typeof id==='string');
+}
+function employeeAction(s,q,now,owner) {
+ if(!s.employees||s.employees.ownerId!==owner)return 'EMPLOYEE_STATE_UNAVAILABLE';
+ if(!EMPLOYEE_POLICY.approved||EMPLOYEE_POLICY.clock!=='calendar')return 'EMPLOYEE_RULES_PENDING';
+ const e=s.employees,p=e.lahms.find(x=>x.id===q.employeeId);
+ if(q.operation==='adoptLahm') {
+  if(e.lahms.length>=4)return 'LAHM_LIMIT';
+  const name=typeof q.employeeName==='string'?q.employeeName.trim():'';
+  if(!name||name.length>20)return 'INVALID_EMPLOYEE_NAME';
+  if(s.profile.coins<EMPLOYEE_POLICY.adoptionPrice)return 'INSUFFICIENT_COINS';
+  s.profile.coins-=EMPLOYEE_POLICY.adoptionPrice;
+  const newborn={id:q.operationId,ownerId:owner,name,color:1,stage:1,acquiredAt:now,caredAt:0};if(s.schemaVersion===8)careInitialize(newborn,now);e.lahms.push(newborn);
+ } else if(q.operation==='renameLahm') {
+  // A Lahm's name can be changed whenever its owner likes (Owner, 2026-12-22), by the same rule as a new one's. Where it is
+  // working in its owner's restaurant its contract carries the name too.
+  if(!p)return 'LAHM_NOT_FOUND';
+  const name=typeof q.employeeName==='string'?q.employeeName.trim():'';
+  if(!name||name.length>20)return 'INVALID_EMPLOYEE_NAME';
+  p.name=name;for(const c of e.contracts)if(c.kind==='own'&&c.subjectId===p.id)c.name=name;
+ } else if(q.operation==='careLahm') {
+  if(!p)return 'LAHM_NOT_FOUND';
+  if(p.stage!==1)return null;
+  if(now<p.acquiredAt+EMPLOYEE_POLICY.seedSeconds)return 'LAHM_GROWING';
+  p.stage=EMPLOYEE_POLICY.firstWorkingStage;p.caredAt=now;if(s.schemaVersion===8)careInitialize(p,now);
+ } else if(q.operation==='hireNpc'||q.operation==='assignLahm') {
+  const kind=q.operation==='hireNpc'?'npc':'own';
+  if(e.contracts.some(c=>c.kind===kind&&c.subjectId===q.employeeId&&employeeActive(c,now)))return null;
+  if(kind==='own'&&e.contracts.some(c=>c.kind==='away'&&c.subjectId===q.employeeId&&employeeActive(c,now)))return 'LAHM_AWAY';
+  // A friend's Lahm is a help on top and never stands in the way of hiring.
+  const active=e.contracts.filter(c=>(c.kind==='npc'||c.kind==='own')&&employeeActive(c,now)).length,capacity=EMPLOYEE_POLICY.capacity[Math.min(59,Math.max(0,s.profile.restaurantLevel-1))];
+  if(active>=capacity)return 'EMPLOYEE_CAPACITY';
+  let duration,fee=0,name,stage;
+  if(kind==='npc') {
+   const offer=EMPLOYEE_POLICY.npcOffers.find(o=>o.id===q.employeeId);
+   if(!offer)return 'UNKNOWN_EMPLOYEE_OFFER';
+   if(s.profile.restaurantLevel<offer.level)return 'EMPLOYEE_LEVEL_REQUIRED';
+   fee=offer.price;duration=offer.seconds;name=offer.name;stage=offer.stage;
+   if(!integer(fee)||!integer(duration,1))return 'EMPLOYEE_RULES_PENDING';
+  } else {
+   if(!p)return 'LAHM_NOT_FOUND';
+   duration=EMPLOYEE_POLICY.workSeconds[String(p.stage)];
+   if(!duration)return 'LAHM_NOT_QUALIFIED';
+   if(s.schemaVersion===8&&careRest(p,now))return 'LAHM_NEEDS_REST';
+   name=p.name;stage=p.stage;
+  }
+  if(s.profile.coins<fee)return 'INSUFFICIENT_COINS';
+  s.profile.coins-=fee;
+  // Compact only fully reconciled contracts. Receipts independently protect retried commands.
+  e.contracts=e.contracts.filter(c=>employeeActive(c,now));
+  e.contracts.push({id:q.operationId,workerId:e.nextWorkerId++,kind,subjectId:q.employeeId,name,stage,fee,workplaceId:owner,startedAt:now,endsAt:now+duration,removedAt:0});
+ } else if(q.operation==='sendLahm') {
+  // employeeName: the friend's player id, a bar, and the name of their restaurant.
+  const [place,...rest]=String(q.employeeName??'').split('|'),title=rest.join('|').trim().slice(0,20);
+  if(!/^[A-Za-z0-9_-]{8,64}$/.test(place)||place===owner)return 'INVALID_REQUEST';
+  if(!p)return 'LAHM_NOT_FOUND';
+  if(e.contracts.some(c=>['own','away'].includes(c.kind)&&c.subjectId===p.id&&employeeActive(c,now)))return 'LAHM_AWAY';
+  const duration=EMPLOYEE_POLICY.workSeconds[String(p.stage)];
+  if(!duration)return 'LAHM_NOT_QUALIFIED';
+  if(s.schemaVersion===8&&careRest(p,now))return 'LAHM_NEEDS_REST';
+  e.contracts=e.contracts.filter(c=>employeeActive(c,now));
+  e.contracts.push({id:q.operationId,workerId:e.nextWorkerId++,kind:'away',subjectId:p.id,name:title||'摩摩餐廳',stage:p.stage,fee:0,workplaceId:place,startedAt:now,endsAt:now+duration,removedAt:0});
+ } else if(q.operation==='guestHelpers') {
+  // employeeName: everyone helping here now, as the cloud lists them. Those no longer on it have gone home.
+  let list;try{list=JSON.parse(q.employeeName);}catch{return 'INVALID_REQUEST';}
+  if(!Array.isArray(list)||list.length>5||!list.every(h=>h&&typeof h.id==='string'&&/^[A-Za-z0-9-]{8,64}$/.test(h.id)&&typeof h.from==='string'&&/^[A-Za-z0-9_-]{8,64}$/.test(h.from)&&h.from!==owner&&
+    typeof h.name==='string'&&h.name.trim().length>0&&h.name.length<=20&&EMPLOYEE_POLICY.workSeconds[String(h.stage)]&&Number.isFinite(h.endsAt))||new Set(list.map(h=>h.id)).size!==list.length)return 'INVALID_REQUEST';
+  for(const c of e.contracts)if(c.kind==='guest'&&employeeActive(c,now)&&!list.some(h=>h.id===c.id))c.removedAt=now;
+  e.contracts=e.contracts.filter(c=>employeeActive(c,now));
+  for(const h of list){
+   const endsAt=Math.min(h.endsAt,now+EMPLOYEE_POLICY.workSeconds[String(h.stage)]);
+   if(endsAt>now&&!e.contracts.some(c=>c.id===h.id))e.contracts.push({id:h.id,workerId:e.nextWorkerId++,kind:'guest',subjectId:h.from,name:h.name.trim(),stage:h.stage,fee:0,workplaceId:owner,startedAt:now,endsAt,removedAt:0});
+  }
+ } else if(q.operation==='renewNpc') {
+  // Its own command, so that a repeated hire click can never charge twice.
+  const c=e.contracts.find(c=>c.id===q.employeeId&&c.kind==='npc'&&employeeActive(c,now));
+  if(!c)return 'EMPLOYEE_NOT_FOUND';
+  const offer=EMPLOYEE_POLICY.npcOffers.find(o=>o.id===c.subjectId);
+  if(!offer)return 'UNKNOWN_EMPLOYEE_OFFER';
+  if(c.endsAt+offer.seconds-now>EMPLOYEE_POLICY.maximumSeconds)return 'EMPLOYEE_RENEWAL_LIMIT';
+  if(s.profile.coins<offer.price)return 'INSUFFICIENT_COINS';
+  s.profile.coins-=offer.price;c.fee+=offer.price;c.endsAt+=offer.seconds;
+ } else if(q.operation==='dismissNpc'||q.operation==='recallLahm') {
+  const c=e.contracts.find(c=>c.id===q.employeeId);
+  if(!c)return 'EMPLOYEE_NOT_FOUND';
+  if(!(q.operation==='dismissNpc'?['npc']:['own','away']).includes(c.kind))return 'EMPLOYEE_KIND_MISMATCH';
+  if(employeeActive(c,now))c.removedAt=now;
+ } else {const error=careAction(s,q,now,p);if(error)return error;}
+ e.receipts.push(q.operationId);if(e.receipts.length>256)e.receipts.shift();
+ return null;
+}
+const EMPLOYEE_OPERATIONS=['adoptLahm','renameLahm','careLahm','hireNpc','renewNpc','assignLahm','dismissNpc','recallLahm','sendLahm','guestHelpers','growLahm','appearanceLahm','playLahm','useLahmItem','careStatus'];
+
+function reconcileEconomics(snapshot,endTime,operationId,rules=null) {
+  if(rules===null||rules===undefined)rules=ECONOMIC_RULES_BY_VERSION[snapshot?.economicRulesVersion];
+  if(!Number.isFinite(endTime)||!Number.isFinite(snapshot.economicThrough)||endTime<snapshot.economicThrough)
+    throw new Error('Invalid economic interval');
+  if(!rules||snapshot.economicRulesVersion!==rules.version||!validTimeZone(snapshot.restaurantTimeZone))
+    throw new Error('Unsupported economic authority');
+  const startTime=snapshot.economicThrough;
+  const summary={coinsEarned:0,completedMeals:0,eventCoinsEarned:0,noActivityReason:'',reconciledSeconds:endTime-startTime,servingsConsumed:0};
+  const originalMeals=snapshot.meals.slice();
+  const unresolved=[];
+  for(const meal of originalMeals) {
+    if(!rules.recipes[meal.recipeId])throw new Error('Unknown canonical meal recipe');
+    if(meal.finishesAt<=endTime)addCompletedMeals(snapshot,meal.recipeId,1,summary,rules,meal.finishesAt);
+    else unresolved.push(meal);
+  }
+  snapshot.meals=unresolved;
+
+  if(snapshot.isOpen&&endTime>startTime) {
+    const layout=rules.layouts[snapshot.layoutId];
+    if(!layout)throw new Error('Unknown economic layout');
+    let cursor=startTime;
+    const storedNextDelivery=snapshot.offlineNextDeliveryAt;
+    let nextDelivery=Number.isFinite(storedNextDelivery)&&storedNextDelivery>=startTime-1e-6&&storedNextDelivery>0
+      ?Math.max(storedNextDelivery,startTime):0;
+    let priorRate=snapshot.offlineRatePerHour||0;
+    // Pre-existing online meals have no aggregate delivery cursor. They reduce available seats
+    // until their accepted payment deadline; aggregate-origin meals are already represented by
+    // offlineNextDeliveryAt and must not be charged against capacity a second time.
+    const blockers=originalMeals.filter(meal=>(meal.source!=='offline'||nextDelivery===0)&&meal.finishesAt>startTime);
+    while(cursor<endTime) {
+      const staffAtSegmentStart=employeeCount(snapshot,cursor);
+      const blockBoundary=blockers.filter(meal=>meal.finishesAt>cursor).reduce((value,meal)=>Math.min(value,meal.finishesAt),Infinity);
+      const segmentEnd=Math.min(endTime,nextTrafficBoundary(cursor,snapshot.restaurantTimeZone,rules),blockBoundary,employeeBoundary(snapshot,cursor));
+      const blocked=blockers.filter(meal=>meal.finishesAt>cursor).length;
+      const availableSeats=Math.max(0,layout.seatCapacity-blocked);
+      const rate=trafficRateAt(cursor+Math.min(.001,Math.max(0,(segmentEnd-cursor)/2)),snapshot.restaurantTimeZone,rules,snapshot.reputationTenths);
+      if(availableSeats===0) { cursor=segmentEnd;nextDelivery=0;priorRate=rate;continue; }
+      let recipeId=eligibleRecipe(snapshot,rules);
+      if(!recipeId) {nextDelivery=0;priorRate=rate;break;}
+      while(recipeId&&cursor<segmentEnd) {
+        const recipe=rules.recipes[recipeId];
+        const demandInterval=3600/rate;
+        const staffCount=snapshot.employees?employeeCount(snapshot,cursor):rules.staffCount;
+        const deliveryInterval=staffCount>0?rules.deliverySeconds/staffCount:Infinity;
+        const fullCycle=rules.seatTransitionSeconds+rules.deliverySeconds+recipe.eatingDurationSeconds+rules.exitTransitionSeconds;
+        const interval=Math.max(demandInterval,deliveryInterval,fullCycle/availableSeats);
+        if(!Number.isFinite(interval)) {nextDelivery=0;priorRate=rate;break;}
+        if(priorRate!==rate||!nextDelivery){
+          nextDelivery=cursor+demandInterval+rules.seatTransitionSeconds+rules.deliverySeconds;
+          // A short first request can stop before any delivery. Persist its cadence now,
+          // otherwise a later request moves the first delivery forward by the split length.
+          if(snapshot.schemaVersion===8)priorRate=rate;
+        }
+        else if(nextDelivery<cursor)
+          nextDelivery=cursor+demandInterval+rules.seatTransitionSeconds+rules.deliverySeconds;
+        // Delivery/consumption events are half-open. Admission and a transient service claim
+        // alone never change stock; a delivery exactly at the boundary belongs to the next chunk.
+        if(nextDelivery>=(snapshot.schemaVersion===8?segmentEnd:segmentEnd-1e-6))break;
+        let possible=snapshot.schemaVersion===8?Math.ceil((segmentEnd-nextDelivery)/interval):Math.floor((segmentEnd-1e-6-nextDelivery)/interval)+1;
+        if(snapshot.schemaVersion===8){
+          // Count the same half-open event times as the single-event guard. Correct the
+          // adjacent floating-point quotient using actual event times (no epsilon band).
+          if(possible>0&&nextDelivery+(possible-1)*interval>=segmentEnd)possible--;
+          if(nextDelivery+possible*interval<segmentEnd)possible++;
+        }
+        const count=Math.min(stockEntry(snapshot,recipeId).servings,possible);
+        if(count<=0)break;
+        const firstDelivery=nextDelivery;
+        const completed=Math.max(0,Math.min(count,Math.floor((endTime-recipe.eatingDurationSeconds-firstDelivery+1e-9)/interval)+1));
+        consumeServingBatch(snapshot,recipeId,count);summary.servingsConsumed+=count;
+        if(!Number.isSafeInteger(summary.servingsConsumed))throw new Error('Summary overflow');
+        addCompletedMeals(snapshot,recipeId,completed,summary,rules,firstDelivery+recipe.eatingDurationSeconds,interval);
+        const sequenceBase=snapshot.offlineSequence;snapshot.offlineSequence+=count;
+        if(!Number.isSafeInteger(snapshot.offlineSequence))throw new Error('Offline sequence overflow');
+        for(let index=completed;index<count;index++) {
+          const deliveredAt=firstDelivery+index*interval;
+          snapshot.meals.push({id:`offline-${sequenceBase+index+1}`,recipeId,
+            price:recipe.sellPricePerServing,finishesAt:deliveredAt+recipe.eatingDurationSeconds,source:'offline'});
+        }
+        nextDelivery=firstDelivery+count*interval;priorRate=rate;
+        recipeId=eligibleRecipe(snapshot,rules);
+        if(count<possible&&recipeId)continue;
+        break;
+      }
+      cursor=segmentEnd;
+      if(trafficRateAt(cursor,snapshot.restaurantTimeZone,rules,snapshot.reputationTenths)!==rate||(snapshot.schemaVersion===8?employeeCount(snapshot,cursor)!==staffAtSegmentStart:employeeCount(snapshot,cursor)!==employeeCount(snapshot,cursor-0.000001))){
+        if(snapshot.schemaVersion===8){
+          // Preserve the restarted aggregate cursor even when a care/expiry boundary is the
+          // end of this request. Zero would misclassify already-accounted offline meals as
+          // new foreground seat blockers on the next request, changing income by chunk size.
+          priorRate=trafficRateAt(cursor,snapshot.restaurantTimeZone,rules,snapshot.reputationTenths);
+          nextDelivery=employeeCount(snapshot,cursor)>0?cursor+3600/priorRate+rules.seatTransitionSeconds+rules.deliverySeconds:0;
+        }else if(cursor<endTime){nextDelivery=0;priorRate=0;}
+      }
+    }
+    snapshot.offlineNextDeliveryAt=nextDelivery;snapshot.offlineRatePerHour=priorRate;
+  } else {
+    snapshot.offlineNextDeliveryAt=0;snapshot.offlineRatePerHour=0;
+  }
+  snapshot.economicThrough=endTime;
+  careReconcile(snapshot,endTime);
+  if(summary.completedMeals===0&&summary.servingsConsumed===0)
+    summary.noActivityReason=!snapshot.isOpen?'restaurant_closed':!eligibleRecipe(snapshot,rules)?'no_eligible_served_stock':'no_completed_activity';
+  appendReconciliationReceipt(snapshot,operationId,summary);
+  return summary;
+}
+const RESTAURANT_EXP_THRESHOLDS = [
+  0,20,60,130,270,490,780,1150,1590,2120,2700,3340,4040,4800,5620,6500,7440,8440,9500,10600,
+  11750,12960,14230,15560,16950,18400,19910,21480,23110,24800,26670,28640,30710,32880,35150,37520,
+  39990,42560,45230,48000,50850,53800,56850,60000,63250,66600,70050,73600,77250,81000,84800,88620,
+  92460,96320,100200,104100,108020,111960,115920,120000
+];
+function restaurantLevelForExp(exp) {
+  let low=0,high=RESTAURANT_EXP_THRESHOLDS.length-1;
+  while(low<=high){const middle=low+Math.floor((high-low)/2);if(RESTAURANT_EXP_THRESHOLDS[middle]<=exp)low=middle+1;else high=middle-1;}
+  return Math.max(1,high+1);
+}
+function reconcileProgression(snapshot) {
+  const level=restaurantLevelForExp(snapshot.profile.restaurantExp);
+  const changed=snapshot.profile.restaurantLevel!==level;
+  snapshot.profile.restaurantLevel=level;
+  return changed;
+}
+// Original own-restaurant events (InfoRestaurantEventObj 200-207) that have original pictures.
+// Every half-hour slot is rolled once from its own number: half of the slots have a visitor, drawn from the whole
+// table. A slot is answered once whichever answer is chosen; there is no daily quota (Owner, 2026-12-12).
+// The client does the same arithmetic (RestaurantEvents.At).
+const RESTAURANT_EVENT_SECONDS=1800;
+const RESTAURANT_EVENT_PERCENT=50;
+const RESTAURANT_EVENTS=Object.freeze({
+  200:[[],[{kind:'item',itemId:'cherry-tomato',amount:2},{kind:'item',itemId:'fresh-egg',amount:1}]],
+  205:[[],[{kind:'coins',amount:100}],[{kind:'item',itemId:'flour',amount:3}]],
+  206:[[],[{kind:'coins',amount:50},{kind:'item',itemId:'apple',amount:3}],[{kind:'exp',amount:20}]],
+  207:[[],[{kind:'item',itemId:'strawberry',amount:3}],[{kind:'item',itemId:'strawberry',amount:3}]],
+  201:[[],[],[{kind:'item',itemId:'fresh-egg',amount:2},{kind:'item',itemId:'strawberry',amount:1}]],
+  202:[[],[],[{kind:'item',itemId:'apple',amount:3},{kind:'item',itemId:'cherry-tomato',amount:1}]],
+  203:[[],[],[{kind:'item',itemId:'flour',amount:2},{kind:'item',itemId:'pomegranate',amount:1}]]
+});
+const RESTAURANT_EVENT_ORDER=Object.freeze([200,205,206,207,201,202,203]);
+function restaurantEventAt(seconds) {
+  const slot=Math.floor(seconds/RESTAURANT_EVENT_SECONDS);
+  let h=slot>>>0;
+  h=Math.imul(h^(h>>>16),0x45d9f3b)>>>0;h=Math.imul(h^(h>>>16),0x45d9f3b)>>>0;h=(h^(h>>>16))>>>0;
+  const eventId=h%100<RESTAURANT_EVENT_PERCENT?RESTAURANT_EVENT_ORDER[Math.floor(h/100)%RESTAURANT_EVENT_ORDER.length]:0;
+  return {slot,eventId};
+}
+// Original events 1-8 (InfoRestaurantEventObj): what a visitor finds lying in someone else's restaurant (Owner, 2026-12-23).
+// Rolled as the own restaurant's events are, a half-hour slot at a time and half of the slots, but from a number of its own,
+// so the two do not come and go together. It is the visitor's event: answered once a slot in whichever restaurant they are,
+// and the reward is the visitor's. The rewards are the original's. The client does the same arithmetic (RestaurantEvents.VisitAt).
+const RESTAURANT_VISIT_EVENTS=Object.freeze({
+  1:[[{kind:'coins',amount:50},{kind:'item',itemId:'potato',amount:2}],[{kind:'coins',amount:5}]],
+  2:[[{kind:'exp',amount:10}],[{kind:'exp',amount:10}]],
+  3:[[{kind:'coins',amount:100}],[{kind:'exp',amount:5}]],
+  4:[[{kind:'item',itemId:'cucumber',amount:2},{kind:'item',itemId:'apple',amount:1}],[{kind:'item',itemId:'cucumber',amount:2},{kind:'item',itemId:'apple',amount:1}]],
+  5:[[{kind:'coins',amount:200}],[{kind:'exp',amount:15}]],
+  6:[[{kind:'coins',amount:100}],[{kind:'exp',amount:15},{kind:'item',itemId:'strawberry',amount:3}]],
+  7:[[{kind:'coins',amount:80}],[{kind:'item',itemId:'momo-bean',amount:5}]],
+  8:[[{kind:'coins',amount:50}],[{kind:'exp',amount:10},{kind:'item',itemId:'apple',amount:3}]]
+});
+const RESTAURANT_VISIT_EVENT_ORDER=Object.freeze([1,2,3,4,5,6,7,8]);
+function restaurantVisitEventAt(seconds) {
+  const slot=Math.floor(seconds/RESTAURANT_EVENT_SECONDS);
+  let h=(slot^0x5f3759df)>>>0;
+  h=Math.imul(h^(h>>>16),0x45d9f3b)>>>0;h=Math.imul(h^(h>>>16),0x45d9f3b)>>>0;h=(h^(h>>>16))>>>0;
+  const eventId=h%100<RESTAURANT_EVENT_PERCENT?RESTAURANT_VISIT_EVENT_ORDER[Math.floor(h/100)%RESTAURANT_VISIT_EVENT_ORDER.length]:0;
+  return {slot,eventId};
+}
+// Original event 100, the wandering magician (Owner's rules, 2026-12-12): he comes when a dish has burnt, outside the
+// half-hour draw, and answers count to three a day. Thanked, he gives back everything every burnt dish took. Sent away
+// he leaves 20 experience and does not come again for the same dishes.
+const MAGICIAN_ID=100,MAGICIAN_DAILY=3,MAGICIAN_EXP=20;
+function magicianAt(record,now) {
+  const snapshot=record.snapshot,p=zonedParts(now,snapshot.restaurantTimeZone);
+  const day=`${p.year}-${String(p.month).padStart(2,'0')}-${String(p.day).padStart(2,'0')}`,state=record.magician;
+  const burnt=snapshot.orders.filter(o=>o.hasJob&&now+snapshot.developerOffset>o.startedAt+o.cookSeconds+o.burnSeconds);
+  const count=state?.day===day?state.count:0,refused=(state?.orderIds??[]).filter(id=>burnt.some(o=>o.orderId===id));
+  return {day,count,burnt,refused,here:count<MAGICIAN_DAILY&&burnt.some(o=>!refused.includes(o.orderId))};
+}
+// The mystery merchant (original mysticPeople; Owner's terms, 2026-12-16). A contract calls him once. He looks at dishes on the
+// counter with more than 200 portions, takes up to 1000, and names at most three prices. The original prices are lost: here he
+// pays 0.9 to 1.5 times what the portions would bring at the table, low offers more often, and never less than they cost to make.
+// Contracts are earned and never sold: one for every level gained, and now and then from a visitor who was treated well.
+// They stay out of the bag's own list, which the client may only reduce.
+const MERCHANT=Object.freeze({minimum:201,most:1000,offers:3,low:90,spread:60,margin:105,visitorPercent:20});
+function merchantOf(record) {
+  const state=record.merchant??{contracts:0,level:record.snapshot.profile.restaurantLevel,offer:null};
+  return {contracts:state.contracts,level:state.level,offer:state.offer??null};
+}
+// The sixteen original honours (InfoRestaurantUIObj): four lines of four. The rooms an honour unlocked are given outright;
+// the visitors' line asks 10/30/80/200 instead of 50/100/300/1000, as they come far less often here (Owner, 2026-12-16);
+// whoever has the room already, and the rewards this game has no counterpart for, get the merchant's contracts instead.
+const HONORS=Object.freeze([
+  [1,'dishes',100,{coins:1000}],[2,'dishes',500,{exp:200}],[3,'dishes',1000,{exp:500}],[4,'dishes',2000,{contracts:3}],
+  [5,'revenue',10000,{exp:100}],[6,'revenue',50000,{interior:'1330014'}],[7,'revenue',200000,{interior:'1330015'}],[8,'revenue',500000,{contracts:5}],
+  [9,'events',10,{coins:3000}],[10,'events',30,{exp:300}],[11,'events',80,{interior:'1330019'}],[12,'events',200,{interior:'1330020'}],
+  [13,'stars',1,{exp:1000}],[14,'stars',3,{interior:'1330024'}],[15,'stars',8,{contracts:5}],[16,'stars',15,{interior:'1330023'}],
+  // Ours (Owner, 2026-12-22): six more lines of four, in the original's rhythm of beans, experience, experience, contracts.
+  // The last four counts (harvests, burnt dishes, dumpling games, night openings) begin with the update that brought them.
+  [17,'guests',100,{coins:2000}],[18,'guests',1000,{exp:300}],[19,'guests',5000,{exp:800}],[20,'guests',20000,{contracts:5}],
+  [21,'level',10,{coins:3000}],[22,'level',20,{exp:500}],[23,'level',40,{exp:1500}],[24,'level',60,{contracts:8}],
+  [25,'kinds',10,{coins:2000}],[26,'kinds',30,{exp:400}],[27,'kinds',50,{exp:1000}],[28,'kinds',73,{contracts:8}],
+  [29,'grown',1,{coins:2000}],[30,'stage4',1,{exp:400}],[31,'lahms',4,{exp:800}],[32,'interiors',10,{contracts:5}],
+  [33,'harvests',50,{coins:1500}],[34,'harvests',300,{exp:300}],[35,'harvests',1000,{exp:800}],[36,'harvests',3000,{contracts:5}],
+  [37,'abandoned',50,{coins:1000}],[38,'burnt',30,{exp:200}],[39,'dumplings',20,{exp:400}],[40,'nights',30,{contracts:3}]
+].map(([id,kind,goal,reward])=>Object.freeze({id,kind,goal,reward})));
+const HONOR_ROOM_CONTRACTS=3,HONOR_STAR=5;
+// As in the original these rooms are not for sale: the honour is the only way in.
+const HONOR_ROOMS=new Set(HONORS.map(h=>h.reward.interior).filter(Boolean));
+const honorsOf=record=>({earned:[...(record.honors?.earned??[])],events:record.honors?.events??0,dumplings:record.honors?.dumplings??0});
+function honorProgress(record,kind) {
+  const {profile,revenue}=record.snapshot,lahms=record.snapshot.employees?.lahms??[];
+  switch(kind){
+    case 'guests':return record.snapshot.mealsCompleted;
+    case 'level':return profile.restaurantLevel;
+    case 'kinds':return profile.recipeProgress.filter(r=>r.totalTimesCooked>0).length;
+    case 'grown':return lahms.filter(p=>p.stage>=3).length;
+    case 'stage4':return lahms.filter(p=>p.stage>=4).length;
+    case 'lahms':return lahms.length;
+    case 'interiors':return record.snapshot.ownedInteriorIds.length;
+    case 'harvests':return profile.harvests??0;
+    case 'abandoned':return record.snapshot.abandoned;
+    case 'burnt':return profile.burntDishes??0;
+    case 'dumplings':return honorsOf(record).dumplings;
+    case 'nights':return profile.nightOpenings??0;
+  }
+  return kind==='dishes'?profile.recipeProgress.reduce((sum,r)=>sum+r.totalTimesCooked,0):kind==='revenue'?revenue:
+    kind==='events'?honorsOf(record).events:profile.recipeProgress.filter(r=>masteryStar(r.recipeId,r.totalTimesCooked)>=HONOR_STAR).length;
+}
+function creditLevels(record) {
+  const merchant=merchantOf(record),level=record.snapshot.profile.restaurantLevel;
+  if(level>merchant.level){merchant.contracts+=level-merchant.level;merchant.level=level;}
+  record.merchant=merchant;
+}
+function portionCost(recipeId) {
+  const base=MASTERY_BASE_REWARDS[recipeId];
+  const ingredients=Object.entries(RECIPE_INGREDIENTS[recipeId]??{}).reduce((sum,[id,n])=>sum+n*Math.max(0,...Object.values(SHOP_OFFERS).filter(o=>o.itemId===id).map(o=>o.coinPrice/o.quantity)),0);
+  return base?(base.coinCost+ingredients)/base.servings:0;
+}
+function merchantOffer(snapshot,turn) {
+  const dishes=assignedRecipeIds(snapshot).filter(id=>(stockEntry(snapshot,id)?.servings??0)>=MERCHANT.minimum&&ECONOMIC_RULES.recipes[id]);
+  if(dishes.length===0)return null;
+  const recipeId=dishes[Math.floor(Math.random()*dishes.length)],luck=Math.random();
+  const usual=ECONOMIC_RULES.recipes[recipeId].sellPricePerServing*(100+coinPercent(masteryProgress(snapshot,recipeId)))/100;
+  const percent=Math.max(MERCHANT.low+MERCHANT.spread*luck*luck,MERCHANT.margin*portionCost(recipeId)/usual);
+  const count=Math.min(MERCHANT.most,stockEntry(snapshot,recipeId).servings);
+  return {recipeId,count,price:Math.ceil(count*usual*percent/100),usual:Math.round(count*usual),turn};
+}
+const CARE_CANDIDATE=true; // Only the separate, undeployed care candidate generator enables this.
+const EMPLOYEE_CANDIDATE=false; // Changed only by the isolated B artifact generator.
+const STARTER_INTERIOR='1330004';
+const STARTER_GRANT='owner-starter-1330004-20261031';
+function grantStarter(snapshot) {
+  // No debit and no purchase receipt: this is the approved once-only initial entitlement.
+  if(!snapshot.ownedInteriorIds.includes(STARTER_INTERIOR))snapshot.ownedInteriorIds.push(STARTER_INTERIOR);
+  snapshot.starterInteriorGrant=STARTER_GRANT;
+}
+function migrateStarterAtSafePoint(snapshot) {
+  if(!LEGACY_INTERIORS.includes(snapshot.layoutId)||snapshot.isOpen||snapshot.orders.length||snapshot.meals.length)return false;
+  const count=INTERIOR_LAYOUTS[STARTER_INTERIOR].plateCount;
+  const assigned=snapshot.stock.servingRecipeIds.slice(0,count);
+  snapshot.stock.servingRecipeIds=assigned;snapshot.stock.assignmentVersion=1;
+  snapshot.stock.servingSlots=Array.from({length:count},(_,i)=>assigned[i]??'');
+  snapshot.layoutId=STARTER_INTERIOR;snapshot.offlineNextDeliveryAt=0;snapshot.offlineRatePerHour=0;
+  return true;
+}
+function initial(now,timeZone) {
+  return { schemaVersion: 6, starterInteriorGrant:STARTER_GRANT, ownedInteriorIds:[STARTER_INTERIOR],interiorPurchaseReceipts:[], profile: { restaurantLevel: 1, restaurantExp: 0, coins: 2000, restaurantName: '摩摩餐廳', recipeProgress: [], itemInventory: [], inventoryTransactionIds: [] },
+    layoutId: STARTER_INTERIOR, reputationTenths: 50, isOpen: false,
+    stock: { food: [], servingRecipeIds: [], assignmentVersion:1, servingSlots:Array(ORIGINAL_INTERIORS[STARTER_INTERIOR].plateCount).fill('') }, orders: [], meals: [], mealsCompleted: 0, revenue: 0, abandoned: 0, developerOffset:0,
+    economicThrough:now,restaurantTimeZone:timeZone,economicRulesVersion:CHRISTMAS_INTERIOR_VERSION,masteryRulesVersion:MASTERY_RULES_VERSION,
+    offlineNextDeliveryAt:0,offlineRatePerHour:0,offlineSequence:0,reconciliationReceipts:[],farm:initialFarm(),masteryAllocationReceipts:[] };
+}
+function migrateSnapshot(value,now,timeZone) {
+  const snapshot=clone(value);
+  if(!snapshot||![1,2,3,4,5,6,7,8].includes(snapshot.schemaVersion)||!snapshot.profile)return null;
+  if(snapshot.schemaVersion===1){snapshot.profile.itemInventory=[];snapshot.profile.inventoryTransactionIds=[];snapshot.schemaVersion=2;}
+  if(snapshot.schemaVersion===2){
+    if(!validTimeZone(timeZone))return null;
+    snapshot.schemaVersion=3;snapshot.economicThrough=now;snapshot.restaurantTimeZone=timeZone;
+    snapshot.economicRulesVersion=ECONOMIC_RULES_VERSION;snapshot.offlineNextDeliveryAt=0;snapshot.offlineRatePerHour=0;
+    snapshot.offlineSequence=0;snapshot.reconciliationReceipts=[];
+  }
+  if(snapshot.schemaVersion===3){snapshot.farm=initialFarm();snapshot.schemaVersion=4;}
+  if(snapshot.schemaVersion===4){
+    for(const row of snapshot.profile.recipeProgress??[]){
+      row.currentMasteryLevel=Math.min(10,Math.max(row.currentMasteryLevel,masteryStar(row.recipeId,row.totalTimesCooked)));
+      Object.assign(row,{expFocus:0,coinFocus:0,servingFocus:0,balanced:0,unallocated:row.currentMasteryLevel,
+        expCarry:0,servingCarry:0,coinCarry:0});
+    }
+    for(const order of snapshot.orders??[]){
+      order.orderId=`legacy-${order.stoveId}-${order.recipeId}-${order.startedAt??0}`;
+      order.masteryThresholds=MASTERY_THRESHOLDS[order.recipeId]??order.masteryThresholds;
+      order.masteryExpPercent=0;order.masteryServingPercent=0;order.masteryRulesVersion=MASTERY_LEGACY_ORDER_VERSION;
+    }
+    // The old price field may contain an untrusted client value. Preserve meal identity and
+    // deadline while normalizing its base-price provenance to the immutable economic rules.
+    const rules=ECONOMIC_RULES_BY_VERSION[snapshot.economicRulesVersion];
+    for(const meal of snapshot.meals??[])if(rules?.recipes[meal.recipeId])meal.price=rules.recipes[meal.recipeId].sellPricePerServing;
+    snapshot.masteryRulesVersion=MASTERY_RULES_VERSION;
+    snapshot.masteryAllocationReceipts=[];snapshot.schemaVersion=5;
+  }
+  if(snapshot.schemaVersion===5){
+    // The two legacy capacities and all economic rates are identical across these versions.
+    // Ownership is added without assigning an original identity or charging any migration fee.
+    snapshot.ownedInteriorIds=[...LEGACY_INTERIORS];snapshot.interiorPurchaseReceipts=[];
+    snapshot.economicRulesVersion=INTERIOR_RULES_VERSION;snapshot.schemaVersion=6;
+  }
+  // Normalize old receipts to the same canonical key order used by the client and Cloud Save.
+  for(const receipt of snapshot.reconciliationReceipts??[]){const old=receipt.summary;if(old)receipt.summary={coinsEarned:old.coinsEarned,completedMeals:old.completedMeals,eventCoinsEarned:old.eventCoinsEarned??0,noActivityReason:old.noActivityReason,reconciledSeconds:old.reconciledSeconds,servingsConsumed:old.servingsConsumed};}
+  // Only unresolved activity is reconciled under the approved event version; paid history is not replayed.
+  if(snapshot.economicRulesVersion===INTERIOR_RULES_VERSION)snapshot.economicRulesVersion=CHRISTMAS_INTERIOR_VERSION;
+  if(snapshot.economicRulesVersion===EMPLOYEE_RULES_VERSION)snapshot.economicRulesVersion=CHRISTMAS_EMPLOYEE_VERSION;
+  return snapshot;
+}
+function integer(n, min = 0) { return Number.isSafeInteger(n) && n >= min; }
+function valid(snapshot) {
+  if (!snapshot || ![6,7,8].includes(snapshot.schemaVersion) || ((snapshot.schemaVersion===8)!==(snapshot.economicRulesVersion===CARE_VERSION)) || !interiorStateValid(snapshot) || (snapshot.schemaVersion>=7&&!employeeValid(snapshot.employees)) || (snapshot.schemaVersion===8&&(snapshot.economicRulesVersion!==CARE_VERSION||!snapshot.employees.lahms.every(careValid))) || snapshot.masteryRulesVersion!==MASTERY_RULES_VERSION ||
+      !snapshot.profile || !snapshot.stock || !farmValid(snapshot.farm)) return false;
+  const p = snapshot.profile, s = snapshot.stock,economicRules=ECONOMIC_RULES_BY_VERSION[snapshot.economicRulesVersion];
+  if (!Number.isFinite(snapshot.developerOffset) || snapshot.developerOffset < 0) return false;
+  if (!Number.isFinite(snapshot.economicThrough)||snapshot.economicThrough<=0||!validTimeZone(snapshot.restaurantTimeZone)||
+      !economicRules||
+      !Number.isFinite(snapshot.offlineNextDeliveryAt)||snapshot.offlineNextDeliveryAt<0||
+      !Number.isFinite(snapshot.offlineRatePerHour)||snapshot.offlineRatePerHour<0||!integer(snapshot.offlineSequence)||
+      !Array.isArray(snapshot.reconciliationReceipts)||snapshot.reconciliationReceipts.length>RECONCILIATION_RECEIPT_LIMIT) return false;
+  if(!snapshot.reconciliationReceipts.every(receipt=>receipt&&typeof receipt.operationId==='string'&&receipt.operationId.length>=16&&receipt.operationId.length<=80&&
+      receipt.summary&&Number.isFinite(receipt.summary.reconciledSeconds)&&receipt.summary.reconciledSeconds>=0&&
+      integer(receipt.summary.completedMeals)&&integer(receipt.summary.servingsConsumed)&&integer(receipt.summary.coinsEarned)&&integer(receipt.summary.eventCoinsEarned)&&receipt.summary.eventCoinsEarned<=receipt.summary.coinsEarned&&
+      typeof receipt.summary.noActivityReason==='string')||
+      new Set(snapshot.reconciliationReceipts.map(receipt=>receipt.operationId)).size!==snapshot.reconciliationReceipts.length)return false;
+  if(!Array.isArray(snapshot.masteryAllocationReceipts)||snapshot.masteryAllocationReceipts.length>MASTERY_ALLOCATION_RECEIPT_LIMIT||
+      !snapshot.masteryAllocationReceipts.every(id=>typeof id==='string'&&id.length>=16&&id.length<=80)||
+      new Set(snapshot.masteryAllocationReceipts).size!==snapshot.masteryAllocationReceipts.length)return false;
+  if (!integer(p.coins) || !integer(p.restaurantExp) || !integer(p.restaurantLevel, 1) ||
+      p.restaurantLevel !== restaurantLevelForExp(p.restaurantExp) ||
+      !integer(snapshot.reputationTenths) || snapshot.reputationTenths > 1000 || typeof snapshot.isOpen !== 'boolean' ||
+      !INTERIOR_LAYOUTS[snapshot.layoutId]) return false;
+  if (p.restaurantName !== undefined && (typeof p.restaurantName !== 'string' || p.restaurantName.length < 1 ||
+      p.restaurantName.length > 20 || p.restaurantName.trim() !== p.restaurantName || /[\u0000-\u001f\u007f-\u009f]/.test(p.restaurantName))) return false;
+  // The player's own name; empty until they have chosen one.
+  if (p.playerName !== undefined && (typeof p.playerName !== 'string' || p.playerName.length > 10 ||
+      p.playerName.trim() !== p.playerName || /[\u0000-\u001f\u007f-\u009f]/.test(p.playerName))) return false;
+  // The Mole's colour, 0xRRGGBB, or -1 before the player has chosen one.
+  // Counted by the game for the honours of 2026-12-22; a save from before has none of them.
+  for (const count of ['harvests','burntDishes','nightOpenings']) if (p[count] !== undefined && !integer(p[count])) return false;
+  if (p.moleColor !== undefined && !(Number.isInteger(p.moleColor) && p.moleColor >= -1 && p.moleColor <= 0xFFFFFF)) return false;
+  if (![p.recipeProgress, p.itemInventory, p.inventoryTransactionIds, s.food, s.servingRecipeIds, snapshot.orders, snapshot.meals].every(Array.isArray)) return false;
+  if (s.food.length > 500 || snapshot.orders.length > INTERIOR_LAYOUTS[snapshot.layoutId].stoveIds.length || snapshot.meals.length > 100 || p.recipeProgress.length > 500 || p.itemInventory.length > 500 || p.inventoryTransactionIds.length > INVENTORY_RECEIPT_LIMIT) return false;
+  if(!p.itemInventory.every(i=>i&&ITEM_IDS.has(i.itemId)&&integer(i.quantity,1))||new Set(p.itemInventory.map(i=>i.itemId)).size!==p.itemInventory.length)return false;
+  if(!p.inventoryTransactionIds.every(id=>typeof id==='string'&&id.length>=1&&id.length<=100)||new Set(p.inventoryTransactionIds).size!==p.inventoryTransactionIds.length)return false;
+  if (!s.food.every(f => typeof f.recipeId === 'string' && f.recipeId.length <= 100 && integer(f.servings, 1))) return false;
+  if (new Set(s.food.map(f => f.recipeId)).size !== s.food.length || new Set(s.servingRecipeIds).size !== s.servingRecipeIds.length) return false;
+  if (s.servingRecipeIds.length > INTERIOR_LAYOUTS[snapshot.layoutId].plateCount ||
+      !s.servingRecipeIds.every(id => s.food.some(f => f.recipeId === id))) return false;
+  if(snapshot.meals.length>economicRules.layouts[snapshot.layoutId].seatCapacity)return false;
+  const assignmentVersion=s.assignmentVersion??0;
+  if (![0,1].includes(assignmentVersion)) return false;
+  if (assignmentVersion===1 && (!Array.isArray(s.servingSlots) ||
+      s.servingSlots.length!==INTERIOR_LAYOUTS[snapshot.layoutId].plateCount ||
+      !s.servingSlots.every(id=>typeof id==='string') ||
+      JSON.stringify(s.servingSlots.filter(id=>id!==''))!==JSON.stringify(s.servingRecipeIds))) return false;
+  if (!p.recipeProgress.every(r => typeof r.recipeId === 'string' && integer(r.totalTimesCooked) &&
+      integer(r.currentMasteryLevel) && r.currentMasteryLevel<=10 &&
+      ['expFocus','coinFocus','servingFocus','balanced','unallocated'].every(key=>integer(r[key])&&r[key]<=10) &&
+      ['expCarry','servingCarry','coinCarry'].every(key=>integer(r[key])&&r[key]<100) &&
+      r.expFocus+r.coinFocus+r.servingFocus+r.balanced+r.unallocated===r.currentMasteryLevel &&
+      r.currentMasteryLevel>=masteryStar(r.recipeId,r.totalTimesCooked)) ||
+      new Set(p.recipeProgress.map(r=>r.recipeId)).size!==p.recipeProgress.length) return false;
+  if (new Set(snapshot.orders.map(o => o.stoveId)).size !== snapshot.orders.length||
+      new Set(snapshot.orders.map(o => o.orderId)).size !== snapshot.orders.length) return false;
+  if (!snapshot.orders.every(o => INTERIOR_LAYOUTS[snapshot.layoutId].stoveIds.includes(o.stoveId) &&
+      typeof o.orderId==='string'&&o.orderId.length>=16&&o.orderId.length<=200&&typeof o.recipeId === 'string' &&
+      integer(o.completedSteps) && Array.isArray(o.steps) && o.completedSteps <= o.steps.length && integer(o.yield,1) &&
+      integer(o.experience) && integer(o.cookSeconds,1) && integer(o.burnSeconds) && Array.isArray(o.masteryThresholds) &&
+      [MASTERY_RULES_VERSION,MASTERY_LEGACY_ORDER_VERSION].includes(o.masteryRulesVersion) &&
+      (o.masteryRulesVersion===MASTERY_LEGACY_ORDER_VERSION
+        ? o.masteryExpPercent===0&&o.masteryServingPercent===0
+        : o.yield===MASTERY_BASE_REWARDS[o.recipeId]?.servings&&o.experience===MASTERY_BASE_REWARDS[o.recipeId]?.experience) &&
+      integer(o.masteryExpPercent) && o.masteryExpPercent<=30 &&
+      integer(o.masteryServingPercent) && o.masteryServingPercent<=30 &&
+      JSON.stringify(o.masteryThresholds)===JSON.stringify(MASTERY_THRESHOLDS[o.recipeId]) &&
+      o.steps.every(s => typeof s.label === 'string' && Number.isFinite(s.duration) && s.duration > 0) &&
+      (!o.hasJob || (o.completedSteps === o.steps.length && Number.isFinite(o.startedAt) && o.startedAt > 0)) &&
+      (!o.actionRunning || (!o.hasJob && o.completedSteps<o.steps.length && Number.isFinite(o.actionElapsed) && o.actionElapsed>=0 &&
+        o.actionElapsed<o.steps[o.completedSteps].duration && Number.isFinite(o.actionFinishesAt) && o.actionFinishesAt>0)))) return false;
+  if (!snapshot.meals.every(m => typeof m.id === 'string' && typeof m.recipeId === 'string' && economicRules.recipes[m.recipeId] &&
+      m.price===economicRules.recipes[m.recipeId].sellPricePerServing &&
+      Number.isFinite(m.finishesAt) && m.finishesAt > 0 && (m.source===undefined||m.source===null||m.source===''||m.source==='offline'))) return false;
+  return new Set(snapshot.meals.map(m => m.id)).size === snapshot.meals.length &&
+    ['revenue','mealsCompleted','abandoned'].every(k => integer(snapshot[k]));
+}
+function masterySaveTransition(before,after) {
+  const previous=new Map(before.profile.recipeProgress.map(row=>[row.recipeId,row]));
+  const incoming=new Map(after.profile.recipeProgress.map(row=>[row.recipeId,row]));
+  for(const recipeId of previous.keys())if(!incoming.has(recipeId))return false;
+  for(const [recipeId,row] of incoming){
+    const old=previous.get(recipeId),oldStar=old?.currentMasteryLevel??0;
+    if(row.totalTimesCooked<(old?.totalTimesCooked??0)||
+        row.currentMasteryLevel!==Math.max(oldStar,masteryStar(recipeId,row.totalTimesCooked)))return false;
+    if(['expFocus','coinFocus','servingFocus','balanced'].some(key=>row[key]!== (old?.[key]??0)))return false;
+    if(row.unallocated!==(old?.unallocated??0)+row.currentMasteryLevel-oldStar)return false;
+    if(row.totalTimesCooked===(old?.totalTimesCooked??0)&&
+        (row.expCarry!==(old?.expCarry??0)||row.servingCarry!==(old?.servingCarry??0)))return false;
+    if(after.mealsCompleted===before.mealsCompleted&&row.coinCarry!==(old?.coinCarry??0))return false;
+  }
+  return true;
+}
+function masteryCollectionTransition(before,after,trustedEnd) {
+  const remaining=new Set(after.orders.map(order=>order.orderId));
+  const removed=before.orders.filter(order=>!remaining.has(order.orderId));
+  const prior=new Map(before.profile.recipeProgress.map(row=>[row.recipeId,row]));
+  const actual=new Map(after.profile.recipeProgress.map(row=>[row.recipeId,row]));
+  // At most three canonical stoves can have been removed in one save. Try only subsets of
+  // those accepted order identities; a newly submitted order cannot fund its own collection.
+  for(let mask=0;mask<2**removed.length;mask++){
+    const expected=new Map([...prior].map(([id,row])=>[id,{...row}]));
+    const produced=new Map();let earnedExp=0,possible=true,collections=0;
+    for(let index=0;index<removed.length;index++){
+      if(!(mask&(1<<index)))continue;
+      const order=removed[index];collections++;
+      const readyAt=order.startedAt+order.cookSeconds;
+      const burnedAt=readyAt+order.burnSeconds;
+      if(!order.hasJob||!Number.isFinite(readyAt)||!Number.isFinite(burnedAt)||
+          readyAt>trustedEnd+after.developerOffset+1||
+          before.economicThrough+before.developerOffset>burnedAt+1){possible=false;break;}
+      const row=expected.get(order.recipeId)??{recipeId:order.recipeId,totalTimesCooked:0,currentMasteryLevel:0,
+        expFocus:0,coinFocus:0,servingFocus:0,balanced:0,unallocated:0,expCarry:0,servingCarry:0,coinCarry:0};
+      const servingHundredths=order.yield*order.masteryServingPercent+row.servingCarry;
+      const expHundredths=order.experience*order.masteryExpPercent+row.expCarry;
+      const completed=row.totalTimesCooked+1;
+      const oldStar=row.currentMasteryLevel;
+      const star=Math.max(oldStar,masteryStar(order.recipeId,completed));
+      const starExp=5*(star*(star+1)-oldStar*(oldStar+1));
+      const servings=order.yield+Math.floor(servingHundredths/100);
+      const experience=order.experience+Math.floor(expHundredths/100)+starExp;
+      if(![servingHundredths,expHundredths,completed,star,starExp,servings,experience,
+           earnedExp+experience,(produced.get(order.recipeId)??0)+servings].every(Number.isSafeInteger)){
+        possible=false;break;
+      }
+      row.totalTimesCooked=completed;row.currentMasteryLevel=star;row.unallocated+=star-oldStar;
+      row.expCarry=expHundredths%100;row.servingCarry=servingHundredths%100;
+      expected.set(order.recipeId,row);
+      produced.set(order.recipeId,(produced.get(order.recipeId)??0)+servings);
+      earnedExp+=experience;
+    }
+    if(!possible||expected.size!==actual.size)continue;
+    if([...expected].some(([id,row])=>{
+      const submitted=actual.get(id);
+      return !submitted||['totalTimesCooked','currentMasteryLevel','unallocated','expCarry','servingCarry']
+        .some(key=>submitted[key]!==row[key]);
+    }))continue;
+    if(collections===0&&removed.length===0)return true;
+    if(after.profile.restaurantExp!==before.profile.restaurantExp+earnedExp)continue;
+    const beforeFood=new Map(before.stock.food.map(row=>[row.recipeId,row.servings]));
+    const afterFood=new Map(after.stock.food.map(row=>[row.recipeId,row.servings]));
+    let consumed=0;
+    for(const id of new Set([...beforeFood.keys(),...afterFood.keys(),...produced.keys()])){
+      const used=(beforeFood.get(id)??0)+(produced.get(id)??0)-(afterFood.get(id)??0);
+      if(!Number.isSafeInteger(used)||used<0){possible=false;break;}
+      consumed+=used;
+    }
+    const delivered=after.mealsCompleted+after.meals.length-before.mealsCompleted-before.meals.length;
+    if(possible&&Number.isSafeInteger(consumed)&&Number.isSafeInteger(delivered)&&consumed===delivered)return true;
+  }
+  return false;
+}
+function foregroundPaymentTransition(before,after,trustedEnd) {
+  const rules=ECONOMIC_RULES_BY_VERSION[before.economicRulesVersion];
+  if(!rules)return false;
+  const submitted=new Map(after.meals.map(meal=>[meal.id,meal]));
+  const removed=[];
+  for(const meal of before.meals){
+    const retained=submitted.get(meal.id);
+    if(!retained){
+      if(meal.finishesAt>after.economicThrough+1e-6||meal.finishesAt>trustedEnd+1)return false;
+      removed.push(meal);
+    }else if(retained.recipeId!==meal.recipeId||retained.price!==meal.price||
+        retained.finishesAt!==meal.finishesAt||(retained.source??'')!==(meal.source??''))return false;
+  }
+  const replay=clone(before);
+  const summary={completedMeals:0,coinsEarned:0};
+  try {
+    // This is the same canonical per-recipe payment path used by closed-app reconciliation.
+    for(const meal of removed)addCompletedMeals(replay,meal.recipeId,1,summary,rules,meal.finishesAt);
+  } catch {return false;}
+  if(after.mealsCompleted!==replay.mealsCompleted||after.revenue!==replay.revenue)return false;
+  const expectedCarry=new Map(replay.profile.recipeProgress.map(row=>[row.recipeId,row.coinCarry]));
+  if(after.profile.recipeProgress.some(row=>row.coinCarry!==(expectedCarry.get(row.recipeId)??0)))return false;
+  if(removed.length===0)return true;
+  const existingOrders=new Set(before.orders.map(order=>order.orderId));
+  let startedCost=0;
+  for(const order of after.orders){
+    if(existingOrders.has(order.orderId))continue;
+    const coinCost=MASTERY_BASE_REWARDS[order.recipeId]?.coinCost;
+    if(!integer(coinCost)||!Number.isSafeInteger(startedCost+coinCost))return false;
+    startedCost+=coinCost;
+  }
+  return after.profile.coins===replay.profile.coins-startedCost;
+}
+function masteryOrderTransition(before,after) {
+  const previous=new Map(before.orders.map(order=>[order.stoveId,order]));
+  const previousIds=new Map(before.orders.map(order=>[order.orderId,order]));
+  for(const order of after.orders){
+    const old=previous.get(order.stoveId);
+    if(previousIds.has(order.orderId)&&previousIds.get(order.orderId).stoveId!==order.stoveId)return false;
+    const same=old&&old.orderId===order.orderId&&old.recipeId===order.recipeId&&
+      (!old.hasJob||order.hasJob&&old.startedAt===order.startedAt);
+    if(old&&old.orderId===order.orderId&&!same)return false;
+    if(same){
+      if(['yield','experience','masteryExpPercent','masteryServingPercent','masteryRulesVersion'].some(key=>old[key]!==order[key])||
+          JSON.stringify(old.masteryThresholds)!==JSON.stringify(order.masteryThresholds))return false;
+    }else{
+      const progress=masteryProgress(before,order.recipeId);
+      if(order.masteryRulesVersion!==MASTERY_RULES_VERSION||
+          order.masteryExpPercent!==(progress?3*progress.expFocus+progress.balanced:0)||
+          order.masteryServingPercent!==(progress?3*progress.servingFocus+progress.balanced:0))return false;
+    }
+  }
+  return true;
+}
+function response(record,summary=null,economicClock=false) {
+  return { ok: true, serverTime:economicClock?record.snapshot.economicThrough:Date.now()/1000, sessionId: record.sessionId, revision: record.revision,
+    snapshot: record.snapshot, claimedGrantIds: record.claimedGrantIds, reconciliationSummary:summary, cookingDiscardReceipts:record.cookingDiscardReceipts??[], restaurantEventSlot:record.restaurantEventSlot??-1, visitEventSlot:record.visitEventSlot??-1,
+    magician:record.magician??{day:'',count:0,orderIds:[]},merchant:merchantOf(record),honors:honorsOf(record) };
+}
+module.exports = async ({ params, context }) => {
+  const environment = ENVIRONMENTS[context.environmentId];
+  if (context.projectId !== PROJECT || !environment || !context.playerId) return { ok:false, code:'WRONG_ENVIRONMENT' };
+  let request;
+  try { request = JSON.parse(params.request); } catch { return {ok:false,code:'INVALID_REQUEST'}; }
+  if (!request || typeof request.operationId !== 'string' || !/^[a-zA-Z0-9-]{16,80}$/.test(request.operationId)) return {ok:false,code:'INVALID_REQUEST'};
+  if(request.operation==='begin'&&!validTimeZone(request.timeZone))return {ok:false,code:'TIMEZONE_REQUIRED'};
+  const trustedEnd=Date.now()/1000;
+  const api = new DataApi(context);
+  // Every retry re-reads the same item and revalidates ownership/revision. Never force overwrite.
+  for (let attempt=0; attempt<4; attempt++) {
+    const result = await api.getProtectedItems(context.projectId, context.playerId, [KEY]);
+    const item = result.data.results.find(i => i.key === KEY);
+    let record = item ? clone(item.value) : { schemaVersion:1, revision:0, sessionId:'', loginIds:[], claimedGrantIds:[], snapshot:initial(trustedEnd,request.timeZone), lastOperation:'' };
+    let acceptedSummary=null;
+    if (record.schemaVersion !== 1) return {ok:false,code:'UNSUPPORTED_SCHEMA'};
+    const migrated=migrateSnapshot(record.snapshot,trustedEnd,request.timeZone);if(!migrated)return {ok:false,code:'CLIENT_UPDATE_REQUIRED'};record.snapshot=migrated;
+    if((EMPLOYEE_CANDIDATE||CARE_CANDIDATE)&&record.snapshot.schemaVersion===6){
+      try{reconcileEconomics(record.snapshot,trustedEnd,'employee-migration-'+request.operationId);}catch{return {ok:false,code:'ECONOMIC_RECONCILIATION_FAILED'};}
+      record.snapshot.schemaVersion=7;record.snapshot.employees=initialEmployees(context.playerId);record.snapshot.economicRulesVersion=CHRISTMAS_EMPLOYEE_VERSION;
+    }
+    if(CARE_CANDIDATE&&record.snapshot.schemaVersion===7){
+      try{reconcileEconomics(record.snapshot,trustedEnd,'care-migration-'+request.operationId);}catch{return {ok:false,code:'ECONOMIC_RECONCILIATION_FAILED'};}
+      for(const p of record.snapshot.employees.lahms)careInitialize(p,trustedEnd);
+      record.snapshot.schemaVersion=8;record.snapshot.economicRulesVersion=CARE_VERSION;
+    }
+    // Pre-correction saves may carry an arbitrarily long transaction list. Retain the newest
+    // practical replay window before validating and persisting the canonical snapshot.
+    compactLegacyReceipts(record.snapshot.profile);
+    if (request.operation === 'begin') {
+      grantStarter(record.snapshot);
+      reconcileProgression(record.snapshot);
+      if(!valid(record.snapshot))return {ok:false,code:'INVALID_SNAPSHOT'};
+      if (record.loginIds.includes(request.operationId))
+        return record.lastLogin === request.operationId ? response(record,reconciliationReceipt(record.snapshot,request.operationId),true) : {ok:false,code:'INVALID_SESSION'};
+      let summary;
+      try {summary=reconcileEconomics(record.snapshot,trustedEnd,request.operationId);} catch {return {ok:false,code:'ECONOMIC_RECONCILIATION_FAILED'};}
+      migrateStarterAtSafePoint(record.snapshot);
+      record.sessionId = request.operationId + '-' + (record.revision + 1); record.lastLogin = request.operationId;
+      record.loginIds.push(request.operationId);
+      // Keep all login operation IDs: retries of superseded logins cannot steal a newer session.
+      if (record.loginIds.length > 10000) return {ok:false,code:'LOGIN_HISTORY_LIMIT'};
+      acceptedSummary=summary;
+    } else {
+      if (request.operation === 'end' && record.sessionId === '' && record.lastOperation === request.operationId &&
+          record.endedSessionId === request.sessionId) return response(record);
+      if (!item || !record.sessionId || request.sessionId !== record.sessionId) return {ok:false,code:'INVALID_SESSION'};
+      if (request.operation === 'heartbeat' || request.operation === 'load') return response(record);
+      const discardReceipt=(record.cookingDiscardReceipts??[]).find(r=>r.operationId===request.operationId);
+      if(discardReceipt)return request.operation==='discardCooking'&&discardReceipt.stoveId===request.stoveId&&discardReceipt.orderId===request.orderId
+        ?response(record):{ok:false,code:'INVALID_REQUEST'};
+      const priorSummary=reconciliationReceipt(record.snapshot,request.operationId);
+      if(priorSummary)return response(record,priorSummary,request.operation==='reconcile');
+      if(record.snapshot.farm.transactionIds.includes(request.operationId))return response(record);
+      if(record.snapshot.masteryAllocationReceipts.includes(request.operationId))return response(record);
+      if(record.snapshot.interiorPurchaseReceipts.includes(request.operationId))return response(record);
+      if(record.snapshot.employees?.receipts.includes(request.operationId))return response(record);
+      if (record.lastOperation === request.operationId) return response(record);
+      if (request.revision !== record.revision) return {ok:false,code:'REVISION_CONFLICT'};
+      if (request.operation === 'save') {
+        if(request.snapshot?.schemaVersion!==record.snapshot.schemaVersion||request.snapshot.economicRulesVersion!==record.snapshot.economicRulesVersion)return {ok:false,code:'CLIENT_UPDATE_REQUIRED'};
+        const reconciled=migrateSnapshot(request.snapshot,trustedEnd,request.timeZone);
+        if (!reconciled?.profile || !integer(reconciled.profile.restaurantExp)) return {ok:false,code:'INVALID_SNAPSHOT'};
+        const mealRules=ECONOMIC_RULES_BY_VERSION[reconciled.economicRulesVersion];
+        for(const meal of reconciled.meals??[])
+          if(mealRules?.recipes[meal.recipeId])meal.price=mealRules.recipes[meal.recipeId].sellPricePerServing;
+        reconcileProgression(reconciled);
+        if (!valid(reconciled)) return {ok:false,code:'INVALID_SNAPSHOT'};
+        if(!employeeEqual(reconciled.employees??null,record.snapshot.employees??null))return {ok:false,code:'INVALID_EMPLOYEE_STATE'};
+        if((reconciled.starterInteriorGrant??null)!==(record.snapshot.starterInteriorGrant??null))return {ok:false,code:'INVALID_INTERIOR_STATE'};
+        if(JSON.stringify(reconciled.ownedInteriorIds)!==JSON.stringify(record.snapshot.ownedInteriorIds)||
+           JSON.stringify(reconciled.interiorPurchaseReceipts)!==JSON.stringify(record.snapshot.interiorPurchaseReceipts))
+          return {ok:false,code:'INVALID_INTERIOR_STATE'};
+        if(reconciled.layoutId!==record.snapshot.layoutId &&
+          (!LEGACY_INTERIORS.includes(reconciled.layoutId)||!LEGACY_INTERIORS.includes(record.snapshot.layoutId)))
+          return {ok:false,code:'INTERIOR_APPLY_REQUIRED'};
+        if(!masterySaveTransition(record.snapshot,reconciled))return {ok:false,code:'UNAUTHORIZED_MASTERY_MUTATION'};
+        if(!masteryOrderTransition(record.snapshot,reconciled))return {ok:false,code:'UNAUTHORIZED_MASTERY_ORDER'};
+        if(!masteryCollectionTransition(record.snapshot,reconciled,trustedEnd))
+          return {ok:false,code:'UNAUTHORIZED_MASTERY_COLLECTION'};
+        if(!foregroundPaymentTransition(record.snapshot,reconciled,trustedEnd))
+          return {ok:false,code:'UNAUTHORIZED_CUSTOMER_PAYMENT'};
+        if(record.snapshot.stock.assignmentVersion===1 && request.snapshot.stock.assignmentVersion!==1)
+          return {ok:false,code:'CLIENT_UPDATE_REQUIRED'};
+        if(!farmEqual(reconciled.farm,record.snapshot.farm))return {ok:false,code:'UNAUTHORIZED_FARM_MUTATION'};
+        if(JSON.stringify(reconciled.profile.inventoryTransactionIds)!==JSON.stringify(record.snapshot.profile.inventoryTransactionIds) ||
+            !inventoryCannotIncrease(record.snapshot.profile.itemInventory,reconciled.profile.itemInventory))
+          return {ok:false,code:'UNAUTHORIZED_INVENTORY_MUTATION'};
+        if(reconciled.restaurantTimeZone!==record.snapshot.restaurantTimeZone||
+            reconciled.economicRulesVersion!==record.snapshot.economicRulesVersion||
+            reconciled.masteryRulesVersion!==record.snapshot.masteryRulesVersion||
+            JSON.stringify(reconciled.masteryAllocationReceipts)!==JSON.stringify(record.snapshot.masteryAllocationReceipts)||
+            JSON.stringify(reconciled.reconciliationReceipts)!==JSON.stringify(record.snapshot.reconciliationReceipts)||
+            reconciled.offlineSequence!==record.snapshot.offlineSequence||
+            reconciled.offlineNextDeliveryAt!==record.snapshot.offlineNextDeliveryAt||
+            reconciled.offlineRatePerHour!==record.snapshot.offlineRatePerHour||
+            reconciled.economicThrough<record.snapshot.economicThrough||reconciled.economicThrough>trustedEnd+1)
+          return {ok:false,code:'INVALID_ECONOMIC_WATERMARK'};
+        if(reconciled.isOpen!==record.snapshot.isOpen||reconciled.layoutId!==record.snapshot.layoutId||
+            reconciled.economicThrough>record.snapshot.economicThrough+1e-6) {
+          // A foreground simulation or topology/open-state transition supersedes the aggregate
+          // cadence. Keep the accepted economic watermark, but restart future offline delivery
+          // from its canonical persisted meals so no unresolved seat time is skipped.
+          reconciled.offlineNextDeliveryAt=0;reconciled.offlineRatePerHour=0;
+        }
+        careReconcile(reconciled,reconciled.economicThrough);
+        record.snapshot = reconciled;
+      } else if(request.operation==='discardCooking') {
+        if(!CARE_CANDIDATE)return {ok:false,code:'DISCARD_UNAVAILABLE'};
+        const order=record.snapshot.orders.find(o=>o.stoveId===request.stoveId&&o.orderId===request.orderId);
+        if(!order)return {ok:false,code:'STALE_COOKING_ORDER'};
+        // WaitingForPreparation/Preparing are never payable cancellation targets.
+        if(!order.hasJob||trustedEnd>=order.startedAt+order.cookSeconds)return {ok:false,code:'COOKING_NOT_CANCELLABLE'};
+        if(record.snapshot.profile.coins<100)return {ok:false,code:'INSUFFICIENT_COINS'};
+        // Foreground command follows a serialized save. Do not run background meal
+        // dispatch here: waiting/delivering customers remain in the live service.
+        // Debit, exact order removal and receipt share one CAS write; the existing
+        // economic watermark remains intact for a subsequent save/reconcile/login.
+        record.snapshot.profile.coins-=100;
+        record.snapshot.orders=record.snapshot.orders.filter(o=>o!==order);
+        record.cookingDiscardReceipts??=[];
+        record.cookingDiscardReceipts.push({operationId:request.operationId,stoveId:request.stoveId,orderId:request.orderId,cost:100});
+        if(record.cookingDiscardReceipts.length>128)record.cookingDiscardReceipts.shift();
+      } else if(request.operation==='reconcile') {
+        try {acceptedSummary=reconcileEconomics(record.snapshot,trustedEnd,request.operationId);}
+        catch {return {ok:false,code:'ECONOMIC_RECONCILIATION_FAILED'};}
+      } else if(request.operation==='allocateMastery') {
+        const row=masteryProgress(record.snapshot,request.recipeId);
+        if(!MASTERY_THRESHOLDS[request.recipeId]||!row||row.unallocated<=0||
+            !['exp','coin','serving','balanced'].includes(request.masteryChoice))
+          return {ok:false,code:'MASTERY_POINT_UNAVAILABLE'};
+        // Reconcile all older canonical economics before this allocation becomes effective.
+        try {acceptedSummary=reconcileEconomics(record.snapshot,trustedEnd,request.operationId);}
+        catch {return {ok:false,code:'ECONOMIC_RECONCILIATION_FAILED'};}
+        row.unallocated--;
+        if(request.masteryChoice==='balanced')row.balanced++;
+        else row[`${request.masteryChoice}Focus`]++;
+        record.snapshot.masteryAllocationReceipts.push(request.operationId);
+        if(record.snapshot.masteryAllocationReceipts.length>MASTERY_ALLOCATION_RECEIPT_LIMIT)
+          record.snapshot.masteryAllocationReceipts.shift();
+      } else if(EMPLOYEE_OPERATIONS.includes(request.operation)) {
+        if(!EMPLOYEE_CANDIDATE&&!CARE_CANDIDATE)return {ok:false,code:'EMPLOYEE_STATE_UNAVAILABLE'};
+        // Cosmetics change only saved appearance: no payment/cadence or roster mutation.
+        if(request.operation!=='appearanceLahm'){
+          try {acceptedSummary=reconcileEconomics(record.snapshot,trustedEnd,request.operationId);}
+          catch {return {ok:false,code:'ECONOMIC_RECONCILIATION_FAILED'};}
+        }
+        const priorStaff=employeeCount(record.snapshot,trustedEnd);
+        const error=employeeAction(record.snapshot,request,trustedEnd,context.playerId);
+        if(error)return {ok:false,code:error};
+        if(record.snapshot.schemaVersion!==8||['hireNpc','assignLahm','dismissNpc','recallLahm'].includes(request.operation)||employeeCount(record.snapshot,trustedEnd)!==priorStaff){
+          record.snapshot.offlineNextDeliveryAt=0;record.snapshot.offlineRatePerHour=0;
+        }
+      } else if(request.operation==='purchaseInterior') {
+        const rule=ORIGINAL_INTERIORS[request.interiorId];if(!rule)return {ok:false,code:'UNKNOWN_INTERIOR'};
+        // Permanent ownership is also the idempotency boundary for a new button operation ID.
+        if(record.snapshot.ownedInteriorIds.includes(request.interiorId))return response(record);
+        if(HONOR_ROOMS.has(request.interiorId))return {ok:false,code:'INTERIOR_HONOR_REQUIRED'};
+        reconcileProgression(record.snapshot);
+        if(record.snapshot.profile.restaurantLevel<rule.level)return {ok:false,code:'INTERIOR_LEVEL_REQUIRED'};
+        if(record.snapshot.profile.coins<rule.price)return {ok:false,code:'INSUFFICIENT_COINS'};
+        record.snapshot.profile.coins-=rule.price;record.snapshot.ownedInteriorIds.push(request.interiorId);
+        record.snapshot.interiorPurchaseReceipts.push(request.operationId);
+        if(record.snapshot.interiorPurchaseReceipts.length>128)record.snapshot.interiorPurchaseReceipts.shift();
+      } else if(request.operation==='applyInterior') {
+        const rule=INTERIOR_LAYOUTS[request.interiorId];if(!rule||LEGACY_INTERIORS.includes(request.interiorId))return {ok:false,code:'UNKNOWN_INTERIOR'};
+        const snap=record.snapshot;
+        if(!snap.ownedInteriorIds.includes(request.interiorId))return {ok:false,code:'INTERIOR_NOT_OWNED'};
+        if(snap.layoutId===request.interiorId)return response(record);
+        if(snap.isOpen||snap.orders.length||snap.meals.length)return {ok:false,code:'INTERIOR_NOT_DRAINED'};
+        // Match FoodStock.Remap: preserve occupied assignment order, overflow stays restaurant stock.
+        const assigned=snap.stock.servingRecipeIds.slice(0,rule.plateCount);
+        snap.stock.servingRecipeIds=assigned;snap.stock.assignmentVersion=1;
+        snap.stock.servingSlots=Array.from({length:rule.plateCount},(_,i)=>assigned[i]??'');
+        snap.layoutId=request.interiorId;snap.isOpen=false;snap.offlineNextDeliveryAt=0;snap.offlineRatePerHour=0;
+      } else if (request.operation === 'purchase') {
+        if(request.itemId!==undefined||request.quantity!==undefined||request.coinPrice!==undefined)
+          return {ok:false,code:'INVALID_REQUEST'};
+        // Old clients omit bundleCount and still purchase one authored bundle.
+        const bundleCount=request.bundleCount===undefined?1:request.bundleCount;
+        if(!integer(bundleCount,1)||bundleCount>99)return {ok:false,code:'INVALID_REQUEST'};
+        if(record.snapshot.profile.inventoryTransactionIds.includes(request.operationId))return response(record);
+        const offer=SHOP_OFFERS[request.offerId];
+        if(!offer)return {ok:false,code:'UNKNOWN_OFFER'};
+        if(!offer.available||offer.care&&record.snapshot.schemaVersion!==8)return {ok:false,code:'OFFER_UNAVAILABLE'};
+        // The home, its field, ranch and oven are open from the first day (Owner, 2026-12-23: the Lahm live in the hut there,
+        // so level six no longer gates any of it). FARM_LOCKED is no longer answered.
+        const profile=record.snapshot.profile;
+        const price=offer.coinPrice*bundleCount,items=offer.quantity*bundleCount;
+        if(!integer(price)||!integer(items,1))return {ok:false,code:'OVERFLOW'};
+        if(profile.coins<price)return {ok:false,code:'INSUFFICIENT_COINS'};
+        let entry=profile.itemInventory.find(i=>i.itemId===offer.itemId);
+        const quantity=(entry?.quantity??0)+items;
+        if(!integer(quantity,1))return {ok:false,code:'OVERFLOW'};
+        if(offer.care&&quantity>offer.maximum)return {ok:false,code:'OFFER_UNAVAILABLE'};
+        profile.coins-=price;
+        if(entry)entry.quantity=quantity;else profile.itemInventory.push({itemId:offer.itemId,quantity});
+        recordInventoryReceipt(profile,request.operationId);
+      } else if (request.operation==='purchasePlot') {
+        const farm=record.snapshot.farm,index=request.plotIndex;
+        if(!integer(index,4)||index>=10||index!==farm.unlockedPlots)return {ok:false,code:'PLOT_NOT_NEXT'};
+        const price=FARM_UNLOCK_PRICES[index-4],profile=record.snapshot.profile;
+        if(profile.coins<price)return {ok:false,code:'INSUFFICIENT_COINS'};
+        profile.coins-=price;farm.unlockedPlots++;farmReceipt(farm,request.operationId);
+      } else if (request.operation==='plant') {
+        const farm=record.snapshot.farm,index=request.plotIndex,crop=FARM_CROPS[request.seedlingItemId];
+        if(!integer(index)||index>=farm.unlockedPlots||farm.plots[index]!==null)return {ok:false,code:'PLOT_UNAVAILABLE'};
+        if(!crop)return {ok:false,code:'UNKNOWN_CROP'};
+        const profile=record.snapshot.profile,seed=profile.itemInventory.find(i=>i.itemId===crop.seedlingItemId);
+        if(!seed||seed.quantity<1)return {ok:false,code:'INSUFFICIENT_SEEDLINGS'};
+        seed.quantity--;if(seed.quantity===0)profile.itemInventory.splice(profile.itemInventory.indexOf(seed),1);
+        farm.plots[index]={seedlingItemId:crop.seedlingItemId,itemId:crop.itemId,quantity:crop.quantity,
+          plantedAt:trustedEnd,readyAt:trustedEnd+crop.growthSeconds,rulesVersion:FARM_RULES_VERSION};
+        farmReceipt(farm,request.operationId);
+      } else if (request.operation==='harvest') {
+        const farm=record.snapshot.farm,index=request.plotIndex;
+        if(!integer(index)||index>=farm.unlockedPlots)return {ok:false,code:'PLOT_UNAVAILABLE'};
+        const job=farm.plots[index];if(!job||trustedEnd<job.readyAt)return {ok:false,code:'CROP_NOT_READY'};
+        const profile=record.snapshot.profile;let entry=profile.itemInventory.find(i=>i.itemId===job.itemId);
+        const quantity=(entry?.quantity??0)+job.quantity;
+        if(!integer(quantity,1))return {ok:false,code:'OVERFLOW'};
+        if(entry)entry.quantity=quantity;else profile.itemInventory.push({itemId:job.itemId,quantity});
+        // Counted for the honours here: the client's own count is replaced by this answer (it was never counted before 2026-12-23).
+        farm.plots[index]=null;profile.harvests=Math.min(2147483647,(profile.harvests??0)+1);farmReceipt(farm,request.operationId);
+      } else if (['ranchBuy','ranchFeed','ranchPour','ranchCollect'].includes(request.operation)) {
+        // The answers are the field's own, so that a client knows them already: PLOT_UNAVAILABLE no room or no such animal,
+        // UNKNOWN_CROP no such kind or feed, INSUFFICIENT_SEEDLINGS no feed, CROP_NOT_READY still busy, nothing hungry or nothing to collect.
+        const profile=record.snapshot.profile,farm=record.snapshot.farm;
+        const animals=farm.animals??[];
+        const done=a=>a.readyAt>0&&trustedEnd>=a.readyAt,hungry=a=>!RANCH_ANIMALS[a.kind].water&&(a.readyAt===0||(done(a)&&a.stage<3));
+        const eat=a=>{
+          const rule=RANCH_ANIMALS[a.kind],feed=profile.itemInventory.find(i=>i.itemId===rule.feed);if(!feed||feed.quantity<1)return false;
+          feed.quantity--;if(feed.quantity===0)profile.itemInventory.splice(profile.itemInventory.indexOf(feed),1);
+          if(done(a))a.stage++;a.fedAt=trustedEnd;a.readyAt=trustedEnd+rule.cycleSeconds;return true;};
+        if(request.operation==='ranchBuy'){
+          const rule=RANCH_ANIMALS[request.seedlingItemId];if(!rule)return {ok:false,code:'UNKNOWN_CROP'};
+          if(ranchCount(animals,!!rule.water)>=(rule.water?RANCH_POND:RANCH_CAPACITY))return {ok:false,code:'PLOT_UNAVAILABLE'};
+          if(profile.coins<rule.price)return {ok:false,code:'INSUFFICIENT_COINS'};
+          profile.coins-=rule.price;
+          animals.push({kind:request.seedlingItemId,stage:1,fedAt:rule.water?trustedEnd:0,readyAt:rule.water?trustedEnd+rule.cycleSeconds:0,rulesVersion:RANCH_RULES_VERSION});
+        }else if(request.operation==='ranchPour'){
+          const eaters=animals.filter(a=>RANCH_ANIMALS[a.kind].feed===request.seedlingItemId);
+          if(!eaters.length)return {ok:false,code:'UNKNOWN_CROP'};
+          const waiting=eaters.filter(hungry);if(!waiting.length)return {ok:false,code:'CROP_NOT_READY'};
+          let fed=0;for(const a of waiting)if(eat(a))fed++;else break;
+          if(!fed)return {ok:false,code:'INSUFFICIENT_SEEDLINGS'};
+        }else{
+          const animal=integer(request.plotIndex)?animals[request.plotIndex]:undefined;if(!animal)return {ok:false,code:'PLOT_UNAVAILABLE'};
+          const rule=RANCH_ANIMALS[animal.kind];
+          if(request.operation==='ranchFeed'){
+            if(!hungry(animal))return {ok:false,code:'CROP_NOT_READY'};
+            if(!eat(animal))return {ok:false,code:'INSUFFICIENT_SEEDLINGS'};
+          }else{
+            if(!done(animal)||(!rule.water&&animal.stage<3))return {ok:false,code:'CROP_NOT_READY'};
+            let entry=profile.itemInventory.find(i=>i.itemId===rule.product);const quantity=(entry?.quantity??0)+rule.quantity;
+            if(!integer(quantity,1))return {ok:false,code:'OVERFLOW'};
+            if(entry)entry.quantity=quantity;else profile.itemInventory.push({itemId:rule.product,quantity});
+            if(rule.water)animals.splice(request.plotIndex,1);else{animal.fedAt=0;animal.readyAt=0;}
+          }
+        }
+        farm.animals=animals;farmReceipt(farm,request.operationId);
+      } else if (request.operation === 'restaurantEvent') {
+        const magician=request.eventId===MAGICIAN_ID?magicianAt(record,trustedEnd):null;
+        const visit=!magician&&integer(request.eventId,1)&&request.eventId<100;
+        const choices=magician?[[],[{kind:'exp',amount:MAGICIAN_EXP}]]:visit?RESTAURANT_VISIT_EVENTS[request.eventId]:RESTAURANT_EVENTS[request.eventId];
+        if(!choices||!integer(request.eventChoice)||request.eventChoice>=choices.length)return {ok:false,code:'INVALID_REQUEST'};
+        const current=visit?restaurantVisitEventAt(trustedEnd):restaurantEventAt(trustedEnd);
+        if(magician?!magician.here:request.eventId!==current.eventId||((visit?record.visitEventSlot:record.restaurantEventSlot)??-1)>=current.slot)return {ok:false,code:'EVENT_UNAVAILABLE'};
+        const profile=record.snapshot.profile,rewards=[...choices[request.eventChoice]];
+        if(magician&&request.eventChoice===0)for(const order of magician.burnt){
+          rewards.push({kind:'coins',amount:MASTERY_BASE_REWARDS[order.recipeId]?.coinCost??0});
+          for(const [itemId,amount] of Object.entries(RECIPE_INGREDIENTS[order.recipeId]??{}))rewards.push({kind:'item',itemId,amount});
+        }
+        // Check every reward before changing anything, so a refusal leaves the record untouched.
+        const quantities=new Map();let coins=profile.coins,exp=profile.restaurantExp;
+        for(const reward of rewards){
+          if(reward.kind==='coins')coins+=reward.amount;
+          else if(reward.kind==='exp')exp+=reward.amount;
+          else if(reward.kind==='item'&&ITEM_IDS.has(reward.itemId))
+            quantities.set(reward.itemId,(quantities.get(reward.itemId)??profile.itemInventory.find(i=>i.itemId===reward.itemId)?.quantity??0)+reward.amount);
+          else return {ok:false,code:'INVALID_REQUEST'};
+        }
+        if(!integer(coins)||!integer(exp)||[...quantities.values()].some(q=>!integer(q,1)))return {ok:false,code:'OVERFLOW'};
+        profile.coins=coins;profile.restaurantExp=exp;
+        for(const [itemId,quantity] of quantities){
+          const entry=profile.itemInventory.find(i=>i.itemId===itemId);
+          if(entry)entry.quantity=quantity;else profile.itemInventory.push({itemId,quantity});
+        }
+        if(quantities.size>0)recordInventoryReceipt(profile,request.operationId);
+        reconcileProgression(record.snapshot);
+        // Sending a visitor away empty-handed is not helping; every other answer counts towards the honours.
+        if(rewards.length>0||magician){const honors=honorsOf(record);honors.events++;record.honors=honors;}
+        if(magician){
+          if(request.eventChoice===0)record.snapshot.orders=record.snapshot.orders.filter(o=>!magician.burnt.includes(o));
+          record.magician={day:magician.day,count:magician.count+1,orderIds:request.eventChoice===0?[]:magician.burnt.map(o=>o.orderId)};
+        }else if(visit){
+          record.visitEventSlot=current.slot;
+        }else{
+          record.restaurantEventSlot=current.slot;
+          if(rewards.length>0&&(Math.imul(current.slot,0x9e3779b1)>>>0)%100<MERCHANT.visitorPercent){const merchant=merchantOf(record);merchant.contracts++;record.merchant=merchant;}
+        }
+      } else if (request.operation === 'honor') {
+        const honor=HONORS.find(h=>h.id===request.eventId),honors=honorsOf(record),profile=record.snapshot.profile;
+        if(!honor)return {ok:false,code:'INVALID_REQUEST'};
+        if(honors.earned.includes(honor.id)||honorProgress(record,honor.kind)<honor.goal)return {ok:false,code:'HONOR_UNAVAILABLE'};
+        const {coins=0,exp=0,interior}=honor.reward,owned=interior&&record.snapshot.ownedInteriorIds.includes(interior);
+        if(!integer(profile.coins+coins)||!integer(profile.restaurantExp+exp))return {ok:false,code:'OVERFLOW'};
+        profile.coins+=coins;profile.restaurantExp+=exp;reconcileProgression(record.snapshot);
+        if(interior&&!owned)record.snapshot.ownedInteriorIds.push(interior);
+        const contracts=honor.reward.contracts??(owned?HONOR_ROOM_CONTRACTS:0);
+        if(contracts>0){const merchant=merchantOf(record);merchant.contracts+=contracts;record.merchant=merchant;}
+        honors.earned.push(honor.id);record.honors=honors;
+      } else if (request.operation === 'merchant') {
+        // 0 calls him, 1 asks for another price, 2 sells, 3 sends him away.
+        const merchant=merchantOf(record),snapshot=record.snapshot,action=request.eventChoice;
+        if(![0,1,2,3].includes(action))return {ok:false,code:'INVALID_REQUEST'};
+        if(action===0?merchant.contracts<1||merchant.offer:!merchant.offer)return {ok:false,code:'MERCHANT_UNAVAILABLE'};
+        if(action===0||action===1){
+          if(action===1&&merchant.offer.turn>=MERCHANT.offers)return {ok:false,code:'MERCHANT_UNAVAILABLE'};
+          const offer=merchantOffer(snapshot,action===0?1:merchant.offer.turn+1);
+          if(!offer)return {ok:false,code:'MERCHANT_NO_FOOD'};
+          if(action===0)merchant.contracts--;
+          merchant.offer=offer;
+        }else{
+          if(action===2){
+            // Guests may have eaten some since he named the price: he takes what is left at the same rate.
+            const {recipeId,count,price}=merchant.offer,taken=Math.min(count,stockEntry(snapshot,recipeId)?.servings??0);
+            if(taken<1)return {ok:false,code:'MERCHANT_NO_FOOD'};
+            const paid=Math.ceil(price*taken/count);
+            if(!integer(snapshot.profile.coins+paid)||!integer(snapshot.revenue+paid))return {ok:false,code:'OVERFLOW'};
+            consumeServingBatch(snapshot,recipeId,taken);snapshot.profile.coins+=paid;snapshot.revenue+=paid;
+          }
+          merchant.offer=null;
+        }
+        record.merchant=merchant;
+      } else if (request.operation === 'bake') {
+        // eventId: the fire. eventChoice: the three ingredients, five bits each, as places in BAKE_INGREDIENTS.
+        // As in the original the ingredients are gone whatever comes out, and a mixture no recipe knows gives nothing.
+        const profile=record.snapshot.profile,fire=request.eventId,code=request.eventChoice;
+        if(record.snapshot.schemaVersion!==8)return {ok:false,code:'INVALID_OPERATION'};
+        if(!integer(fire,1)||fire>3||!integer(code)||code>>15)return {ok:false,code:'INVALID_REQUEST'};
+        const parts=[code&31,(code>>5)&31,(code>>10)&31].map(i=>BAKE_INGREDIENTS[i]);
+        if(parts.some(part=>!part))return {ok:false,code:'INVALID_REQUEST'};
+        const need=new Map();for(const part of parts)need.set(part,(need.get(part)??0)+1);
+        for(const [id,count] of need)if((profile.itemInventory.find(i=>i.itemId===id)?.quantity??0)<count)return {ok:false,code:'BAKE_SHORT'};
+        const recipe=BAKE_RECIPES.find(r=>r.fire===fire&&r.key===[...parts].sort().join('+'));
+        const made=recipe?'lahm-care-'+recipe.item:null,entry=made&&profile.itemInventory.find(i=>i.itemId===made);
+        if(entry&&entry.quantity>=99999)return {ok:false,code:'OVERFLOW'};
+        for(const [id,count] of need){const held=profile.itemInventory.find(i=>i.itemId===id);held.quantity-=count;if(held.quantity===0)profile.itemInventory.splice(profile.itemInventory.indexOf(held),1);}
+        if(entry)entry.quantity++;else if(made)profile.itemInventory.push({itemId:made,quantity:1});
+      } else if (request.operation === 'dumplings') {
+        // The dumpling game (Owner, 2026-12-18). eventId 0 begins a game for one flour, never given back. eventId 1 ends it:
+        // as many of the Lahm's dumplings as eventChoice says were good, one at least, as the original gave.
+        const profile=record.snapshot.profile;
+        if(record.snapshot.schemaVersion!==8)return {ok:false,code:'INVALID_OPERATION'};
+        if(request.eventId===0){
+          const flour=profile.itemInventory.find(i=>i.itemId==='flour');
+          if(!flour||flour.quantity<1)return {ok:false,code:'NO_FLOUR'};
+          flour.quantity--;if(flour.quantity===0)profile.itemInventory.splice(profile.itemInventory.indexOf(flour),1);
+          record.dumplingGame=true;
+        }else if(request.eventId===1){
+          if(!record.dumplingGame||!integer(request.eventChoice)||request.eventChoice>10)return {ok:false,code:'INVALID_REQUEST'};
+          const entry=profile.itemInventory.find(i=>i.itemId==='lahm-care-180042');
+          const quantity=Math.min(99999,(entry?.quantity??0)+Math.max(1,request.eventChoice));
+          if(entry)entry.quantity=quantity;else profile.itemInventory.push({itemId:'lahm-care-180042',quantity});
+          record.dumplingGame=false;const honors=honorsOf(record);honors.dumplings++;record.honors=honors;
+        }else return {ok:false,code:'INVALID_REQUEST'};
+        recordInventoryReceipt(profile,request.operationId);
+      } else if (request.operation === 'grant') {
+        if(request.itemId!==undefined||request.quantity!==undefined)return {ok:false,code:'INVALID_REQUEST'};
+        if(/^first_release_stage_[234]$/.test(request.grantId)){
+          if(record.claimedGrantIds.includes(request.grantId))return response(record);
+          const stage=Number(request.grantId.slice(-1)),pet=record.snapshot.employees.lahms.find(p=>p.stage===stage-1);
+          if(!pet)return {ok:false,code:'QA_STAGE_PRECONDITION'};
+          if(stage===2)pet.acquiredAt=trustedEnd-86401;
+          else pet.stageSince=trustedEnd-(stage===3?172801:518401);
+          // The stage4 QA time fixture also exercises care rest/recovery through normal supplies.
+          // Only this owned pet's care anchor moves; contract deadlines and the server clock do not.
+          if(stage===4)pet.lastCareReconciledAt=trustedEnd-518400;
+          // A time fixture unlocks the normal growth button; it does not grow/assign a pet.
+          record.claimedGrantIds.push(request.grantId);
+        } else {
+        const rewards = environment.grants[request.grantId];
+        if (!rewards) return {ok:false,code:'UNKNOWN_GRANT'};
+        if (record.claimedGrantIds.includes(request.grantId)) return response(record);
+        let grantedItem=false;
+        for (const reward of rewards) {
+          if(reward.kind==='coins'){
+            if(!integer(record.snapshot.profile.coins+reward.amount))return {ok:false,code:'OVERFLOW'};
+            record.snapshot.profile.coins+=reward.amount;
+          }else if(reward.kind==='item'&&ITEM_IDS.has(reward.itemId)&&integer(reward.amount,1)){
+            let entry=record.snapshot.profile.itemInventory.find(i=>i.itemId===reward.itemId);
+            const quantity=(entry?.quantity??0)+reward.amount;if(!integer(quantity,1))return {ok:false,code:'OVERFLOW'};
+            if(entry)entry.quantity=quantity;else record.snapshot.profile.itemInventory.push({itemId:reward.itemId,quantity});
+            grantedItem=true;
+          }else return {ok:false,code:'INVALID_GRANT'};
+        }
+        if(grantedItem)recordInventoryReceipt(record.snapshot.profile,request.operationId);
+        record.claimedGrantIds.push(request.grantId);
+        }
+      } else if (request.operation === 'end') { record.endedSessionId=record.sessionId;record.sessionId = ''; }
+      else return {ok:false,code:'INVALID_OPERATION'};
+    }
+    creditLevels(record);
+    record.revision++; record.lastOperation = request.operationId;
+    try {
+      // Empty write lock is intentional create-if-absent; integration tests must verify service semantics.
+      await api.setProtectedItem(context.projectId, context.playerId, {key:KEY,value:record,writeLock:item ? item.writeLock : ''});
+      return response(record,acceptedSummary,request.operation==='begin'||request.operation==='reconcile');
+    } catch (error) {
+      if (error.response?.status === 409) continue;
+      throw error;
+    }
+  }
+  return {ok:false,code:'REVISION_CONFLICT'};
+};
+module.exports.params = { request: { type:'String', required:true } };
+module.exports.shopOffers = SHOP_OFFERS;
+module.exports.farmRules = {crops:FARM_CROPS,unlockPrices:FARM_UNLOCK_PRICES,version:FARM_RULES_VERSION};
+module.exports.masteryRules = {thresholds:MASTERY_THRESHOLDS,baseRewards:MASTERY_BASE_REWARDS,version:MASTERY_RULES_VERSION};
+module.exports.offlineModel = {christmas:CHRISTMAS_EVENT,seasonal:SEASONAL_EVENTS,christmasCount,rules:ECONOMIC_RULES,rulesByVersion:ECONOMIC_RULES_BY_VERSION,reconcileEconomics,trafficRateAt,nextTrafficBoundary,validTimeZone};
+
+module.exports.baking={ingredients:BAKE_INGREDIENTS,recipes:BAKE_RECIPES};
+module.exports.ranch={animals:RANCH_ANIMALS,capacity:RANCH_CAPACITY,pond:RANCH_POND};
+module.exports.careModel={items:CARE_ITEMS,careValues,careRest,careBoundary,careReconcile,careInitialize,careValid,employeeCount,employeeBoundary,version:CARE_VERSION};
+module.exports.restaurantVisitEvents={events:RESTAURANT_VISIT_EVENTS,order:RESTAURANT_VISIT_EVENT_ORDER,at:restaurantVisitEventAt};
+module.exports.restaurantEvents={events:RESTAURANT_EVENTS,order:RESTAURANT_EVENT_ORDER,seconds:RESTAURANT_EVENT_SECONDS,percent:RESTAURANT_EVENT_PERCENT,at:restaurantEventAt};
+module.exports.recipeIngredients=RECIPE_INGREDIENTS;
+module.exports.honors={rows:HONORS,roomContracts:HONOR_ROOM_CONTRACTS,star:HONOR_STAR};
+module.exports.merchantRules={...MERCHANT,portionCost};
+module.exports.interiorCatalog=ORIGINAL_INTERIORS;
+module.exports.interiorLayouts=INTERIOR_LAYOUTS;
