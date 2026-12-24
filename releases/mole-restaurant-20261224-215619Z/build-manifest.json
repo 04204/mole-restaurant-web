@@ -1,0 +1,1124 @@
+{
+  "architecture": "local-first",
+  "artifacts": [
+    {
+      "bytes": 118567,
+      "path": "Build/028d24d1bdda765887f03bc09a41f858.loader.js",
+      "sha256": "c668bf76154e2c047aea383c896f8acb9e62d5dcec9e21c44db2b007147b9858"
+    },
+    {
+      "bytes": 9516247,
+      "path": "Build/3de083c9958f6292232d0239833bd24a.wasm.unityweb",
+      "sha256": "a3762a3e3c264a753334f27214f05ada1ff712ff393f94f522edbf9474d38ee5"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part00",
+      "sha256": "e35c85f67ba5fbf1623aab2efc5aec06e55425721778652d233a964bd83b3b86"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part01",
+      "sha256": "e652f53d27123a21a913dfeac0a7cb7be4b397cd9c4f039eef64786f2508162b"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part02",
+      "sha256": "b3c4ddb7d593ef187f830a36abd737b11f1d7c89d5f465137a178052918bbbb9"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part03",
+      "sha256": "16b0b130379c011c769df1ff7034fec9160dad77578f3a68cafa198cafc4e0a6"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part04",
+      "sha256": "dbe7e493550ec4eed3cd71d2f467bf4c9b3b6f57fe223fb0a548d9b4f4b84d5d"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part05",
+      "sha256": "9eaa05699e450de9094a0554829826a58fa81e9ab0b5408f7d7bb1f53a10f0e0"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part06",
+      "sha256": "24baf1402060bb340f91f2cc6506ded996ae4d9a86848f7ffe6242588a99db61"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part07",
+      "sha256": "6180fb635384816a72f54f9df903209e85f8665aa67ecf237f5aae80b1461b41"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part08",
+      "sha256": "7199de7b23f07223245a19dd4935dc3785fd02e3d95af5d227baab21b5828eb1"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part09",
+      "sha256": "7f96c83b73640510959e7ed12c7afd875b3dd47f8664af6870329230b6dbf1c0"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part10",
+      "sha256": "3ad15c27ac6335582279dda32d762ca6b6795ab80f4882df6acfd5409c2d32cf"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part11",
+      "sha256": "39b9589c4820d5c07c676f31bb90e94718205a69073d87a8370b9fbf40987145"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part12",
+      "sha256": "6599cea1fefab04f788d252432b4b3a645493184fb1c4eb962cd39a9eef4d650"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part13",
+      "sha256": "936a116355f4a18f2a60a00a27c0fa2e5f4bc97c1a7370b6b8e529d753543467"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part14",
+      "sha256": "86c313b513b24a96fee4e20e1e4043962e5d967a672375fd5e7e9d89b0d213cb"
+    },
+    {
+      "bytes": 8388608,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part15",
+      "sha256": "1eb3bdf46d18cf28582e61f68030d83d5cdce2455c53572a434f86aeb006f6bd"
+    },
+    {
+      "bytes": 1973693,
+      "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part16",
+      "sha256": "e8bb2d8fca21f525686d20bf1dd2becbe91b1122300dc1d6b4470cfa9f95a75e"
+    },
+    {
+      "bytes": 78867,
+      "path": "Build/eaec12c40946da1da00f1af00fb35370.framework.js.unityweb",
+      "sha256": "2ced33ad8562e4db6a07f1df25a15120f179f93d3f568c52b22a4cdd63a15d47"
+    },
+    {
+      "bytes": 9807,
+      "path": "canonical/inpage-canonical.js",
+      "sha256": "6c99f61fcc32a53d9f5105fa7b19f68d5a9bc91cf92213bf7c834fba49a59623"
+    },
+    {
+      "bytes": 197884,
+      "path": "canonical/MoleSession.js",
+      "sha256": "56764a8e831f6691ac828853ba2accd991c99daf913977187d41edc2602f4f06"
+    },
+    {
+      "bytes": 11173,
+      "path": "index.html",
+      "sha256": "e9cdc1e3f6b812556d4d68b93f91f54172081260e18709c181ee08330e950e53"
+    },
+    {
+      "bytes": 809178,
+      "path": "StreamingAssets/LahmActions/Stage2-180001.clip",
+      "sha256": "fe12a7faebc746c969b29eaa7dcbab632c3d32d8bfd4d1e939ca92110397f4d8"
+    },
+    {
+      "bytes": 206148,
+      "path": "StreamingAssets/LahmActions/Stage2-180002.clip",
+      "sha256": "d29bd3b8084aa9565ce38e013fdf54ec7116813b9a0c39be38149deba82f5a16"
+    },
+    {
+      "bytes": 615901,
+      "path": "StreamingAssets/LahmActions/Stage2-180003.clip",
+      "sha256": "276ad20409986ee2f392bcaa8552cc067b7a24d930e0feed3feaf0293b3e6f2f"
+    },
+    {
+      "bytes": 551203,
+      "path": "StreamingAssets/LahmActions/Stage2-180004.clip",
+      "sha256": "c37f616b34bb9e91fa64609d9ecd96bedc3f65bffb177afceb54263c0ef63839"
+    },
+    {
+      "bytes": 131411,
+      "path": "StreamingAssets/LahmActions/Stage2-180005.clip",
+      "sha256": "8d7d1466320c43cc3827657f13f55fb2c4575f80e289a544bd72d61857996fa7"
+    },
+    {
+      "bytes": 216318,
+      "path": "StreamingAssets/LahmActions/Stage2-180006.clip",
+      "sha256": "c3e1b0244a5030a05107b54d3e6fa73299ac7cb82aa8b643533ddff98601c36b"
+    },
+    {
+      "bytes": 183657,
+      "path": "StreamingAssets/LahmActions/Stage2-180007.clip",
+      "sha256": "b51c48d81c3e533b88cfa5b28a32b4e15b13e1a491945ac5b8576c64f78029b7"
+    },
+    {
+      "bytes": 272826,
+      "path": "StreamingAssets/LahmActions/Stage2-180008.clip",
+      "sha256": "eb9cf660a1ebaed809e77e2e7d6378f8bcc7266d3821762b5ffc62a10873a0d4"
+    },
+    {
+      "bytes": 182686,
+      "path": "StreamingAssets/LahmActions/Stage2-180009.clip",
+      "sha256": "8f6420e8dc8fa676a75ace19695505d074dda80c536f91f95d033da1fedb32d3"
+    },
+    {
+      "bytes": 236277,
+      "path": "StreamingAssets/LahmActions/Stage2-180010.clip",
+      "sha256": "57165ba8ade9540d32fef94589fb9e6ddb703fe8808415b5ef598649f1987531"
+    },
+    {
+      "bytes": 2142640,
+      "path": "StreamingAssets/LahmActions/Stage2-180011.clip",
+      "sha256": "00a0825d69045808ccb279e06b21487b96fc00d2d4358b0608fd7fb57c5fcff1"
+    },
+    {
+      "bytes": 118159,
+      "path": "StreamingAssets/LahmActions/Stage2-180012.clip",
+      "sha256": "304de3a92e82a1057e7bfee9b3b89c2ca04de84bcf04d855141fbedb63934279"
+    },
+    {
+      "bytes": 157737,
+      "path": "StreamingAssets/LahmActions/Stage2-180013.clip",
+      "sha256": "a02ca2d796963d6e908fe85e85b4cf7309baacf13814bc63f645595d99c8750f"
+    },
+    {
+      "bytes": 1094859,
+      "path": "StreamingAssets/LahmActions/Stage2-180014.clip",
+      "sha256": "488fe5decb9280dd06d6dd086ba8fdfdfdd02be9612d62ccdbc7bcd954a2702d"
+    },
+    {
+      "bytes": 401259,
+      "path": "StreamingAssets/LahmActions/Stage2-180015.clip",
+      "sha256": "69898c1f86333941a1b82601e1892f455fe475366af9383c0a18a5de58142333"
+    },
+    {
+      "bytes": 400436,
+      "path": "StreamingAssets/LahmActions/Stage2-180016.clip",
+      "sha256": "c2c8652ed0ecc762c0c26fb27d399df401368e1bfb93d5170494238b7d4db520"
+    },
+    {
+      "bytes": 104244,
+      "path": "StreamingAssets/LahmActions/Stage2-180017.clip",
+      "sha256": "3951c767eae77f96dc5137779cf64f950d804452619b4b919d34e54c290c60f2"
+    },
+    {
+      "bytes": 283897,
+      "path": "StreamingAssets/LahmActions/Stage2-180020.clip",
+      "sha256": "860c24b319496f9aba648eeec33c81959656e2a39bb52677623396c0d978dcd9"
+    },
+    {
+      "bytes": 312002,
+      "path": "StreamingAssets/LahmActions/Stage2-180021.clip",
+      "sha256": "96c0dfdfd545f0ec2538732329fc874683899399128b8e4d0e257498d6680107"
+    },
+    {
+      "bytes": 614921,
+      "path": "StreamingAssets/LahmActions/Stage2-180022.clip",
+      "sha256": "f6d20703a6ab5c0c80aab8668db46161579d2f38fb4b6731d85ba2a05e4cc459"
+    },
+    {
+      "bytes": 1223977,
+      "path": "StreamingAssets/LahmActions/Stage2-180023.clip",
+      "sha256": "26fd63a4cc517abdb6e5e45208270c148f1bfd302434d5c87a1b3eef9bbeaa22"
+    },
+    {
+      "bytes": 973913,
+      "path": "StreamingAssets/LahmActions/Stage2-180024.clip",
+      "sha256": "9c406258eaee2820b544e1f5300e8ac168c8c531b3d2b1d825a272801292a895"
+    },
+    {
+      "bytes": 322016,
+      "path": "StreamingAssets/LahmActions/Stage2-180025.clip",
+      "sha256": "46aeeff2c9b4495de266a087b8b2bc7c2759b960a98d0bd4822f6b436eea1963"
+    },
+    {
+      "bytes": 874805,
+      "path": "StreamingAssets/LahmActions/Stage2-180026.clip",
+      "sha256": "97df98211e15ebbdd338593eefe414b2a6bdda29f82c85d49cc8fb14314e8e2a"
+    },
+    {
+      "bytes": 282442,
+      "path": "StreamingAssets/LahmActions/Stage2-180027.clip",
+      "sha256": "8dafeb81e17c046597f3c51fb1ed2ea2cf96fb533674133a16e89c1cfbe69e08"
+    },
+    {
+      "bytes": 234228,
+      "path": "StreamingAssets/LahmActions/Stage2-180028.clip",
+      "sha256": "5b8ce78d8f099878b0fd1f6dd94da0d0a44bf911991fedf1902c6b20148b72db"
+    },
+    {
+      "bytes": 227366,
+      "path": "StreamingAssets/LahmActions/Stage2-180029.clip",
+      "sha256": "edb36aec885e2b5efd6bd6356f7f1821ad6e5789c7ae5087c00048326f61bb82"
+    },
+    {
+      "bytes": 295779,
+      "path": "StreamingAssets/LahmActions/Stage2-180030.clip",
+      "sha256": "0c18596617edb3398489688e22119393e7786ac68387ee7391e38496e46ba1b9"
+    },
+    {
+      "bytes": 321019,
+      "path": "StreamingAssets/LahmActions/Stage2-180041.clip",
+      "sha256": "7723b30e3252d2ddeb9cf91a1766a2ea2bdd9ba2907c9f74b3a19f03f33cd5bb"
+    },
+    {
+      "bytes": 128835,
+      "path": "StreamingAssets/LahmActions/Stage2-180042.clip",
+      "sha256": "c16409d0927a92ff23e7a17f7ae6921bde8717edc75680b8d257bc11a6f75725"
+    },
+    {
+      "bytes": 391298,
+      "path": "StreamingAssets/LahmActions/Stage2-180043.clip",
+      "sha256": "29ef4d849df800d69a59107a1c565ef036fbeaaf7aede7323d54e2f978275e06"
+    },
+    {
+      "bytes": 400091,
+      "path": "StreamingAssets/LahmActions/Stage2-180044.clip",
+      "sha256": "f13723ef673868251cda449019414aaa0f46a0ea3188920f4eea1d2598e24bbe"
+    },
+    {
+      "bytes": 262446,
+      "path": "StreamingAssets/LahmActions/Stage2-180045.clip",
+      "sha256": "5f54dbc6a6b6e15f5fb2ece69f8f6e1101ae039943c5518957ba3675c6c6f3da"
+    },
+    {
+      "bytes": 731263,
+      "path": "StreamingAssets/LahmActions/Stage2-180046.clip",
+      "sha256": "f58541950d76c60d0013f26ba60cf12bbefeaae343a01f9f1c41d769c8644057"
+    },
+    {
+      "bytes": 315183,
+      "path": "StreamingAssets/LahmActions/Stage2-180047.clip",
+      "sha256": "35cf569a7ddd658afa043676530b09648d6ea632a1bebdcaccfee326aa5d1aeb"
+    },
+    {
+      "bytes": 423043,
+      "path": "StreamingAssets/LahmActions/Stage2-180048.clip",
+      "sha256": "650655ee0a75ac37cf81b5dab71fc85efe1959a05f4fe5aa3e62483a8436ac59"
+    },
+    {
+      "bytes": 1042441,
+      "path": "StreamingAssets/LahmActions/Stage2-180049.clip",
+      "sha256": "9d141b7ce9de658ef118b6f528290d946f644a4b873b5ebdd0588ad4a3cc815d"
+    },
+    {
+      "bytes": 131411,
+      "path": "StreamingAssets/LahmActions/Stage2-180050.clip",
+      "sha256": "c6bf117930b9dddf83e8c949699933e5476335469d0e29b0426465b77c2dacde"
+    },
+    {
+      "bytes": 131411,
+      "path": "StreamingAssets/LahmActions/Stage2-180051.clip",
+      "sha256": "ed10a57f534ff84a2f88fcfbdff7797f1b79840ed0fa1ba523a55146c8c6f609"
+    },
+    {
+      "bytes": 131411,
+      "path": "StreamingAssets/LahmActions/Stage2-180052.clip",
+      "sha256": "3a3cc90d9a99d67c3f45dee8b21f6abfed94cc9da96712c7e79e9fd70bf21f5c"
+    },
+    {
+      "bytes": 452001,
+      "path": "StreamingAssets/LahmActions/Stage2-180053.clip",
+      "sha256": "b3fc883d99e2fecbc636bf8049c6d363a19b603446b7fd6b869d4aed4ae396a4"
+    },
+    {
+      "bytes": 1025787,
+      "path": "StreamingAssets/LahmActions/Stage2-180054.clip",
+      "sha256": "81d58dd8db151ad50b5a5a54958c399b350fb8964d1d481a264170cfc8e64ce8"
+    },
+    {
+      "bytes": 608573,
+      "path": "StreamingAssets/LahmActions/Stage2-180055.clip",
+      "sha256": "37808e55bafa963aabff911f604886d94db7b43e7f0c746be388aa7ce62d6e47"
+    },
+    {
+      "bytes": 1079005,
+      "path": "StreamingAssets/LahmActions/Stage2-180056.clip",
+      "sha256": "17833ab5591a3fbdb538e98c971c62428f6441ebf78a5b5cf5260528c04a2b37"
+    },
+    {
+      "bytes": 411863,
+      "path": "StreamingAssets/LahmActions/Stage2-180057.clip",
+      "sha256": "b84fdb262195601c4c133bcb6f54edda713a9513060b5a794181321677238505"
+    },
+    {
+      "bytes": 549297,
+      "path": "StreamingAssets/LahmActions/Stage2-180058.clip",
+      "sha256": "5a60decc5d2a758567601802886a477c558d761b6a043b0cc13233d218a199b4"
+    },
+    {
+      "bytes": 594519,
+      "path": "StreamingAssets/LahmActions/Stage2-180059.clip",
+      "sha256": "27404c3d26e7388679ce133b8fed8263e79f39d7e34ffb4b12ad7f6a682d2e40"
+    },
+    {
+      "bytes": 651180,
+      "path": "StreamingAssets/LahmActions/Stage2-180060.clip",
+      "sha256": "0dfd2f8b699e3ccb6bb99c34737d66c18abeff4b62e5045da46b953bf14f259a"
+    },
+    {
+      "bytes": 352570,
+      "path": "StreamingAssets/LahmActions/Stage2-180061.clip",
+      "sha256": "bb5f890e1b8285a7ef23b94071314905c662de5ecbe3d2cd7632f9a5f8b54a19"
+    },
+    {
+      "bytes": 552598,
+      "path": "StreamingAssets/LahmActions/Stage2-180062.clip",
+      "sha256": "28253dc693d43fe9fc58ec7731acc0199e10744c84afad4a51ed0b92ff44ffb7"
+    },
+    {
+      "bytes": 451015,
+      "path": "StreamingAssets/LahmActions/Stage2-180063.clip",
+      "sha256": "3184c7c156ab9c873a3de71c3afed94e77d0b845095860b9f76408a529fda42b"
+    },
+    {
+      "bytes": 482228,
+      "path": "StreamingAssets/LahmActions/Stage2-180064.clip",
+      "sha256": "8f0c687c06d0b046cab9c2aa51d1a6c25fc5d84cde07365b06e68167cb0600a8"
+    },
+    {
+      "bytes": 874429,
+      "path": "StreamingAssets/LahmActions/Stage2-180065.clip",
+      "sha256": "13e9f63792af97980de8f11d7867a52475d160a4586382978367dfca1e8ad1ab"
+    },
+    {
+      "bytes": 962341,
+      "path": "StreamingAssets/LahmActions/Stage2-180066.clip",
+      "sha256": "2c14ad94228079e2df38d5ff209b0b68d90b22d3d4d81d6700544352e395c2d8"
+    },
+    {
+      "bytes": 1181849,
+      "path": "StreamingAssets/LahmActions/Stage2-180067.clip",
+      "sha256": "9fb5f2172d8ddcf9ccc395882c185f50a7b2299a022ba0ee8c3715fbbe57a436"
+    },
+    {
+      "bytes": 467930,
+      "path": "StreamingAssets/LahmActions/Stage2-180068.clip",
+      "sha256": "112c1cd9c7a6db55ae4ee184cdb4f10586a5374cfa5bd2029fda7b7e8a2d0e4f"
+    },
+    {
+      "bytes": 1098734,
+      "path": "StreamingAssets/LahmActions/Stage2-180069.clip",
+      "sha256": "1f91b4ce9f47e526264ba186cd2ceb6f7c9efd6730af7573ae5889d46870ae41"
+    },
+    {
+      "bytes": 571463,
+      "path": "StreamingAssets/LahmActions/Stage2-180070.clip",
+      "sha256": "d458207181d764448f2c5bef9572c7ad5daa98e046e1cfe4548997e54b555bae"
+    },
+    {
+      "bytes": 659684,
+      "path": "StreamingAssets/LahmActions/Stage3-180001.clip",
+      "sha256": "0fb288e087b7808f55aafa7e232eb0c5725d6be04a12a61fdca65c6067b3310e"
+    },
+    {
+      "bytes": 897836,
+      "path": "StreamingAssets/LahmActions/Stage3-180002.clip",
+      "sha256": "d171013485a1ed3f8753f69ee68627b7d0e2b1bb9476c39299f55f2ae9b86006"
+    },
+    {
+      "bytes": 1017743,
+      "path": "StreamingAssets/LahmActions/Stage3-180003.clip",
+      "sha256": "6d32e7697a9fcdc433167f8ed3d2e9b82416e04ba79a8e5c6d4d2b82103f3bc9"
+    },
+    {
+      "bytes": 479480,
+      "path": "StreamingAssets/LahmActions/Stage3-180004.clip",
+      "sha256": "b28892053a33bac2e51b695f108d9338e2dce74f9950f2b7a9157b2e365c6d88"
+    },
+    {
+      "bytes": 166956,
+      "path": "StreamingAssets/LahmActions/Stage3-180005.clip",
+      "sha256": "a5870d3b475382c4955244e1339b26cfbea6f2eeab3fa4e0da315a190394e3ab"
+    },
+    {
+      "bytes": 218254,
+      "path": "StreamingAssets/LahmActions/Stage3-180006.clip",
+      "sha256": "40c06f3cf7e301b4acac9a0b60c8523ad9b72a44268577c97c908be5bec365b4"
+    },
+    {
+      "bytes": 524980,
+      "path": "StreamingAssets/LahmActions/Stage3-180007.clip",
+      "sha256": "6945a5eaedf63e37814452598d3b161707689f73f7d9766d3b975560d9624307"
+    },
+    {
+      "bytes": 400666,
+      "path": "StreamingAssets/LahmActions/Stage3-180008.clip",
+      "sha256": "4d7690b6055ac989d7b05de6f5c127927103bc2e747116f77ad3f41957e5a020"
+    },
+    {
+      "bytes": 208951,
+      "path": "StreamingAssets/LahmActions/Stage3-180009.clip",
+      "sha256": "f9675344df78dc5ded1121baf6bfabd2e4d583ae11388dcb019303795f104f90"
+    },
+    {
+      "bytes": 344121,
+      "path": "StreamingAssets/LahmActions/Stage3-180010.clip",
+      "sha256": "0ce65388e695bcc564f844fc0c5412d9938a7318660175975992ec622b005335"
+    },
+    {
+      "bytes": 526305,
+      "path": "StreamingAssets/LahmActions/Stage3-180011.clip",
+      "sha256": "3b907a76de7f66d6a7c67b6c9d72a3e59937bdcae05d3e0eb53b579879855c6c"
+    },
+    {
+      "bytes": 717122,
+      "path": "StreamingAssets/LahmActions/Stage3-180012.clip",
+      "sha256": "adab0b1e22643f082977727b5acd6603c73a8ec73ad971a905b4e29944a6c7e8"
+    },
+    {
+      "bytes": 272564,
+      "path": "StreamingAssets/LahmActions/Stage3-180013.clip",
+      "sha256": "eea622c0b85b6ad2b485fee18cde12d3c08f6af89cd8193ca2f8a0f7499fb2b7"
+    },
+    {
+      "bytes": 475276,
+      "path": "StreamingAssets/LahmActions/Stage3-180014.clip",
+      "sha256": "953cc4aeb1ef2ce6fb7f2b8abf6ee91383cf121bd08cdbd22743f0d697aca1b6"
+    },
+    {
+      "bytes": 771885,
+      "path": "StreamingAssets/LahmActions/Stage3-180015.clip",
+      "sha256": "16a7a1b11c14fcdd7a8726f596e58d7a502e2fc1bdec434b2efbef90ef353a8e"
+    },
+    {
+      "bytes": 359340,
+      "path": "StreamingAssets/LahmActions/Stage3-180016.clip",
+      "sha256": "1d3de9fb2ab49724c8bc0aa10f012176e88426198c60a31f59d73bf6f6c0b57f"
+    },
+    {
+      "bytes": 275998,
+      "path": "StreamingAssets/LahmActions/Stage3-180017.clip",
+      "sha256": "1571c29a07f08263ab44011c81130069a2402927c39f35d6c392bfd30dfa9f29"
+    },
+    {
+      "bytes": 474252,
+      "path": "StreamingAssets/LahmActions/Stage3-180018.clip",
+      "sha256": "d6f5398953099c4871ba5feefde0cf6a23b242b1f32a3efd409d31cd845e7cff"
+    },
+    {
+      "bytes": 702081,
+      "path": "StreamingAssets/LahmActions/Stage3-180020.clip",
+      "sha256": "9d4a6e6cbcab1e055abd18bc2f516054c00f6a3ede3387f654f97a84a498f0fe"
+    },
+    {
+      "bytes": 830242,
+      "path": "StreamingAssets/LahmActions/Stage3-180021.clip",
+      "sha256": "f740c795547646d0bfa2cf9d5f64704a6b1c5ecad05dfff5371419b20c0e405f"
+    },
+    {
+      "bytes": 597909,
+      "path": "StreamingAssets/LahmActions/Stage3-180022.clip",
+      "sha256": "05cc9f5920642fe09f054d3006aa8feba9e9d1a37e5c32aea0477c0d2e58905d"
+    },
+    {
+      "bytes": 984374,
+      "path": "StreamingAssets/LahmActions/Stage3-180023.clip",
+      "sha256": "156c84805230975e2e3e653e8b0c417cd19bd51e9c274007fa4cb35ffd3911ba"
+    },
+    {
+      "bytes": 536097,
+      "path": "StreamingAssets/LahmActions/Stage3-180024.clip",
+      "sha256": "a0a4c9d3b3009dce72fc11ef6de8b8aaa4ebfaf4602e592b56eb4d314ad5bfee"
+    },
+    {
+      "bytes": 885140,
+      "path": "StreamingAssets/LahmActions/Stage3-180025.clip",
+      "sha256": "0f92a873ffa39ca41c7f7e3c5837fee3684c427260c0abb77d487fb0a6dcc65f"
+    },
+    {
+      "bytes": 1262681,
+      "path": "StreamingAssets/LahmActions/Stage3-180026.clip",
+      "sha256": "1ca153a1302dc953a15322bfb9c1f78407eba4610734411f12efff59c8e90e23"
+    },
+    {
+      "bytes": 527607,
+      "path": "StreamingAssets/LahmActions/Stage3-180027.clip",
+      "sha256": "64ea5e0b47ff31cbbaaaf793c5887ba6f479b854a50872429238e7f81d4dd810"
+    },
+    {
+      "bytes": 364543,
+      "path": "StreamingAssets/LahmActions/Stage3-180028.clip",
+      "sha256": "2bdbdc2eb3a309bed23a67c0799bbae7e41b5e4c5ba17a73d3265d3f4ca5a23f"
+    },
+    {
+      "bytes": 396014,
+      "path": "StreamingAssets/LahmActions/Stage3-180029.clip",
+      "sha256": "26ecb2b6277da1c38285a9d01cc5d2568b6025ab729ed2df2c21002b4c209930"
+    },
+    {
+      "bytes": 470711,
+      "path": "StreamingAssets/LahmActions/Stage3-180030.clip",
+      "sha256": "7453102797f37661aca5ab2bb393aa562552fd01fee5547f6388f929f2786771"
+    },
+    {
+      "bytes": 473503,
+      "path": "StreamingAssets/LahmActions/Stage3-180041.clip",
+      "sha256": "3c69c49e908e3c2215392c6bf4c8a114b53f5b41b577d7c540727d08ec0c03b0"
+    },
+    {
+      "bytes": 454400,
+      "path": "StreamingAssets/LahmActions/Stage3-180042.clip",
+      "sha256": "7fc38e29aaee38caf3a38353bff14fe3ac959f69e059abdc3990f37d72ffb598"
+    },
+    {
+      "bytes": 871569,
+      "path": "StreamingAssets/LahmActions/Stage3-180043.clip",
+      "sha256": "355483cca35047aecfc1195609d22ba97687f7aa2f2baa8ae10ede0c489d330a"
+    },
+    {
+      "bytes": 933081,
+      "path": "StreamingAssets/LahmActions/Stage3-180044.clip",
+      "sha256": "ebde3e347d4d4dcb15f11d31e0fa1eaebae8dd8f67e0bc9062e49b33ef58b739"
+    },
+    {
+      "bytes": 353131,
+      "path": "StreamingAssets/LahmActions/Stage3-180045.clip",
+      "sha256": "63c5825c3c064852acce134080d2712950940ee5b199c14c55c6d66767b38f80"
+    },
+    {
+      "bytes": 1123889,
+      "path": "StreamingAssets/LahmActions/Stage3-180046.clip",
+      "sha256": "28f3e7bc4eda5a9115d26441d53ff43b2aa3df819cc07d10ff95238d5a327645"
+    },
+    {
+      "bytes": 857136,
+      "path": "StreamingAssets/LahmActions/Stage3-180047.clip",
+      "sha256": "5d6322a3e3930a3902f76ebc7b7d3977afa9bb0f8a5170f7834aef623978a568"
+    },
+    {
+      "bytes": 599545,
+      "path": "StreamingAssets/LahmActions/Stage3-180048.clip",
+      "sha256": "e0d4efd2f57eb243541f366593cc0454deb8e6bce5dd9aa04c5b88691a46f3a8"
+    },
+    {
+      "bytes": 1118630,
+      "path": "StreamingAssets/LahmActions/Stage3-180049.clip",
+      "sha256": "20d8c4a341acdf3a5f38f662fd8d703a5b8d8b11961aa48a38155e589abb9ace"
+    },
+    {
+      "bytes": 166956,
+      "path": "StreamingAssets/LahmActions/Stage3-180050.clip",
+      "sha256": "8e7dc15e7c3355cd4256e0974d8f5466a1333512f9c29c448ce0235b3883d9ce"
+    },
+    {
+      "bytes": 166956,
+      "path": "StreamingAssets/LahmActions/Stage3-180051.clip",
+      "sha256": "7060b247fceb732d15d182a7c5d079a156a6ceb4be1ba5b2870df953a589ef90"
+    },
+    {
+      "bytes": 166956,
+      "path": "StreamingAssets/LahmActions/Stage3-180052.clip",
+      "sha256": "11452c6b358c331f6b8222df7b33086a4c29c8ecd85801ce5fe3c51822c4362a"
+    },
+    {
+      "bytes": 387010,
+      "path": "StreamingAssets/LahmActions/Stage3-180053.clip",
+      "sha256": "be4964f79798f937b301a110aba65b6d095717a73ff21bfa5b8e37a8f3fc7913"
+    },
+    {
+      "bytes": 563442,
+      "path": "StreamingAssets/LahmActions/Stage3-180054.clip",
+      "sha256": "56713f7603a9f1ca964d50257db9393aa2d781ccbc992854ef0a8002b1d70f07"
+    },
+    {
+      "bytes": 695860,
+      "path": "StreamingAssets/LahmActions/Stage3-180055.clip",
+      "sha256": "d68c5c0e3d1c6bc1d0ef8bef3064227c64aa0b781756cf4584a3bdf3c835a916"
+    },
+    {
+      "bytes": 479569,
+      "path": "StreamingAssets/LahmActions/Stage3-180056.clip",
+      "sha256": "2e31bca7023e22badb4b0dc8f594775cbfcf56b531c6875e3a62dfed77641a4a"
+    },
+    {
+      "bytes": 599972,
+      "path": "StreamingAssets/LahmActions/Stage3-180057.clip",
+      "sha256": "bdebf69e987cce27dcafcd7853763967fd085135284f3f0e0ad58055f76ff344"
+    },
+    {
+      "bytes": 1277474,
+      "path": "StreamingAssets/LahmActions/Stage3-180058.clip",
+      "sha256": "e5045b40fe4243d43c3fec6d621436ea0c01748a24b949feaa9f5ce6761a3c8f"
+    },
+    {
+      "bytes": 1277474,
+      "path": "StreamingAssets/LahmActions/Stage3-180059.clip",
+      "sha256": "68f267ca6bc6a5277020e10617c9b52ea9d052c8428a2dceea12c85b7152b889"
+    },
+    {
+      "bytes": 1180185,
+      "path": "StreamingAssets/LahmActions/Stage3-180060.clip",
+      "sha256": "e18a14b3f06c78ef35d56915521287b4e5aa33966e6cc200969ba565e2909900"
+    },
+    {
+      "bytes": 504781,
+      "path": "StreamingAssets/LahmActions/Stage3-180061.clip",
+      "sha256": "1e45217829b08f153b655ea382b1b2f9849085366a451b11d0ab1a226fed3221"
+    },
+    {
+      "bytes": 1137357,
+      "path": "StreamingAssets/LahmActions/Stage3-180062.clip",
+      "sha256": "ec2dbea7b594f339f177ffa2e62ed437642401e9346ab7e16e64dce53e94e363"
+    },
+    {
+      "bytes": 639426,
+      "path": "StreamingAssets/LahmActions/Stage3-180063.clip",
+      "sha256": "fd3de7618778c7475cae9a22f626ad3faf5f4472190e681f0ed8b1215de4f1d1"
+    },
+    {
+      "bytes": 977632,
+      "path": "StreamingAssets/LahmActions/Stage3-180064.clip",
+      "sha256": "00f294402a3393055d5b9c45bd23f977472f6b21b12e6e24d03f3b8f4a14bbd4"
+    },
+    {
+      "bytes": 1003086,
+      "path": "StreamingAssets/LahmActions/Stage3-180065.clip",
+      "sha256": "a1d55a8128580ceb3f6059722c7a8c590f1c3d7fdeb330613e2c961d2deaf8a5"
+    },
+    {
+      "bytes": 1284718,
+      "path": "StreamingAssets/LahmActions/Stage3-180066.clip",
+      "sha256": "b7f0c367e81275a38182fe370947aee135e4c50f490da86268f8ce8e40e8d663"
+    },
+    {
+      "bytes": 1483410,
+      "path": "StreamingAssets/LahmActions/Stage3-180069.clip",
+      "sha256": "cbb6d32e3a6f32925b93a2c859601df8d5a1cb780d5899ade258a60d25ecf5c1"
+    },
+    {
+      "bytes": 920777,
+      "path": "StreamingAssets/LahmActions/Stage3-180070.clip",
+      "sha256": "6dc4a26c873778e497ef6f2e40601e117dc0863a1569dd6d2f0ce2fa1809c2cc"
+    },
+    {
+      "bytes": 563037,
+      "path": "StreamingAssets/LahmActions/Stage4-180001.clip",
+      "sha256": "c2e27fced5a9331ea69e17f242db7411c410113c1ba688927221b979883a74dc"
+    },
+    {
+      "bytes": 312699,
+      "path": "StreamingAssets/LahmActions/Stage4-180002.clip",
+      "sha256": "b908eff26df4af500267cd611a1209b474e135f3e431f8513eb038ca2ef678ec"
+    },
+    {
+      "bytes": 817480,
+      "path": "StreamingAssets/LahmActions/Stage4-180003.clip",
+      "sha256": "9429be07b66c113018da9e85e32abd8ea1bc57cd15d2be064f1fddbaabe6c14d"
+    },
+    {
+      "bytes": 340962,
+      "path": "StreamingAssets/LahmActions/Stage4-180004.clip",
+      "sha256": "7df12d414eb1b55805e891ce4355f89c0a83e59226250accb157e755888e1807"
+    },
+    {
+      "bytes": 422189,
+      "path": "StreamingAssets/LahmActions/Stage4-180005.clip",
+      "sha256": "02a800171283861f10a7423c0037e357fa273cc3da39b2b9e1e5bcd913c28aae"
+    },
+    {
+      "bytes": 1541790,
+      "path": "StreamingAssets/LahmActions/Stage4-180006.clip",
+      "sha256": "132c0c90c93c3fe633becbf537c425a7a42be1cf7ca9638569b71fa7c39345d3"
+    },
+    {
+      "bytes": 341277,
+      "path": "StreamingAssets/LahmActions/Stage4-180007.clip",
+      "sha256": "d800bffd0aa1913dc86be3e630dbfb367b8ef022a36399933b17d7412176dcdf"
+    },
+    {
+      "bytes": 392433,
+      "path": "StreamingAssets/LahmActions/Stage4-180008.clip",
+      "sha256": "f916eade00ba25ab0c5f77694d93ee89e5215d08fa35946ae8902b0fc3966913"
+    },
+    {
+      "bytes": 368927,
+      "path": "StreamingAssets/LahmActions/Stage4-180009.clip",
+      "sha256": "3a2ccc7e55bb41c0b07b7d839339210ef1a50c3cb1998931962a8599b2975bae"
+    },
+    {
+      "bytes": 478409,
+      "path": "StreamingAssets/LahmActions/Stage4-180010.clip",
+      "sha256": "4b24b6a2c1e9990e51a6da962c5913bdb57154cbec55ee3c9fbedfe6d295c1d8"
+    },
+    {
+      "bytes": 620978,
+      "path": "StreamingAssets/LahmActions/Stage4-180011.clip",
+      "sha256": "d9a37580ccfd09e76c4bd43e01a215c900608387708471abe0f705d0686e7b4e"
+    },
+    {
+      "bytes": 129685,
+      "path": "StreamingAssets/LahmActions/Stage4-180012.clip",
+      "sha256": "e7f63397e9895e424f5426c355316df6d69a51847f9ffb837c5b7b092e3189b4"
+    },
+    {
+      "bytes": 355596,
+      "path": "StreamingAssets/LahmActions/Stage4-180013.clip",
+      "sha256": "0ae55837a383146bfa4e1d501a4b1ccb05299915c75274f53ec95e2a729ff5a5"
+    },
+    {
+      "bytes": 467864,
+      "path": "StreamingAssets/LahmActions/Stage4-180014.clip",
+      "sha256": "49c291787548f8d4be80fe7d98251ccc13a03c4b20fc72a42e926c511541b27a"
+    },
+    {
+      "bytes": 622109,
+      "path": "StreamingAssets/LahmActions/Stage4-180015.clip",
+      "sha256": "c52dde892632fa10785e7d06a8aea0b8d67a3cb4365a415ce5d469c61657dd3a"
+    },
+    {
+      "bytes": 477162,
+      "path": "StreamingAssets/LahmActions/Stage4-180016.clip",
+      "sha256": "c9648043b81ada9ef77424219c955f9a587ef9837cc2fe24e0debeaa852e8169"
+    },
+    {
+      "bytes": 187473,
+      "path": "StreamingAssets/LahmActions/Stage4-180017.clip",
+      "sha256": "934bd5bca718f5f474bf9b705b56d01d2d0efa82fe42afc8e6770c09c0459adc"
+    },
+    {
+      "bytes": 768835,
+      "path": "StreamingAssets/LahmActions/Stage4-180018.clip",
+      "sha256": "875ece3f626a692c939ee33e49658f19773fc0f1b902ebb0f792c4da664e8ebe"
+    },
+    {
+      "bytes": 1036469,
+      "path": "StreamingAssets/LahmActions/Stage4-180019.clip",
+      "sha256": "e664716e69bb22e604ac59b430e38618319c240262859c8c39862041850ab309"
+    },
+    {
+      "bytes": 1361876,
+      "path": "StreamingAssets/LahmActions/Stage4-180020.clip",
+      "sha256": "272e19dff22945419b4390763c8da37c0a20d2e85269ee3c51f64f01a3b5e784"
+    },
+    {
+      "bytes": 1486704,
+      "path": "StreamingAssets/LahmActions/Stage4-180021.clip",
+      "sha256": "34a2b366a2ca3dffff0f92d9c75aeb8ed038686544ce7513eb191fd3ba10d775"
+    },
+    {
+      "bytes": 1029554,
+      "path": "StreamingAssets/LahmActions/Stage4-180022.clip",
+      "sha256": "e0b77ea5e97dc21457971b7670de2851b052b225fa6691c6dfbc862e39464e2d"
+    },
+    {
+      "bytes": 575696,
+      "path": "StreamingAssets/LahmActions/Stage4-180023.clip",
+      "sha256": "6cb708d600f9f02cdfb47106375ad51660e4c6bd7f1c05f5036d57ac5b105fdb"
+    },
+    {
+      "bytes": 524514,
+      "path": "StreamingAssets/LahmActions/Stage4-180024.clip",
+      "sha256": "b353a479218a419dd69824f3b564acb64229f10175a5121b03bdf2982259f8fe"
+    },
+    {
+      "bytes": 789193,
+      "path": "StreamingAssets/LahmActions/Stage4-180025.clip",
+      "sha256": "ad4c03f4a8691534460e49e8df5aafb72938a96fbb269dd36320f500475e82d6"
+    },
+    {
+      "bytes": 1091341,
+      "path": "StreamingAssets/LahmActions/Stage4-180026.clip",
+      "sha256": "d82108f5d06ce18cb087279e1e3fb697eda80844e8f1228f49e2573e9d684b56"
+    },
+    {
+      "bytes": 584873,
+      "path": "StreamingAssets/LahmActions/Stage4-180027.clip",
+      "sha256": "c98ea26399c097201a05f651c54fe0c23033e752b1f6e26eca840320e4fbb651"
+    },
+    {
+      "bytes": 476827,
+      "path": "StreamingAssets/LahmActions/Stage4-180028.clip",
+      "sha256": "a6400f9f33c3a0a2b1dd0d5f7ea3799240b6fff68b00d9f02c74a7a55c534141"
+    },
+    {
+      "bytes": 588632,
+      "path": "StreamingAssets/LahmActions/Stage4-180029.clip",
+      "sha256": "a3589ca16134fd19a1ac03843a1789345c3c2632523f06459e28cf3ef0132e41"
+    },
+    {
+      "bytes": 550407,
+      "path": "StreamingAssets/LahmActions/Stage4-180030.clip",
+      "sha256": "fcd1d4c77b058a92eb2cc22522eca0a8a5496d6e7ae171b556a4d6c9bc7291ee"
+    },
+    {
+      "bytes": 440415,
+      "path": "StreamingAssets/LahmActions/Stage4-180041.clip",
+      "sha256": "09c231f36c3825a88abc8d8f167cbc746f0e18be95659f026e1cf9c674a35176"
+    },
+    {
+      "bytes": 913134,
+      "path": "StreamingAssets/LahmActions/Stage4-180042.clip",
+      "sha256": "2fc9d1d5948955cdc2b49532f5290bca93741c477011a19c881596cd063a29ca"
+    },
+    {
+      "bytes": 884736,
+      "path": "StreamingAssets/LahmActions/Stage4-180043.clip",
+      "sha256": "2b3ce06ef152288309c514d1186f6118287dd6badc706daf3b13b0d8c8e2887e"
+    },
+    {
+      "bytes": 890775,
+      "path": "StreamingAssets/LahmActions/Stage4-180044.clip",
+      "sha256": "f3ad95fddeaaf8dc86dfd7da2fdff26b0d4f1b46d4bd9b060aa2ebecf2d824ce"
+    },
+    {
+      "bytes": 287816,
+      "path": "StreamingAssets/LahmActions/Stage4-180045.clip",
+      "sha256": "eb81bdd438d906e7f46962e1d2f75e02c79f6bf3fd2155169d4c6e54c6849f89"
+    },
+    {
+      "bytes": 1542865,
+      "path": "StreamingAssets/LahmActions/Stage4-180046.clip",
+      "sha256": "b54d09b586c3ae6cf1b6245b396e7e4e66243490a9b45cc0f2d16545bb6b4614"
+    },
+    {
+      "bytes": 664985,
+      "path": "StreamingAssets/LahmActions/Stage4-180047.clip",
+      "sha256": "af89ecbea9338aa9ba7cac0043bad4fed14c400feaa62e2370f7ecc904fa29b6"
+    },
+    {
+      "bytes": 489999,
+      "path": "StreamingAssets/LahmActions/Stage4-180048.clip",
+      "sha256": "1007fa1c3357e836f8c45be39eff6aa36f455b453832bb0ac6444e6309ce79dd"
+    },
+    {
+      "bytes": 1630786,
+      "path": "StreamingAssets/LahmActions/Stage4-180049.clip",
+      "sha256": "ecd00511b143c65660dc31690e8518d9f60c6091ac67c57bfaf0742175e182c2"
+    },
+    {
+      "bytes": 422189,
+      "path": "StreamingAssets/LahmActions/Stage4-180050.clip",
+      "sha256": "ff624fdb9e88ddde6b8d62cd009037ae1a8a6b5ff22ab273c2862885ad53b5d5"
+    },
+    {
+      "bytes": 422189,
+      "path": "StreamingAssets/LahmActions/Stage4-180051.clip",
+      "sha256": "d2ac1f1fc07d72a366ffa925c6fa7fffb88427cc1bbf8aaf873678b68c532382"
+    },
+    {
+      "bytes": 422189,
+      "path": "StreamingAssets/LahmActions/Stage4-180052.clip",
+      "sha256": "9b3e0330b169356e2a6bd38c0a207aaa3eaff56d6dd7f922a8888fcea24ab1e0"
+    },
+    {
+      "bytes": 645088,
+      "path": "StreamingAssets/LahmActions/Stage4-180053.clip",
+      "sha256": "dbf40abdc9c4cbad6b330cf43454ddb880bdc7fc5246d31f517aaf563a9a7f64"
+    },
+    {
+      "bytes": 727462,
+      "path": "StreamingAssets/LahmActions/Stage4-180054.clip",
+      "sha256": "c9fbd371c81f27345021c4d286ee3f4d01c46bd48f8f4898dab9b35e40f398aa"
+    },
+    {
+      "bytes": 633956,
+      "path": "StreamingAssets/LahmActions/Stage4-180055.clip",
+      "sha256": "2625cdd652fb9d89a68c821c4f991a0307505ec346eadcaa5d95fed9097962a2"
+    },
+    {
+      "bytes": 456293,
+      "path": "StreamingAssets/LahmActions/Stage4-180056.clip",
+      "sha256": "d565455aea7118d6739c7c48afa02c17972696da1678db5c201d1f6c8d98b365"
+    },
+    {
+      "bytes": 933690,
+      "path": "StreamingAssets/LahmActions/Stage4-180057.clip",
+      "sha256": "905df0d0eb2c651a1f9d146a038f74b3825cf35971e4378d49d81235ff4e7e8d"
+    },
+    {
+      "bytes": 1218427,
+      "path": "StreamingAssets/LahmActions/Stage4-180058.clip",
+      "sha256": "21e7fd5b3aee4dd96934d22e328288015d51f0e4f17c4c30d84c554dd7f48f40"
+    },
+    {
+      "bytes": 1553007,
+      "path": "StreamingAssets/LahmActions/Stage4-180059.clip",
+      "sha256": "0764efb9ccd0c0544069c7fb8b8ffb499fa750dc8e88fd38ff1e134829968245"
+    },
+    {
+      "bytes": 1328027,
+      "path": "StreamingAssets/LahmActions/Stage4-180060.clip",
+      "sha256": "a94356468c956ead161bea6b937a3553eed184e906b7a0ab894a22863c3d6805"
+    },
+    {
+      "bytes": 912360,
+      "path": "StreamingAssets/LahmActions/Stage4-180061.clip",
+      "sha256": "384ab21bb2e7456a5245b08f2b8bf9093cfaa671deea3a24f8d91605479cc962"
+    },
+    {
+      "bytes": 1326129,
+      "path": "StreamingAssets/LahmActions/Stage4-180062.clip",
+      "sha256": "b77ae805c06228b5fd2bc36dc8c5ff002838e1403e1023a6308ad1218a538d0e"
+    },
+    {
+      "bytes": 1252182,
+      "path": "StreamingAssets/LahmActions/Stage4-180063.clip",
+      "sha256": "f51e279d76213955145e08d6ab6e4565c6a5caa415acbe178537018e56b766e1"
+    },
+    {
+      "bytes": 1482092,
+      "path": "StreamingAssets/LahmActions/Stage4-180064.clip",
+      "sha256": "8e22b2deb1efe4e176dead37f27dbe0871b56352118fa6e00e1179c7ddcff827"
+    },
+    {
+      "bytes": 1547117,
+      "path": "StreamingAssets/LahmActions/Stage4-180065.clip",
+      "sha256": "1529b9e42ee64c189941d4ebf8b0f2b92771a1706ce0fa0c7c99d8efb1dac2ba"
+    },
+    {
+      "bytes": 2513100,
+      "path": "StreamingAssets/LahmActions/Stage4-180066.clip",
+      "sha256": "214662d3fdfa208af0dba148791f8e92267b242f97dd6abeb47513957bd0450d"
+    },
+    {
+      "bytes": 2132877,
+      "path": "StreamingAssets/LahmActions/Stage4-180067.clip",
+      "sha256": "1f68e20f7a008a16db53295d4db1bae5231dcae2b87db128a15c0f526c714d4a"
+    },
+    {
+      "bytes": 1523238,
+      "path": "StreamingAssets/LahmActions/Stage4-180068.clip",
+      "sha256": "b035e4931b9379ddf4565b41d0d9b8092d668eb9908af71036879db4c109c9b6"
+    },
+    {
+      "bytes": 1412360,
+      "path": "StreamingAssets/LahmActions/Stage4-180069.clip",
+      "sha256": "4bb0cfd238175dc5bea44078195545dcf3257d5b4e926fabd833488c0eef2a52"
+    },
+    {
+      "bytes": 1285395,
+      "path": "StreamingAssets/LahmActions/Stage4-180070.clip",
+      "sha256": "f6bba042d65147aadf9d5964e0e1d802726351ca2ec05574d63c4495e92407d7"
+    },
+    {
+      "bytes": 4693624,
+      "path": "StreamingAssets/MiniGames/BakeOven.pack",
+      "sha256": "a1cbc774d702cd68b3dac4712ed763cad82986c15d304f00949725ab38b33f93"
+    },
+    {
+      "bytes": 38763174,
+      "path": "StreamingAssets/MiniGames/Dumplings.pack",
+      "sha256": "5f75320921c039de76f12e6aa61a2cfb03e7b5fe595171e193ab4487dc613492"
+    },
+    {
+      "bytes": 11008505,
+      "path": "StreamingAssets/MiniGames/Hut.pack",
+      "sha256": "75a12f6589cbfb1c533ba64ca3a0747e2520bf89b9b1fdc5b9a13c1e3bc3fd2c"
+    },
+    {
+      "bytes": 2354,
+      "path": "StreamingAssets/UnityServicesProjectConfiguration.json",
+      "sha256": "4662169ebbe68798f08690724ea65341852a554fdc993ef4cac266be697dfaba"
+    },
+    {
+      "bytes": 469,
+      "path": "version.json",
+      "sha256": "72ac12317149b33df0f221d86249b51de36a64a63cf396e256b01b429010eba6"
+    }
+  ],
+  "buildReportBytes": 319872957,
+  "compression": "brotli",
+  "dataTransport": {
+    "bytes": 136191421,
+    "parts": [
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part00",
+        "sha256": "e35c85f67ba5fbf1623aab2efc5aec06e55425721778652d233a964bd83b3b86"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part01",
+        "sha256": "e652f53d27123a21a913dfeac0a7cb7be4b397cd9c4f039eef64786f2508162b"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part02",
+        "sha256": "b3c4ddb7d593ef187f830a36abd737b11f1d7c89d5f465137a178052918bbbb9"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part03",
+        "sha256": "16b0b130379c011c769df1ff7034fec9160dad77578f3a68cafa198cafc4e0a6"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part04",
+        "sha256": "dbe7e493550ec4eed3cd71d2f467bf4c9b3b6f57fe223fb0a548d9b4f4b84d5d"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part05",
+        "sha256": "9eaa05699e450de9094a0554829826a58fa81e9ab0b5408f7d7bb1f53a10f0e0"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part06",
+        "sha256": "24baf1402060bb340f91f2cc6506ded996ae4d9a86848f7ffe6242588a99db61"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part07",
+        "sha256": "6180fb635384816a72f54f9df903209e85f8665aa67ecf237f5aae80b1461b41"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part08",
+        "sha256": "7199de7b23f07223245a19dd4935dc3785fd02e3d95af5d227baab21b5828eb1"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part09",
+        "sha256": "7f96c83b73640510959e7ed12c7afd875b3dd47f8664af6870329230b6dbf1c0"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part10",
+        "sha256": "3ad15c27ac6335582279dda32d762ca6b6795ab80f4882df6acfd5409c2d32cf"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part11",
+        "sha256": "39b9589c4820d5c07c676f31bb90e94718205a69073d87a8370b9fbf40987145"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part12",
+        "sha256": "6599cea1fefab04f788d252432b4b3a645493184fb1c4eb962cd39a9eef4d650"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part13",
+        "sha256": "936a116355f4a18f2a60a00a27c0fa2e5f4bc97c1a7370b6b8e529d753543467"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part14",
+        "sha256": "86c313b513b24a96fee4e20e1e4043962e5d967a672375fd5e7e9d89b0d213cb"
+      },
+      {
+        "bytes": 8388608,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part15",
+        "sha256": "1eb3bdf46d18cf28582e61f68030d83d5cdce2455c53572a434f86aeb006f6bd"
+      },
+      {
+        "bytes": 1973693,
+        "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.part16",
+        "sha256": "e8bb2d8fca21f525686d20bf1dd2becbe91b1122300dc1d6b4470cfa9f95a75e"
+      }
+    ],
+    "path": "Build/a362832d56c375fa65d93c1b45a155ee.data.unityweb",
+    "sha256": "6c05cc59963259a11bb7f81eeb587c353cf810871cc858e392014e8675b27dc5"
+  },
+  "decompressionFallback": true,
+  "environment": "development",
+  "hashedFilenames": true,
+  "hostPerFileLimitBytes": 104857600,
+  "hostTotalLimitBytes": 1073741824,
+  "hostingTarget": "github-pages",
+  "schemaVersion": 1,
+  "sourceCommit": "6bf604492799d1bf1b37415b8b518280c77fa1f2",
+  "unityVersion": "6000.6.0f1",
+  "version": "mole-restaurant-20261224-215619Z"
+}

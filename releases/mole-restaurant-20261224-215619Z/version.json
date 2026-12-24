@@ -1,0 +1,15 @@
+{
+  "architecture": "local-first",
+  "backupKey": "mole_local_first_v1",
+  "backupScript": "MoleLocalFirstBackup",
+  "effectiveDefines": [
+    "MOLE_LOCAL_FIRST"
+  ],
+  "environment": "development",
+  "indexed": false,
+  "releaseId": "mole-restaurant-20261224-215619Z",
+  "sourceCommit": "6bf604492799d1bf1b37415b8b518280c77fa1f2",
+  "ugsEnvironmentId": "cab92d79-301e-498b-94b7-4fbf82889e63",
+  "unity": "6000.6.0f1",
+  "version": "mole-restaurant-20261224-215619Z"
+}
