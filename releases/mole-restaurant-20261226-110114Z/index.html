@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="robots" content="noindex,nofollow,noarchive"><script>(()=>{const d={"path":"Build/3c2b78006598e3b416102ce00a05be38.data.unityweb","bytes":145592905,"sha256":"a89fc414bf971dbbe3a9674bcfc84a43169a259301be71291fffae423d59ed57","parts":[{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part00","bytes":8388608,"sha256":"3cb8338a61d4b0fc8da8bb4ff2da450ad4ee7dfd44abb501e5cf6f36894b2b52"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part01","bytes":8388608,"sha256":"ab65da449af94bd0eb124817313ceb07de6af30dee6e5dacd8af138899f6c9aa"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part02","bytes":8388608,"sha256":"4d5cd05f5d11254aa2916e74c9f1c2d16f5a5055741bc5a994bebbb59c2bcbdb"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part03","bytes":8388608,"sha256":"0f938a8a755baef4725df4ef72dea4debb1c95d330a599b89ccf4eb74d6d0b46"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part04","bytes":8388608,"sha256":"5f8d4efcf7dc6e0617c147a7ddb86c3f5df9fab78bbf8ed3358d3aeda202bd47"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part05","bytes":8388608,"sha256":"ae19fed6c69d3b677bb27d747bb63961a5671c55ed992221d5a9892e187241d9"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part06","bytes":8388608,"sha256":"3ded27b17d9bd67c83bc52b85d2367795c058f6d78bf3a40fc5d360d3e0a0394"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part07","bytes":8388608,"sha256":"6d0005dc0a03b377f822c48bd546b5beeba2605d597cd3ac358a4d9d9e28e5f7"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part08","bytes":8388608,"sha256":"3e3190e66a0e7272865dbf83cac12ed7dd2298e55e434ded1d819d35626f7d9b"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part09","bytes":8388608,"sha256":"63812112001548c1b0249dafb79f03e05cefa2af7b2278a8fc85f12b1f012873"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part10","bytes":8388608,"sha256":"5082f8827050f7238d6acdaab3216d5b5906c285c58043df8e6f0f34b61d53a1"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part11","bytes":8388608,"sha256":"9b071894b8638bec0835332bda905fc3234476c151195f0ff24019a5deb3e7e5"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part12","bytes":8388608,"sha256":"8db03dd20b8a267c8c6fc3aeb7341ae4555656f42293c9dbc0d114a7a95b6287"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part13","bytes":8388608,"sha256":"47449b816dbb6af6bead02fee1d3dc35cbbc01b2412cf6ec8b6a1133e151e61d"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part14","bytes":8388608,"sha256":"28ad9dbee2ed666f34a63f91fbb4a61d882e282b2ba9cba3580f4172a3580a52"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part15","bytes":8388608,"sha256":"652595ea2bffdc365829280e2f3cad6003631b5b423915e96a0d26f81f0b4e7a"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part16","bytes":8388608,"sha256":"4768d1e6828ba79a14f51f746897b7281f6ea8e4ed60425446be0274294fa1f4"},{"path":"Build/3c2b78006598e3b416102ce00a05be38.data.part17","bytes":2986569,"sha256":"41212f32e68b9e61e64405080b29bdea5f9d39b8986529788ab871321654cebe"}]};const original=window.fetch.bind(window);const target=new URL(d.path,document.baseURI);
+ const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b))).map(x=>x.toString(16).padStart(2,'0')).join('');
+ let received=0;const read=async(r,tally)=>{if(!r.body)return r.arrayBuffer();const reader=r.body.getReader(),pieces=[];let size=0;
+  for(;;){const {done,value}=await reader.read();if(done)break;pieces.push(value);size+=value.length;received+=value.length;tally.n+=value.length;if(window.__moleDataProgress)window.__moleDataProgress(received/d.bytes);}
+  const all=new Uint8Array(size);let at=0;for(const p of pieces){all.set(p,at);at+=p.length;}return all.buffer;};
+ window.fetch=async(input,init)=>{const u=new URL(typeof input==='string'?input:input.url,document.baseURI);if(u.origin!==target.origin||u.pathname!==target.pathname)return original(input,init);
+ // Four parts at a time, each tried up to four times: on a slow line the host drops streams when every part is asked for at once.
+ const part=async p=>{const url=new URL(p.path,document.baseURI);url.search=u.search;let last;
+  for(let attempt=0;attempt<4;attempt++){const tally={n:0};try{const r=await original(url.href,init);if(!r.ok)throw Error('Unity data part HTTP '+r.status);const b=await read(r,tally);if(b.byteLength!==p.bytes||await digest(b)!==p.sha256)throw Error('Unity data part integrity');return new Uint8Array(b);}
+   catch(e){last=e;received-=tally.n;await new Promise(done=>setTimeout(done,1000*(attempt+1)));}}
+  throw last;};
+ const chunks=new Array(d.parts.length);let next=0;
+ await Promise.all([0,1,2,3].map(async()=>{while(next<d.parts.length){const i=next++;chunks[i]=await part(d.parts[i]);}}));
+ const bytes=new Uint8Array(d.bytes);let at=0;for(const b of chunks){bytes.set(b,at);at+=b.length;}if(at!==d.bytes||await digest(bytes)!==d.sha256)throw Error('Unity data reconstruction integrity');
+ const response=new Response(bytes,{status:200,headers:{'Content-Type':'application/octet-stream','Content-Length':String(at)}});Object.defineProperty(response,'url',{value:u.href});return response;};})();</script><meta name="color-scheme" content="dark">
+  <title>摩摩餐廳</title>
+  <style>
+    :root{color-scheme:dark;font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;background:#8cbde8;color:#ffe9b8}
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#8cbde8}
+    body{display:grid;grid-template-rows:minmax(0,1fr);user-select:none}
+    #release-bar{position:fixed;left:6px;bottom:6px;z-index:5;max-width:45vw;font-size:11px;letter-spacing:.02em}
+    #release-bar summary{cursor:pointer;width:max-content;list-style:none;opacity:.8}
+    #release-bar[open] summary{opacity:1}#release-bar .release-details{margin-top:5px;padding:8px;background:#263b4deb;border-radius:5px;overflow-wrap:anywhere}
+    #release-badge{padding:2px 9px;border-radius:999px;background:#8e4b20;color:#fff4d4;font-weight:700}.production #release-badge{background:#2e7047}.formal #release-badge{background:none;font-weight:400;opacity:.45}
+    #news{position:fixed;left:6px;bottom:26px;z-index:6;font-size:16px}
+    #news summary{cursor:pointer;width:max-content;list-style:none;padding:4px 14px;border:2px solid #b5530f;border-radius:999px;background:linear-gradient(#fffdf2,#ffd58a);box-shadow:inset 0 0 0 1px #fff;color:#a04a0c;font-weight:700}#news summary::-webkit-details-marker{display:none}#news summary:hover{filter:brightness(1.06)}
+    #news-panel{position:fixed;left:6px;bottom:66px;color-scheme:light;width:min(680px,calc(100vw - 12px));max-height:min(70vh,calc(100vh - 70px));overflow-y:auto;padding:14px 18px 16px;border:3px solid #b5530f;border-radius:14px;background:#fff8e1;box-shadow:inset 0 0 0 2px #fff,0 4px 18px #0006;color:#5a3414;font-size:16px;line-height:1.6;user-select:text}
+    #news-panel h2{margin:0 0 6px;font-size:22px;color:#c23a12;text-align:center}#news-panel h3{margin:14px 0 2px;padding-top:10px;border-top:1px dashed #d9a35c;font-size:18px;color:#a04a0c}#news-panel h2+h3{border-top:0;padding-top:0;margin-top:4px}#news-panel h4{margin:8px 0 2px;font-size:16px;color:#2e7047}#news-panel ul{margin:0;padding-left:20px}#news-panel li{margin:2px 0}
+    #unity-area{min-height:0;display:grid;place-items:center;padding:0}
+    #unity-shell{position:relative;width:min(100%,calc(100vh*16/9));max-height:100%;aspect-ratio:16/9;background:#8cbde8}
+    #unity-canvas{display:block;width:100%;height:100%;background:#8cbde8;outline:none}
+    #loading{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center;background:#20130ef2;z-index:2}
+    #loading[hidden]{display:none}#progress-track{width:min(360px,70vw);height:12px;border:1px solid #a96b35;border-radius:10px;overflow:hidden;background:#0e0906}
+    #progress{height:100%;width:0;background:linear-gradient(90deg,#d4772d,#ffd36a);transition:width .15s}
+    #unity-warning{position:absolute;z-index:4;left:50%;top:10px;transform:translateX(-50%);width:min(760px,92%)}
+    #unity-warning div{padding:10px 14px;margin:4px;border-radius:6px;background:#8d2f25;color:white;box-shadow:0 2px 12px #0008}
+    #fullscreen{position:absolute;right:10px;bottom:10px;z-index:3;width:38px;height:38px;border:3px solid #b5530f;border-radius:50%;background:radial-gradient(circle at 50% 35%,#fffdf2,#ffd58a);box-shadow:inset 0 0 0 2px #fff;color:#c0560f;font-size:19px;line-height:1;padding:0;cursor:pointer}#fullscreen:hover{filter:brightness(1.08)}
+    @media (max-width:800px){#release-bar{font-size:12px}#unity-area{padding:0}#unity-shell{width:100%;max-height:100%}}
+    @media (max-width:620px){
+      .development #release-bar{font-size:10px;max-width:55vw}
+      .development #unity-area{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+      .development #unity-shell{width:100%;height:100%;aspect-ratio:auto;min-height:0;max-height:100%}
+    }
+  </style>
+</head>
+<body class="formal">
+  <details id="release-bar"><summary><span id="release-badge">版本</span></summary><div class="release-details"><div>mole-restaurant-20261226-110114Z</div><div>local-first · 484d3aa5</div></div></details>
+  <details id="news"><summary>更新內容</summary><div id="news-panel"><h2>摩摩餐廳更新內容</h2><h3>這一版</h3><h4>改好的</h4><ul><li>好友清單改成原版的樣子：每列是那位好友的摩爾頭和名字。在線的好友，摩爾頭是他的顏色，而且排在前面；不在線的沒有上色。只寫玩家的名字，不帶餐廳名；在哪裡、餐廳叫什麼，點開名片看。滑鼠移到好友上，頭後面會亮起框。</li><li>網頁放在背景太久回來，登入過期時，遊戲會自己接回同一個帳號，按「重試同步」就能繼續；真的連不上時，「儲存並登出」會直接回到登入畫面，不會再按了沒反應。</li><li>登出後，記住的帳號還記著，回到登入畫面直接按「登入」就能進去。（遊戲從來不存密碼。）</li><li>摘果實沒換到漿果時，結果那句換行不再斷在字中間。</li><li>員工頁照原版改成一張名單，沒有分頁：第一張是你帶在身上的拉姆，按「雇用」就在店裡工作，按「解雇」叫牠回來；沒帶拉姆時會提醒你帶上牠。接著是來幫忙的朋友拉姆和可以雇用的拉姆，等級還不夠的會鎖著，寫幾級可以雇用。原本的「續僱」拿掉了（原版沒有），時間到再雇一次。</li><li>去朋友餐廳時，按他的「僱員」打開同一個員工頁，把帶在身上的拉姆按「打工」派去他店裡，之後按「領回」帶回家。原本的「派誰去幫忙？」選單拿掉了。</li><li>朋友的拉姆來你店裡打工時，你可以在員工頁按「解雇」請牠回家（會先問你確定嗎）。被請回家的那一方，遊戲會自己把拉姆領回來並告訴你。</li><li>確認視窗、買幾個的視窗（商店、拉姆手冊、送料理）和小屋家具店的按鈕，換成原版的「同意」「取消」、左右箭頭和數字框。</li><li>小屋留言板：點留言者的名字會開他的名片；屋主可以在每則留言下面「回覆」，也能把回覆撕掉。</li><li>5 階的拉姆客人換成原版的三種技能樣子：火（頭上冒火焰）、水（頭上一圈水滴）、木（頭上長葉子），走路和吃飯都是。</li><li>小屋家具店多了 100 樣原版家具（拉姆運動、甜點、魔術、森林蘑菇等）和 8 種房型（拉姆健身小屋、夢幻蛋糕屋、森林小屋、宮廷小城堡等），價格照原版。</li><li>摩爾可以穿套裝了，共 415 套（原版的套裝，聯名的除外；原版沒標價的照同部位衣服的價格來定）：整套買，走到哪裡都穿著。套裝的圖是用到才下載，開遊戲不會變慢。</li><li>新的服裝店（原版的店）：摩爾可以在店裡走來走去，找迷你星或點目錄買套裝，先看穿上的樣子再買；試衣間打開包包換穿。包包的「套裝」只放買過的，點了穿上、再點脫下，左邊的摩爾會穿著。</li><li>寵物店也可以走了：點種子池、書或彩虹姐姐，摩爾會先走過去。</li><li>彩虹染坊選顏色時，摩爾穿著自己的套裝；名片上也看得到套裝（自己的，和同一個房間裡的人的）。</li><li>地圖上的「商店」改成原版的淘淘樂街：在街上走到寵物店或服裝店的門口就能進去，出店會回到街上。</li></ul><h3>2026-12-25 下午</h3><h4>新東西</h4><ul><li>網頁左下角多了「更新內容」按鈕，點開可以看最近三版改了什麼。</li><li>新小遊戲「摘果實」：在家園小屋旁邊草地上的那串果子。玩一次 50 摩爾豆，左右移動滑鼠用網子接住摩爾，讓他彈上去摘果子；別碰鬼臉果和蛇果，掉到地上三次就結束，一局 60 秒。每摘 3 顆好果子換 1 份食用漿果，一局最多 8 份。</li><li>食用漿果改成只能從「摘果實」拿，食材商店不再賣。</li></ul><h4>改善</h4><ul><li>牧場：點動物會在牠旁邊跳出選單，看得到牠多久可以收、要吃什麼，並選「採收」或「抓走賣掉」（退一半價錢）。原本的「送走動物」按鈕拿掉了。</li><li>牧場：點動物不再餵食，飼料一律放在飼料架上，動物餓了會自己吃。</li><li>魚塘：名單裡點還在長的小龍蝦，可以直接抓走賣掉。</li><li>家園右邊的包包按鈕拿掉了，包包用右下工具列那一顆。</li><li>我的拉姆去朋友那裡打工時，地點寫的是朋友現在的名字，不再是派出去當時的舊名字。</li><li>和拉姆玩不用再等 4 小時了：日常陪玩、運動足球、魔法彈簧隨時都能玩，每次都加心情。</li><li>日常陪玩會從原版的三段小動畫裡隨機播一段。</li><li>餵拉姆、陪拉姆玩要在牠身邊：帶牠出來，或到小屋找牠。在餐廳打開留在家的拉姆的頁面，可以看狀態、改名、換裝扮、帶牠出來，但不能餵。</li><li>拉姆頁面上那個專門放大播動畫的大頁拿掉了，用品自己的動畫都在拉姆所在的地方播。</li><li>種苗有自己的圖示了：種苗商店、包包和家園的種苗列現在顯示的是種子，不再是長好的作物。</li><li>自己的摩爾腳下也會顯示名字；小屋裡每隻拉姆腳下會一直顯示牠的名字。</li><li>拉姆改名換成原版的做法：按名字旁邊的鉛筆開始改，改好按磁碟片存檔。</li><li>餐廳右邊那排按鈕排整齊了：帳號在最上面，食材商店移到第三顆，蘋果也放大了。</li></ul><h4>修正</h4><ul><li>拉姆用品店、家具店、倉庫、送菜視窗裡，瘦長的商品圖（飲料瓶、立燈）原本靠在格子左邊，現在都在格子中間。</li><li>家園裡滑到還在長的作物時，「點一下施肥」不再蓋住作物的資訊框，改寫在資訊框下面。</li><li>點開別的玩家的名片或詳細資料時，其他玩家的名字不會再蓋在上面。</li><li>帶在身邊的拉姆和小屋裡的拉姆原本比餐廳裡的客人拉姆小（成熟的小最多），現在和同階段的客人一樣大。</li><li>帶在身邊的拉姆吃東西、用用品時不會再縮小（成熟的拉姆原本會縮成八成大）。</li><li>留言板寫字時不會再出現兩個游標，字也從輸入框的左上角開始寫、寫滿一行會自己換行。</li><li>有 14 樣用品在某些成長階段原本播不出自己的動畫、只播通用的吃喝動作，現在會播自己的了。</li></ul><h3>2026-12-25 早上</h3><h4>新東西</h4><ul><li>右下角多了一條到處都在的工具列：「好友」打開好友清單，「家園」從任何地方回自己的家園。</li><li>好友清單換成原版的樣子；點好友會跳出他的名片，名片上可以去他的餐廳、去他的家園、去找他（他在線上時直接到他所在的地方），也能加好友或移除好友。</li><li>餐廳的「逛逛」現在只用來找餐廳和隨便逛。</li><li>牧場可以把動物送走了：按「送走動物」再點一隻，會退回買價的一半，空出位置養別的。</li><li>牧場的飼料架可以先放飼料：每種最多 20 份，動物餓了會自己來吃，不用一隻一隻餵。</li><li>小屋的佈置重做了：右邊多了「倉庫」和「家具店」兩顆按鈕。家具店可以先點卡片看大圖和價錢再決定買不買；房間裡的家具按住就能直接拖到別的位置，旁邊的小按鈕可以轉向或收回倉庫（鍵盤左右鍵也能轉向）。</li><li>家具店多了 100 樣家具和 8 種房型。</li><li>摩爾留言板：在家具店買來擺進小屋，朋友來你的小屋時可以留言給你，你也可以到朋友的小屋留言。</li><li>帶在身邊的拉姆，同一個地方的其他玩家現在也看得到，餵牠的時候別人也看得到牠在吃；到家園、牧場、小屋和別人的餐廳時，牠也會跟在你身邊。點別人的拉姆，牠會說牠是誰的拉姆。</li><li>到朋友的小屋可以餵他的拉姆：點拉姆，用你自己的用品餵牠。朋友下次上線回到家時會收到通知，拉姆的數值也會跟著加上去。</li><li>可以送菜給朋友：點朋友名片上的信封，選一道菜和份數。朋友下次上線時菜會放進他的冰箱。</li><li>燒烤箱多了五條原版配方：蔬菜濃湯、珍味八寶飯、黑森林怪味圈、跳跳布丁、椰香烤餅，餵的時候有牠們自己的動畫。要用到的野生蘑菇、糯米、紅棗、食用漿果先放在食材商店賣。</li><li>初級化肥：每升一級、或好好招待半小時來一次的訪客時有機會拿到。在家園點還沒成熟的作物就能施肥，快 2 小時成熟。</li><li>右下角的工具列多了「地圖」和「包包」，到哪裡都能開。</li><li>地圖上的寵物店現在可以走進去，是原版的寵物店：點水池裡的種子領養那個顏色的拉姆，點書或食物桌看拉姆手冊，找彩虹姐姐買拉姆用品和裝扮。</li><li>拉姆的頁面不再賣東西；買來的裝扮改到「服裝」分頁穿上和脫下。</li><li>餐廳底下那一排按鈕拿掉了：家園和包包在右下的工具列，食材商店搬到餐廳右邊那排的最上面。</li></ul><h4>改善</h4><ul><li>玩家說的話現在會蓋在最上面，不會被客人的泡泡或其他東西擋住。</li><li>有人來的時候不再自動冒出「我來逛逛你的餐廳囉」那句話。</li><li>對話紀錄可以往上捲看舊的，最多留 200 句。</li><li>離開幾分鐘再回來，還看得到這段時間別人說的話（留 5 分鐘）。</li><li>名片和詳細資料上的摩爾換成原版的大圖，不再模糊。</li><li>視窗只要看得到就有聲音，不用先點一下遊戲；切回來時不會一次響很多聲。</li><li>切到別的分頁再回來，餐廳裡原本的客人會留著，不再全部重新進場。</li><li>飄飄棉花糖的圖變清楚了，也補上原版的動畫：雲會動、棒子上的棉花糖每接到一朵會轉一圈變大、倒數是原版的紅色數字。</li></ul><h4>修正</h4><ul><li>店主煮菜或買東西時，在他店裡的人有時會看到他消失又出現：已修好。</li><li>對話泡泡有時變成一個字一行的直排：已修好。</li></ul></div></details>
+  <main id="unity-area">
+    <section id="unity-shell">
+      <canvas id="unity-canvas" width="960" height="600" tabindex="0" aria-label="摩摩餐廳遊戲"></canvas>
+      <div id="loading"><strong>摩摩餐廳載入中…</strong><div id="progress-track"><div id="progress"></div></div></div>
+      <div id="unity-warning" aria-live="polite"></div>
+      <button id="fullscreen" type="button" title="全螢幕" aria-label="全螢幕">⛶</button>
+    </section>
+  </main>
+  <script>
+    const canvas=document.querySelector("#unity-canvas"),loading=document.querySelector("#loading"),progress=document.querySelector("#progress");
+    window.__moleBuild={environment:"development",version:"mole-restaurant-20261226-110114Z"};window.__moleErrors=[];
+    function unityShowBanner(message,type){const host=document.querySelector("#unity-warning"),item=document.createElement("div");item.textContent=message;host.appendChild(item);if(type!=="error")setTimeout(()=>item.remove(),5000);if(type==="error")window.__moleErrors.push(String(message));}
+    const buildUrl="Build",config={
+      dataUrl:buildUrl+"/3c2b78006598e3b416102ce00a05be38.data.unityweb?review=mole-restaurant-20261226-110114Z",frameworkUrl:buildUrl+"/fa51b969c6b3fdaa4bc4f7ebe25d57a1.framework.js.unityweb?review=mole-restaurant-20261226-110114Z",codeUrl:buildUrl+"/3a864591cf0486738c42e1a3dfa21007.wasm.unityweb?review=mole-restaurant-20261226-110114Z",
+      streamingAssetsUrl:"StreamingAssets",companyName:"DefaultCompany",productName:"MoleRestaurant",
+      productVersion:"1.0",showBanner:unityShowBanner,matchWebGLToCanvasSize:true
+    };
+    // Unity cannot see the download of the split data file, so the page reports that part itself.
+    const loadingText=document.querySelector("#loading strong");let shown=0;
+    const showProgress=value=>{shown=Math.max(shown,Math.min(1,value));progress.style.width=`${Math.round(shown*100)}%`;loadingText.textContent=`摩摩餐廳載入中… ${Math.round(shown*100)}%`;};
+    window.__moleDataProgress=fraction=>showProgress(fraction*.9);
+    const loader=document.createElement("script");loader.src=buildUrl+"/02d3e50b6e034145f538975b601e572c.loader.js?review=mole-restaurant-20261226-110114Z";
+    loader.onload=()=>createUnityInstance(canvas,config,showProgress).then(instance=>{
+      window.__moleUnity=instance;window.__moleUnityReady=true;loading.hidden=true;canvas.focus();
+      document.querySelector("#fullscreen").onclick=()=>instance.SetFullscreen(1);
+      instance.SendMessage("GameSession","BrowserVisibilityChanged",document.visibilityState);
+    }).catch(error=>{window.__moleErrors.push(String(error));unityShowBanner(error,"error");});
+    loader.onerror=()=>unityShowBanner("無法載入遊戲啟動程式。請重新整理或稍後再試。","error");document.body.appendChild(loader);
+    {const news=document.getElementById("news");document.addEventListener("pointerdown",e=>{if(news.open&&!news.contains(e.target))news.open=false;});document.addEventListener("keydown",e=>{if(e.key==="Escape")news.open=false;});}
+    document.addEventListener("visibilitychange",()=>window.__moleUnity?.SendMessage("GameSession","BrowserVisibilityChanged",document.visibilityState));
+  </script>
+</body>
+</html>
